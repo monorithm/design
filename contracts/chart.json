@@ -439,6 +439,16 @@
       "text": "Color is not the only sign of a series. On a line, the marker has a shape: circle, square, triangle, diamond, or cross. With more than eight categories, only the active or selected point and the last actual point show their markers. The end of a line and a point between two gaps also show them. A bar has a fill: solid, hatch, dots, opposite hatch, or cross hatch. A bar of less than 4 px has no space for a pattern: its value label and the table tell its series. Other has a circle with a hole, or a solid fill."
     },
     {
+      "id": "chart/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, the marks keep the colors of the series. System colors show the baseline, the goal, the selected view, and the edge of the value label. They also show the selected row of the table and the place of the chart during the load."
+    },
+    {
+      "id": "chart/print",
+      "level": "MUST",
+      "text": "On paper, the grid, the baseline, the goal, and the parts of a share show, also when the print has no fills."
+    },
+    {
       "id": "chart/projected",
       "level": "MUST",
       "text": "Actual values have a solid line. Projected values have a dashed line after the last actual value, with the label Projected. The label stays in view with the projected values. With one series, the last actual point of a line is a ring. It shows its value and its category until a different point is active. This point is the last one that has an actual value. The bar of a projected value has a dashed outline and no fill, or one dashed line when it is less than 4 px wide."

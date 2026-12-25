@@ -158,12 +158,17 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "A code block has the selected fill, and its lines do not wrap. A code block that is wider than the text scrolls horizontally, and the keyboard can also scroll it."
+      "text": "A code block has the selected fill, and its lines do not wrap. A code block that is wider than the text scrolls horizontally, and the keyboard can also scroll it. On paper, the lines wrap."
     },
     {
       "id": "prose/inline-code",
       "level": "MUST",
       "text": "Inline code has the code font at 0.9 of the text size, on the selected fill. It takes no other text format."
+    },
+    {
+      "id": "prose/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of a code block."
     },
     {
       "id": "prose/bold",
