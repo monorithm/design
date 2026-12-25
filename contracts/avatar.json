@@ -253,7 +253,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows a group as one image. Its name gives the names that show and the count, for example Kwame, Efua, Yaw, and 3 more followers. Assistive technology does not read each avatar."
+      "text": "The accessibility tree shows a group as one image. Its name gives the names that show and the count, for example Karim, Efua, Yaw, and 3 more followers. Assistive technology does not read each avatar."
     },
     {
       "id": "avatar/seller-line",

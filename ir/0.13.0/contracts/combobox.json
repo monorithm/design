@@ -1,0 +1,541 @@
+{
+  "id": "combobox",
+  "name": "Combobox",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A combobox is a text field with a list of options. The list filters while the user types. Use it when a list is too long for a select, for example categories, cities, time zones, or contacts.",
+  "anatomy": [
+    {
+      "part": "field",
+      "role": "The label, the box with the input, and the help text or the error"
+    },
+    {
+      "part": "label",
+      "role": "The name of the combobox, above the box"
+    },
+    {
+      "part": "input",
+      "role": "The text input: the query while the user types, and the name of the selected option at rest"
+    },
+    {
+      "part": "search-icon",
+      "role": "A search icon at the start side of the input. Assistive technology does not read it"
+    },
+    {
+      "part": "clear",
+      "role": "A button that removes the text and the value. It shows only when the input has text",
+      "optional": true
+    },
+    {
+      "part": "open",
+      "role": "A button with a down chevron that opens and closes the list"
+    },
+    {
+      "part": "help",
+      "role": "One line of text below the box: the help text, or the path of the selected option",
+      "optional": true
+    },
+    {
+      "part": "error",
+      "role": "The error text with an error icon. It replaces the help text",
+      "optional": true
+    },
+    {
+      "part": "list",
+      "role": "The raised surface with the options, 4 px from the box. On a phone, a full screen"
+    },
+    {
+      "part": "count",
+      "role": "The number of results, above the options"
+    },
+    {
+      "part": "group",
+      "role": "A set of options with a name, for example Recent",
+      "optional": true
+    },
+    {
+      "part": "option",
+      "role": "One item of the list: its name, its path, and a check when it is the selected option"
+    },
+    {
+      "part": "path",
+      "role": "The place of the option in its hierarchy, below its name",
+      "optional": true
+    },
+    {
+      "part": "lock",
+      "role": "A lock and the cause, on an option that is not available",
+      "optional": true
+    },
+    {
+      "part": "message",
+      "role": "The text in the list when it has no result, when it loads, or when it has an error",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "selected",
+    "loading",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "field.height": "size.control-md",
+    "field.fill": "color.role.surface",
+    "field.border": "color.role.field-line",
+    "field.border.hover": "color.role.fg-muted",
+    "field.radius": "radius.md",
+    "value.size": "font-size.body",
+    "value.color": "color.role.fg",
+    "placeholder.color": "color.role.fg-muted",
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "label.color": "color.role.fg-2",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.color": "color.role.danger-text",
+    "error.border": "color.role.danger",
+    "error.focus.ring": "color.role.danger-soft",
+    "focus.border": "color.role.ring",
+    "focus.ring": "color.role.accent-soft",
+    "focus.ring.width": "focus.field-ring-width",
+    "disabled.opacity": "opacity.disabled",
+    "disabled.fill": "color.role.bg",
+    "color.duration": "duration.fast",
+    "color.easing": "easing.standard",
+    "icon.size": "size.icon",
+    "icon.color": "color.role.fg-muted",
+    "button.size": "size.control-sm",
+    "button.target": "size.target-min",
+    "button.color": "color.role.fg-2",
+    "button.fill.hover": "color.role.hover",
+    "list.fill": "color.role.raised",
+    "list.shadow": "shadow.overlay",
+    "list.radius": "radius.lg",
+    "option.radius": "radius.md",
+    "option.size": "font-size.body",
+    "option.color": "color.role.fg",
+    "option.fill.active": "color.role.selected",
+    "option.line.active": "color.role.line-strong",
+    "option.target": "size.target-min",
+    "match.weight": "font-weight.bold",
+    "match.color": "color.role.fg-strong",
+    "path.size": "font-size.caption",
+    "path.color": "color.role.fg-muted",
+    "path.color.active": "color.role.fg-2",
+    "count.size": "font-size.caption",
+    "count.color": "color.role.fg-muted",
+    "group.size": "font-size.caption",
+    "group.color": "color.role.fg-muted",
+    "message.size": "font-size.small",
+    "message.color": "color.role.fg-2",
+    "list-error.color": "color.role.danger-text",
+    "search.wait": "duration.search-wait",
+    "search.loading": "duration.search-loading",
+    "open.duration": "duration.fast",
+    "open.easing": "easing.out",
+    "open.scale": "scale.menu-in",
+    "close.duration": "duration.press",
+    "close.easing": "easing.in",
+    "screen.breakpoint": "breakpoint.tablet",
+    "screen.fill": "color.role.bg",
+    "check.size": "size.icon",
+    "check.color": "color.role.accent-text",
+    "lock.size": "font-size.caption",
+    "lock.color": "color.role.warning-text"
+  },
+  "geometry": {
+    "field.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "field.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "field.icon-inset": {
+      "value": 10,
+      "unit": "px"
+    },
+    "field.padding": {
+      "value": 10,
+      "unit": "px"
+    },
+    "field.end": {
+      "value": 4,
+      "unit": "px"
+    },
+    "button.radius": {
+      "value": 6,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "list.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "list.padding": {
+      "value": 4,
+      "unit": "px"
+    },
+    "list.max-height": {
+      "value": 400,
+      "unit": "px"
+    },
+    "list.options-height": {
+      "value": 288,
+      "unit": "px"
+    },
+    "list.path-options-height": {
+      "value": 352,
+      "unit": "px"
+    },
+    "list.target-height": {
+      "value": 8,
+      "of": "size.target-min"
+    },
+    "option.min-height": {
+      "value": 36,
+      "unit": "px"
+    },
+    "option.path-min-height": {
+      "value": 44,
+      "unit": "px"
+    },
+    "option.padding-inline": {
+      "value": 10,
+      "unit": "px"
+    },
+    "option.padding-block": {
+      "value": 6,
+      "unit": "px"
+    },
+    "option.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "header.padding-inline": {
+      "value": 10,
+      "unit": "px"
+    },
+    "header.padding-top": {
+      "value": 8,
+      "unit": "px"
+    },
+    "header.padding-bottom": {
+      "value": 4,
+      "unit": "px"
+    },
+    "message.padding-block": {
+      "value": 12,
+      "unit": "px"
+    },
+    "message.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "lock.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "lock.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "open.offset": {
+      "value": 4,
+      "unit": "px"
+    },
+    "spinner.size": {
+      "value": 14,
+      "unit": "px"
+    },
+    "spinner.stroke": {
+      "value": 2,
+      "unit": "px"
+    },
+    "screen.padding": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When the list opens"
+    },
+    {
+      "moment": "select",
+      "when": "At the change of the value, before the moment close. Not when the active option moves"
+    },
+    {
+      "moment": "close",
+      "when": "When the list closes, with a change of the value or with no change"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "combobox/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the input as a combobox with the label as its name. The input tells if the list is open, and which option is active. The list is a listbox. Each option has its name, its path, and its selected state."
+    },
+    {
+      "id": "combobox/field",
+      "level": "MUST",
+      "text": "The box has the look of a text field: the medium height, the surface fill, the medium radius, and a border of 1 px in the field line color. The search icon is at the start side. The clear button and the open button are at the end side. The label is 6 px above the box."
+    },
+    {
+      "id": "combobox/match",
+      "level": "MUST",
+      "text": "Each word of the query must be in the path or in the name of an option. Case, accents, and strokes do not change the result: lodz finds Łódź. A mark that is a letter, such as a vowel sign in Hindi or a tone in Thai, changes the result. The results have this sequence: an option with the query as its full name, or as one of its other names; the names that start with the query; the other names with a match; then the other options. A sign that does not show changes nothing."
+    },
+    {
+      "id": "combobox/match-sign",
+      "level": "MUST",
+      "text": "The matched part of the name has the bold weight and the strong text color. It has no other color."
+    },
+    {
+      "id": "combobox/path",
+      "level": "MUST",
+      "text": "An option with a path shows the path below its name. Thus, two options with the same name are clear. The path has the caption size and the muted text color. On the active option, it has the second text color. When an option with a path is selected, the text below the box shows the full path."
+    },
+    {
+      "id": "combobox/empty-query",
+      "level": "MUST",
+      "text": "Before the user types, the list shows the recent and the suggested options in groups with a name, if the app gives them. If not, it shows all the options. If the options come only from a search on a server, the list tells the user to type."
+    },
+    {
+      "id": "combobox/loading",
+      "level": "MUST",
+      "text": "A search on a server starts 200 ms after the last key. The loading row shows only after 300 ms. The last results stay until the new results come, but Enter does not select one of them."
+    },
+    {
+      "id": "combobox/no-result",
+      "level": "MUST",
+      "text": "When no option matches, the list repeats the query and tells the user what to do."
+    },
+    {
+      "id": "combobox/list-error",
+      "level": "MUST",
+      "text": "When the options do not load, the list tells it and gives a button to try again. Enter in the input also tries again. The input stays available, and the typed text stays."
+    },
+    {
+      "id": "combobox/locked",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer",
+        "touch"
+      ],
+      "text": "An option that is not available shows a lock and the cause. The arrow keys can move to it, but the user cannot select it. Enter or a press on it changes nothing, and the cause stays in view."
+    },
+    {
+      "id": "combobox/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The focus stays in the input. The down arrow and the up arrow open the list and move the active option. After a key that types, the first result is active. Tab moves the focus out and does not select an option. In an input method, a key that selects or removes characters does not change the list or the value."
+    },
+    {
+      "id": "combobox/enter",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Enter selects the active option and closes the list. With no active option, Enter changes nothing: the list and the text stay, and the form does not send. When the list is closed, Enter sends the form."
+    },
+    {
+      "id": "combobox/escape",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Escape closes the list and does not change the value. A second Escape removes the text and the value. When there is nothing to remove, Escape goes to the container."
+    },
+    {
+      "id": "combobox/value",
+      "level": "MUST",
+      "text": "At rest, the input shows the name of the selected option. If the user types and does not select, the name comes back when the list closes. An empty input has no value. A value that is not in the options stays, and the input shows the value. When the app gives a new name for the selected option, the input shows the new name."
+    },
+    {
+      "id": "combobox/active-option",
+      "level": "MUST",
+      "text": "The active option has the selected fill and a line of 1 px. The selected option has a check at the end side. Color is not the only sign."
+    },
+    {
+      "id": "combobox/list",
+      "level": "MUST",
+      "text": "The list opens 4 px from the box, below it, or above it if there is more space there. It has the width of the box and keeps it in each state. It shows a maximum of eight options and is 400 px high or less. The other options scroll."
+    },
+    {
+      "id": "combobox/layer",
+      "level": "MUST",
+      "text": "The list is above the page. When the combobox is in a dialog or in a bottom sheet, the list is above that surface. A press out of the list then closes only the list, and the box of the field stays available, also when it moves or its size changes."
+    },
+    {
+      "id": "combobox/screen",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "classes": [
+        "phone"
+      ],
+      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search: the input at the top, then the options. A button closes it. The search stays out of the safe areas of the device. A key that types on the closed field opens the search, and the search has each character. When the phone turns, the open search stays with its text."
+    },
+    {
+      "id": "combobox/density",
+      "level": "MUST",
+      "text": "The text is 14 px for pointer and 16 px for touch. An option is 36 px high with no path, 44 px high with a path, and never less than the minimum target. Each button of the box has the minimum target of the density."
+    },
+    {
+      "id": "combobox/count",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells the number of results after the user stops typing, not at each key."
+    },
+    {
+      "id": "combobox/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the search icon is at the right, and the buttons and the check are at the left."
+    },
+    {
+      "id": "combobox/motion",
+      "level": "MUST",
+      "text": "The list fades in for 150 ms from scale 0.98 and an offset of 4 px, and fades out for 100 ms. With reduced motion, it only fades."
+    },
+    {
+      "id": "combobox/moment",
+      "level": "MUST",
+      "text": "The list emits the moment open when it opens and close when it closes. A change of the value emits the moment select before close. The error emits the moment error one time, when it shows. A move of the active option and a key that types emit no moment."
+    },
+    {
+      "id": "combobox/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The combobox starts a haptic or a sound directly."
+    },
+    {
+      "id": "combobox/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the field, the edge of the list, and the active option."
+    },
+    {
+      "id": "combobox/disabled",
+      "level": "MUST",
+      "text": "A disabled combobox has the disabled opacity and the background fill, and its list does not open. The help text tells the cause, and no error shows."
+    },
+    {
+      "id": "combobox/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a combobox becomes disabled while it has the focus, it keeps the focus. An open list closes. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
+    },
+    {
+      "id": "combobox/error",
+      "level": "MUST",
+      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color. Assistive technology reads the error with the input."
+    },
+    {
+      "id": "combobox/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The input and the list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the list sends no message. When the list starts to close, the field has the focus again. Thus the next key is for the field, also while the list fades out. The message that the focus went out comes before the focus of the next field."
+    },
+    {
+      "id": "combobox/form",
+      "level": "MUST",
+      "text": "The form sends the value of the selected option with the name of the combobox."
+    },
+    {
+      "id": "combobox/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first value back. If the combobox had no value at the start, the input is empty again. A reset emits no moment."
+    },
+    {
+      "id": "combobox/early-text",
+      "level": "MUST",
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the list opens with its results."
+    },
+    {
+      "id": "combobox/autofill",
+      "level": "MUST",
+      "text": "The app can tell which data the combobox contains, for example a country. An autofill of the platform then selects the option with that value or that name. An autofill never selects a locked option."
+    },
+    {
+      "id": "combobox/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary combobox is necessary. The combobox adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
+    },
+    {
+      "id": "combobox/tv",
+      "level": "SHOULD",
+      "inputs": [
+        "remote"
+      ],
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, the combobox is a search page: the field at the top, and the results in a row below. Each search accepts voice."
+    },
+    {
+      "id": "combobox/car",
+      "level": "SHOULD",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, the combobox uses the search template of the platform. The user searches by voice when the car moves."
+    },
+    {
+      "id": "combobox/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, the list is a full-screen list in one column. The recent and the suggested options come first."
+    },
+    {
+      "id": "combobox/xr",
+      "level": "SHOULD",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the list opens below the field and stays in the window. Each option is 60 pt or more."
+    }
+  ]
+}

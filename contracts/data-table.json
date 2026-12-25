@@ -368,7 +368,7 @@
     {
       "id": "data-table/pages",
       "level": "MUST",
-      "text": "At a width of 768 px or more, the table has pages, and the user selects the number of rows: 25, 50, or 100. At a width of less than 768 px, a button adds more rows at the end of the list. When all the rows show at the smallest number of rows, the table has no footer, unless the app asks for it. A page after the last page gives the last page."
+      "text": "At a width of 768 px or more, the table has pages, and the user selects the number of rows: 25, 50, or 100. At a width of less than 768 px, a button adds more rows at the end of the list. When all the rows show at the smallest number of rows, the table has no footer, unless the app asks for it. A page after the last page gives the last page. On paper, all the rows of the page show, and no row breaks between two sheets."
     },
     {
       "id": "data-table/list",
@@ -419,6 +419,11 @@
         "switch-access"
       ],
       "text": "Each control shows the focus ring of the language: 2 px in the ring color, 2 px from the control. The box of the rows gets the focus when it scrolls, thus the arrow keys scroll it. Its ring is inside its edge. A control that gets the focus, also one of the app in a cell, is not under the header, the identifier, or the bulk bar."
+    },
+    {
+      "id": "data-table/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the lines below the header and the rows, and the marks in the menu of the columns. The height of a row does not change."
     },
     {
       "id": "data-table/motion",

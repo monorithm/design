@@ -1,0 +1,291 @@
+{
+  "id": "slider",
+  "name": "Slider",
+  "status": "draft",
+  "class": "M",
+  "purpose": "A slider sets one value, or a range of two values, between a minimum and a maximum. The user moves a thumb on a track.",
+  "anatomy": [
+    {
+      "part": "label",
+      "role": "The name of the value, above the track"
+    },
+    {
+      "part": "value",
+      "role": "The current value, or the two values of a range, in the format of the app"
+    },
+    {
+      "part": "track",
+      "role": "The full distance from the minimum to the maximum"
+    },
+    {
+      "part": "fill",
+      "role": "The part of the track that the value includes"
+    },
+    {
+      "part": "thumb",
+      "role": "The control that the user moves. A range has two: the start thumb and the end thumb"
+    },
+    {
+      "part": "limits",
+      "role": "The text of the minimum and of the maximum, below the track",
+      "optional": true
+    },
+    {
+      "part": "help",
+      "role": "Help text, or the cause when the slider is disabled",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "focus",
+    "pressed",
+    "disabled"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "label.color": "color.role.fg-2",
+    "value.size": "font-size.small",
+    "value.weight": "font-weight.strong",
+    "value.color": "color.role.fg-strong",
+    "track.color": "color.role.pressed",
+    "track.radius": "radius.full",
+    "fill.color": "color.role.accent",
+    "thumb.fill": "color.switch.knob-on",
+    "thumb.line": "color.role.field-line",
+    "thumb.shadow": "shadow.thumb",
+    "thumb.radius": "radius.full",
+    "unit": "size.control-unit",
+    "target.height": "size.target-min",
+    "limits.size": "font-size.caption",
+    "limits.color": "color.role.fg-muted",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring",
+    "disabled.opacity": "opacity.disabled",
+    "press.motion": "spring.control",
+    "key.motion": "spring.quick",
+    "tv.focus.scale": "scale.tv-focus"
+  },
+  "geometry": {
+    "field.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "row.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "help.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "band.height": {
+      "value": 1.25,
+      "of": "size.control-unit"
+    },
+    "track.height": {
+      "value": 4,
+      "unit": "px"
+    },
+    "thumb.size": {
+      "value": 1,
+      "of": "size.control-unit"
+    }
+  },
+  "moments": [
+    {
+      "moment": "drag-start",
+      "when": "When the thumb starts to follow the pointer, one time in each drag"
+    },
+    {
+      "moment": "snap",
+      "when": "At each change of the step, only on a slider with steps that the user can feel"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "slider/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows each thumb as a slider, with its name, its value, its minimum, and its maximum. A range is a group with the label as its name."
+    },
+    {
+      "id": "slider/name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader",
+        "voice"
+      ],
+      "text": "The slider has a label that the user can see, above the track. The label is the name of the thumb. In a range, the name of each thumb is the label and its own name, for example Price Minimum and Price Maximum."
+    },
+    {
+      "id": "slider/value",
+      "level": "MUST",
+      "text": "The slider shows its value at the end of the label row, in the strong text color with tabular figures. The app gives the format, for example a currency, and the locale gives the digits. The same text is the value for assistive technology."
+    },
+    {
+      "id": "slider/limits",
+      "level": "MUST",
+      "text": "The slider can show its two limits below the track, in the caption size and the muted text color. The minimum is at the start side, and the maximum is at the end side."
+    },
+    {
+      "id": "slider/help",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The help text is one line below the slider. Assistive technology reads it as the description of each thumb."
+    },
+    {
+      "id": "slider/range",
+      "level": "MUST",
+      "text": "In a range, the start value is never larger than the end value. When a drag moves a thumb past the other thumb, the two change places, and the drag continues. With the keyboard, a thumb stops at the other thumb."
+    },
+    {
+      "id": "slider/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus to each thumb, first to the start thumb. This applies to each browser, also to Safari with its default setting. An arrow key changes the value by one step. From a value between two steps, it goes to the next full step. Page Up, Page Down, and Shift with an arrow key change the value by a larger step. Home sets the minimum, and End sets the maximum."
+    },
+    {
+      "id": "slider/larger-step",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The larger step is one tenth of the distance from the minimum to the maximum, in full steps. It is two steps or more. The app can give a different larger step."
+    },
+    {
+      "id": "slider/pointer",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "A press on the track moves the nearest thumb to the press. A drag moves the thumb with the pointer, to the nearest step. A press on the thumb with no drag does not change the value."
+    },
+    {
+      "id": "slider/one-finger",
+      "level": "MUST",
+      "text": "One finger moves a thumb at a time. During a drag, a second finger on the page or on the slider changes no value."
+    },
+    {
+      "id": "slider/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "The target is as wide as the track, and it includes the thumb at the two ends. It is 24 px high for pointer and 44 px high for touch."
+    },
+    {
+      "id": "slider/look",
+      "level": "MUST",
+      "text": "The track is 4 px high, with the full radius and the pressed color. The fill has the accent color. It goes from the start edge to the thumb, or from one thumb to the other in a range. The thumb is a white circle with a ring of 1 px in the field line color, and a shadow. Thus its contrast with the surface is 3:1 or more in the two themes."
+    },
+    {
+      "id": "slider/density",
+      "level": "MUST",
+      "text": "The thumb has the size of the control unit: 16 px for pointer, 20 px for touch. The track is 4 px high in the two densities. The texts have the sizes of the density."
+    },
+    {
+      "id": "slider/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access"
+      ],
+      "text": "Keyboard focus shows the focus ring of the language on the thumb: 2 px in the ring color, 2 px from the thumb. A pointer press shows no ring."
+    },
+    {
+      "id": "slider/direction",
+      "level": "MUST",
+      "text": "The minimum is at the start edge. In a right-to-left layout, the start edge is the right edge, and the fill starts there. The left arrow key then increases the value, and the right arrow key decreases it. The up arrow key always increases the value. Each value and each label of an end keeps the order of its characters, for example \"50 km\"."
+    },
+    {
+      "id": "slider/disabled",
+      "level": "MUST",
+      "text": "A disabled slider has the disabled opacity and does not change. The label and the help text stay readable, and the help text tells why."
+    },
+    {
+      "id": "slider/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When the slider becomes disabled, the thumb with the focus keeps the focus, and no input changes the value. Thus the user can continue at the same thumb when the app saves the value and then enables the slider again."
+    },
+    {
+      "id": "slider/form",
+      "level": "MUST",
+      "text": "The form sends the value that the slider shows, with the name of the slider. The value can be between two steps, for example a maximum that is not a full step from the minimum. A range sends two values, first the start value. A disabled slider sends no value."
+    },
+    {
+      "id": "slider/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the start value back, on the screen and in the form. The app gets the new value. If the app gives its own value at a reset, this value stays, also at the next reset. A reset emits no moment."
+    },
+    {
+      "id": "slider/motion",
+      "level": "MUST",
+      "text": "In a drag, the thumb and the fill follow the pointer with no easing. After a press on the track, or a change by the app, they move to the value with spring-control. After a key, they move with spring-quick. With steps that the user can feel, a drag moves the thumb from step to step with spring-control."
+    },
+    {
+      "id": "slider/motion-reduced",
+      "level": "MUST",
+      "text": "With reduced motion, the thumb and the fill go to each value with no movement. The drag stays, because the user controls it."
+    },
+    {
+      "id": "slider/moment",
+      "level": "MUST",
+      "text": "A drag emits the moment drag-start one time, when the thumb starts to follow the pointer. A slider with steps that the user can feel, for example 1 to 5, also emits snap at each change of the step. The slider emits no other moment. A disabled slider emits no moment."
+    },
+    {
+      "id": "slider/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The slider starts a haptic or a sound directly."
+    },
+    {
+      "id": "slider/tv",
+      "level": "SHOULD",
+      "inputs": [
+        "remote"
+      ],
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, the focused slider grows to scale 1.06 with spring-quick, and its value shows in large text."
+    },
+    {
+      "id": "slider/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, the rotary input changes the value. When the platform gives the feedback of the rotary input, the slider emits no moment for it."
+    },
+    {
+      "id": "slider/xr",
+      "level": "SHOULD",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the target is 60 pt or more on visionOS, with a margin of 16 pt or more around it."
+    }
+  ]
+}

@@ -415,7 +415,7 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "The toolbar has a name. Tab goes into it one time, and the arrow keys move between its buttons. After a press on a button, the focus goes back to the text, and the selection stays."
+      "text": "The toolbar has a name. Tab goes into it one time, and the arrow keys move between its buttons. After a press on a button, the focus goes back to the text, and the selection stays. A press between two buttons does not move the focus."
     },
     {
       "id": "rich-text-editor/toolbar-state",
@@ -469,7 +469,12 @@
     {
       "id": "rich-text-editor/size",
       "level": "MUST",
-      "text": "The text box grows with its text to a maximum of 480 px, or half of the screen on a touch device. Then it scrolls."
+      "text": "The text box grows with its text to a maximum of 480 px, or half of the screen on a touch device. Then it scrolls. On paper, all the text shows."
+    },
+    {
+      "id": "rich-text-editor/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the field and each format that is on. They also show the edge of the selection menu."
     },
     {
       "id": "rich-text-editor/keyboard-toolbar",
