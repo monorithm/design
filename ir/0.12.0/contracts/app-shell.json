@@ -1,0 +1,263 @@
+{
+  "id": "app-shell",
+  "name": "App shell",
+  "status": "draft",
+  "class": "L",
+  "purpose": "An app shell is the frame of each screen: the app bar, the primary navigation, and the content. The width of the window sets the container of the navigation.",
+  "anatomy": [
+    {
+      "part": "skip",
+      "role": "A link that moves the focus to the content"
+    },
+    {
+      "part": "header",
+      "role": "The app bar, at the top edge of the window",
+      "optional": true
+    },
+    {
+      "part": "sidebar",
+      "role": "The navigation in a window of 1024 px or more"
+    },
+    {
+      "part": "rail",
+      "role": "The navigation in a window of 768 to 1023 px, and in place of a collapsed sidebar"
+    },
+    {
+      "part": "tab-bar",
+      "role": "The navigation in a window narrower than 768 px"
+    },
+    {
+      "part": "toggle",
+      "role": "Changes the sidebar to the rail, and back",
+      "optional": true
+    },
+    {
+      "part": "content",
+      "role": "The content of the screen"
+    },
+    {
+      "part": "page-head",
+      "role": "The head of a page in the content: the title, one line of text, and the actions of the page",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "fill": "color.role.bg",
+    "text": "color.role.fg",
+    "tablet": "breakpoint.tablet",
+    "desktop": "breakpoint.desktop",
+    "header.height": "size.header",
+    "content.max-width": "size.content-max-width",
+    "content.margin": "space.4",
+    "content.margin.tablet": "space.6",
+    "content.margin.desktop": "space.10",
+    "content.padding-start.phone": "space.4",
+    "skip.fill": "color.role.primary",
+    "skip.color": "color.role.primary-fg",
+    "skip.height": "size.control-md",
+    "skip.radius": "radius.md",
+    "page-head.line.color": "color.role.line-subtle",
+    "focus.width": "focus.ring-width",
+    "focus.color": "color.role.ring",
+    "focus.offset": "focus.ring-offset"
+  },
+  "geometry": {
+    "content.padding-start": {
+      "value": 28,
+      "unit": "px"
+    },
+    "content.padding-end": {
+      "value": 48,
+      "unit": "px"
+    },
+    "skip.offset": {
+      "value": 8,
+      "unit": "px"
+    },
+    "skip.padding": {
+      "value": 12,
+      "unit": "px"
+    },
+    "page-head.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "page-head.actions-gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "page-head.column-gap": {
+      "value": 16,
+      "unit": "px"
+    },
+    "page-head.text-min-width": {
+      "value": 14,
+      "of": "font-size.body"
+    },
+    "page-head.padding-end": {
+      "value": 20,
+      "unit": "px"
+    },
+    "page-head.line": {
+      "value": 1,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "app-shell/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows one banner, one landmark of the primary navigation with a name, and one main region. A breadcrumb in the app bar is a landmark of its own. A container that does not show is not in the tree and not in the focus order."
+    },
+    {
+      "id": "app-shell/layouts",
+      "level": "MUST",
+      "text": "From 1024 px, the navigation is the sidebar. From 768 to 1023 px, it is the rail. Below 768 px, it is the tab bar. Only one of them shows at a time."
+    },
+    {
+      "id": "app-shell/destinations",
+      "level": "MUST",
+      "text": "One list of destinations feeds the three containers. A destination has the same label, icon, count, and sequence in each of them. A count has the same maximum in each of them."
+    },
+    {
+      "id": "app-shell/tab-bar-list",
+      "level": "SHOULD",
+      "text": "Show three to five destinations in the tab bar. Give each other destination a link on one of these screens."
+    },
+    {
+      "id": "app-shell/keep",
+      "level": "MUST",
+      "text": "When the width of the window changes, the current destination, the content, and the scroll position stay."
+    },
+    {
+      "id": "app-shell/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When a bar goes away, or when the layout changes, the focus is not lost. A destination with the focus keeps it in the bar that shows. When no bar takes its place, the focus goes to the content. An overlay that a bar opened gives the focus back to a control that shows."
+    },
+    {
+      "id": "app-shell/new-screen",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When a different screen opens and an element of the old content had the focus, the focus goes to the content. The app can then move it to a better place, for example to Back. While a screen shows, it keeps the focus of its own elements. A content that has no part of the old content is a different screen, also with the same destination."
+    },
+    {
+      "id": "app-shell/detail",
+      "level": "MUST",
+      "text": "Below 768 px, a detail screen shows no tab bar. In a wider window, the sidebar or the rail stays, and a press on the current destination opens its first level."
+    },
+    {
+      "id": "app-shell/collapse",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer",
+        "screen-reader"
+      ],
+      "text": "From 1024 px, the toggle changes the sidebar to the rail, and back. It tells assistive technology if the sidebar is expanded, and it keeps the focus. Below 1024 px, the toggle does not show."
+    },
+    {
+      "id": "app-shell/skip",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The first focus stop is a link that skips to the content. It shows only when it has the focus. It moves the focus to the content. A press on an empty place of the content does not move the focus to the start of the content."
+    },
+    {
+      "id": "app-shell/sticky",
+      "level": "MUST",
+      "text": "While the content scrolls, the app bar stays at the top edge of the window, and the tab bar stays at the bottom edge. The sidebar and the rail stay between the app bar and the bottom edge."
+    },
+    {
+      "id": "app-shell/focus-hidden",
+      "level": "NEVER",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The app bar or the tab bar covers the element that gets the focus."
+    },
+    {
+      "id": "app-shell/scroll-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When the focus moves in a bar, or when the user types in a bar, the page does not scroll. A link in a bar can still show a place of the content, and the app bar does not cover it."
+    },
+    {
+      "id": "app-shell/content",
+      "level": "MUST",
+      "text": "The content is not wider than 1200 px, and it is at the center of the space next to the navigation. The margin at each side is the same in each density. It is 16 px below 768 px, 24 px from 768 to 1023 px, and 40 px from 1024 px. There are 28 px above it and 48 px below it. Below the app bar of a phone, there are 16 px above it. A screen can also use the full space."
+    },
+    {
+      "id": "app-shell/side-sheet",
+      "level": "MUST",
+      "classes": [
+        "tablet",
+        "laptop",
+        "desktop"
+      ],
+      "text": "While a side sheet is open, the app bar, the navigation, and the content are next to it. The sheet covers no part of them."
+    },
+    {
+      "id": "app-shell/page-head",
+      "level": "MUST",
+      "text": "The head of a page has a title and one line of text below it. The actions of the page are at the end side. A line of 1 px separates the head from the content."
+    },
+    {
+      "id": "app-shell/page-title",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The title is the main heading of the screen. In the phone layout, the title does not show when the app bar has the main heading. The text and the actions stay."
+    },
+    {
+      "id": "app-shell/page-actions",
+      "level": "MUST",
+      "text": "Below 768 px, the actions are below the text. In a wider window, they are also below it when they leave too little width for the title. The title needs one third of the width, 14 times the text size, and its longest word."
+    },
+    {
+      "id": "app-shell/narrow",
+      "level": "MUST",
+      "text": "In a window of 320 px, the screen does not scroll sideways."
+    },
+    {
+      "id": "app-shell/safe-area",
+      "level": "MUST",
+      "text": "The bars and the content stay out of the safe areas of the device at each edge."
+    },
+    {
+      "id": "app-shell/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the sidebar and the rail are at the right. The title and the text of a page keep the direction of their script."
+    },
+    {
+      "id": "app-shell/moment",
+      "level": "MUST",
+      "text": "The shell emits no moment. A destination emits select, and the toggle emits the moment press of its button. A change of the layout emits none."
+    },
+    {
+      "id": "app-shell/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The app shell starts a haptic or a sound directly."
+    }
+  ]
+}

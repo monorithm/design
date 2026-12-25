@@ -381,7 +381,7 @@
     {
       "id": "card/content-counter",
       "level": "MUST",
-      "text": "A content card with more than one photo has a photo counter at the top start corner of the photo, for example Photo 1 of 4. The counter is light text on a dark scrim, thus the user can read it on each photo. When the card shows the stock, the stock is a badge with text on the line of the price. Color is not the only sign of the stock."
+      "text": "A content card with more than one photo has a photo counter at the top start corner of the photo, for example Photo 1 of 4. The counter is light text on a dark scrim, thus the user can read it on each photo. A badge on the photo is at the top end corner. When the two do not fit next to each other, the badge goes below the counter. When the card shows the stock, the stock is a badge with text on the line of the price. Color is not the only sign of the stock."
     },
     {
       "id": "card/availability",

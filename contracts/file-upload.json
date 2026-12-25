@@ -268,7 +268,7 @@
         "touch",
         "keyboard"
       ],
-      "text": "The user adds files with the file picker of the system, with a drop on the component, or with a paste of an image."
+      "text": "The user adds files with the file picker of the system, with a drop on the component, or with a paste of an image. On a page with more than one upload, a paste goes to the upload that has the focus, or to the first one that can use the file. An upload behind an open dialog does not take it."
     },
     {
       "id": "file-upload/refuse",
@@ -278,7 +278,7 @@
     {
       "id": "file-upload/progress",
       "level": "MUST",
-      "text": "Each file shows its own bar and percentage during the upload. With a larger text, the place of a file is larger too, thus no text is cut. The percentage is less than 100 until the system confirms the end of the upload. Then the file shows a spinner and the text Processing until it is ready. The status tells how many files are not complete, thus the user knows when to continue."
+      "text": "Each file shows its own bar and percentage during the upload. With a larger text, the place of a file is larger too, thus no text is cut. The percentage is less than 100 until the system confirms the end of the upload. Then the file shows a spinner and the text Processing until it is ready. The status tells how many files are not complete, thus the user knows when to continue. When the component goes away and comes back with its files, each upload that stopped starts again."
     },
     {
       "id": "file-upload/failed",
@@ -346,7 +346,7 @@
     {
       "id": "file-upload/forced-colors",
       "level": "MUST",
-      "text": "With forced colors, system colors show the edge of the place for new files, of each file, and of the bar. They also show the file that the user moves, and the place while the user holds files above it."
+      "text": "With forced colors, system colors show the edge of the place for new files, of each file, and of the bar. They also show the file that the user moves, and the place while the user holds files above it. The labels on a picture keep their colors, because the theme of the system does not change a picture."
     },
     {
       "id": "file-upload/motion",

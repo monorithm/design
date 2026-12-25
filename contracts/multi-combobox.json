@@ -296,7 +296,7 @@
       "classes": [
         "phone"
       ],
-      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search with the same options. A button named Done closes it. The search stays out of the safe areas of the device."
+      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search with the same options. A button named Done closes it. The search stays out of the safe areas of the device. When the phone turns, the open search stays with its text."
     },
     {
       "id": "multi-combobox/layer",
@@ -315,7 +315,7 @@
         "keyboard",
         "pointer"
       ],
-      "text": "The box and the list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input, a chip, and the list sends no message."
+      "text": "The box and the list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input, a chip, and the list sends no message. The message that the focus went out comes before the focus of the next field."
     },
     {
       "id": "multi-combobox/reset",

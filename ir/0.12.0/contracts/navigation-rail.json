@@ -1,0 +1,254 @@
+{
+  "id": "navigation-rail",
+  "name": "Navigation rail",
+  "status": "draft",
+  "class": "M",
+  "purpose": "A navigation rail is the primary navigation in a window of 768 to 1023 px. It has the destinations of the tab bar, and it can have more of them.",
+  "anatomy": [
+    {
+      "part": "bar",
+      "role": "The navigation landmark, at the start side of the window"
+    },
+    {
+      "part": "destination",
+      "role": "A link to a screen: an icon above a label"
+    },
+    {
+      "part": "mark",
+      "role": "A round shape behind the icon. It shows the current destination"
+    },
+    {
+      "part": "label",
+      "role": "The name of the destination. It always shows"
+    },
+    {
+      "part": "count",
+      "role": "The number of new items, at the top of the icon",
+      "optional": true
+    },
+    {
+      "part": "dot",
+      "role": "The sign of new items when no count applies",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "selected",
+    "disabled"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "width": "size.rail",
+    "fill": "color.role.bg",
+    "line.color": "color.role.line-subtle",
+    "destination.color": "color.role.fg-2",
+    "destination.icon": "size.icon-nav",
+    "destination.label.size": "font-size.tab-label",
+    "destination.target": "size.target-min",
+    "mark.radius": "radius.full",
+    "hover.fill": "color.role.hover",
+    "hover.color": "color.role.fg-strong",
+    "current.fill": "color.role.selected",
+    "current.color": "color.role.fg-strong",
+    "current.weight": "font-weight.strong",
+    "primary.fill": "color.role.primary",
+    "primary.color": "color.role.primary-fg",
+    "press.scale": "scale.press",
+    "disabled.opacity": "opacity.disabled",
+    "dot.color": "color.role.accent",
+    "motion": "duration.fast",
+    "motion.press": "duration.press",
+    "focus.width": "focus.ring-width",
+    "focus.color": "color.role.ring",
+    "breakpoint": "breakpoint.tablet",
+    "destination.label.line-height": "line-height.tab-label",
+    "focus.offset": "focus.ring-offset"
+  },
+  "geometry": {
+    "line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "padding-block": {
+      "value": 12,
+      "unit": "px"
+    },
+    "gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "destination.width": {
+      "value": 60,
+      "unit": "px"
+    },
+    "destination.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "destination.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "destination.radius": {
+      "value": 12,
+      "unit": "px"
+    },
+    "mark.width": {
+      "value": 44,
+      "unit": "px"
+    },
+    "mark.height": {
+      "value": 28,
+      "unit": "px"
+    },
+    "count.offset-top": {
+      "value": 2,
+      "unit": "px"
+    },
+    "count.offset-start": {
+      "value": 6,
+      "unit": "px"
+    },
+    "count.ring": {
+      "value": 2,
+      "unit": "px"
+    },
+    "dot.size": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "select",
+      "when": "At the start of a change of the current destination"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "navigation-rail/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the rail as a navigation landmark with its name. Each destination is a link with its label as its name."
+    },
+    {
+      "id": "navigation-rail/bar",
+      "level": "MUST",
+      "text": "The rail is 72 px wide, on the background fill. A line of 1 px in the subtle line color separates it from the content. The density does not change the width."
+    },
+    {
+      "id": "navigation-rail/label",
+      "level": "MUST",
+      "text": "Each destination shows its icon and its label at all times. The label is below the icon. A long label wraps and is never cut."
+    },
+    {
+      "id": "navigation-rail/current",
+      "level": "MUST",
+      "text": "The current destination tells assistive technology that it is the current page. Its icon is on the selected fill, in a round shape of 44 by 28 px. Its label has the strong weight and the strong text color. Color is not the only sign. A destination with more weight keeps the primary fill."
+    },
+    {
+      "id": "navigation-rail/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the current destination, the dot, and the focus ring."
+    },
+    {
+      "id": "navigation-rail/reselect",
+      "level": "MUST",
+      "text": "A press on the current destination shows its first level, for example the list of the orders from the page of one order."
+    },
+    {
+      "id": "navigation-rail/icon",
+      "level": "MUST",
+      "text": "The icon is 24 px, in the color of the label. Assistive technology does not read it."
+    },
+    {
+      "id": "navigation-rail/primary",
+      "level": "MUST",
+      "text": "One destination can have more weight, for example Create. Its icon is on the primary fill, in the same round shape. It keeps its label."
+    },
+    {
+      "id": "navigation-rail/count",
+      "level": "MUST",
+      "text": "A count shows at the top of the icon, on the end side, with a ring of 2 px in the background color. A count larger than the maximum shows the maximum and a plus sign, for example 99+. A long count goes to the start side, and the rail does not cut it. The name has the label and the full count, for example Orders, 12 new. When no count applies, a dot of 8 px shows, and the name tells that new items wait."
+    },
+    {
+      "id": "navigation-rail/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "Each destination is one target of 60 px wide and 44 px high or more, in each density."
+    },
+    {
+      "id": "navigation-rail/scroll",
+      "level": "MUST",
+      "text": "When the destinations are higher than the window, the rail scrolls, and the page does not scroll with it. No scroll bar takes space from the destinations. When the rail has nothing to scroll, a scroll on it moves the page."
+    },
+    {
+      "id": "navigation-rail/hover",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "At hover, the mark has the hover fill and the label has the strong text color, in 150 ms. The current destination and the destination with more weight keep their fill."
+    },
+    {
+      "id": "navigation-rail/press",
+      "level": "MUST",
+      "text": "At pointer down, the destination scales to 0.97 in 100 ms. With reduced motion, it does not scale, and the change of color stays."
+    },
+    {
+      "id": "navigation-rail/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus to each destination, in the visual sequence. Enter opens the focused destination. The focus ring of the language shows on the destination, and the rail does not cut it."
+    },
+    {
+      "id": "navigation-rail/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "If a destination changes while it has the focus, for example because it becomes disabled, the focus stays on it. If the destination goes away, the focus goes to the current destination."
+    },
+    {
+      "id": "navigation-rail/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the rail is at the right of the content, and the count is at the top left of the icon."
+    },
+    {
+      "id": "navigation-rail/disabled",
+      "level": "MUST",
+      "text": "A disabled destination has the disabled opacity, and a press on it opens no screen. It stays in the focus order with the full focus ring, and its description tells why it is not available."
+    },
+    {
+      "id": "navigation-rail/moment",
+      "level": "MUST",
+      "text": "A change of the current destination emits the moment select. A press on the current destination or on a disabled destination emits no moment."
+    },
+    {
+      "id": "navigation-rail/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The rail starts a haptic or a sound directly."
+    },
+    {
+      "id": "navigation-rail/sequence",
+      "level": "SHOULD",
+      "text": "Keep the destinations in the same sequence as in the tab bar and in the sidebar. Only the container changes."
+    }
+  ]
+}

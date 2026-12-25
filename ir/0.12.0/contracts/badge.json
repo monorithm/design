@@ -1,0 +1,214 @@
+{
+  "id": "badge",
+  "name": "Badge",
+  "status": "draft",
+  "class": "S",
+  "purpose": "A badge gives the status of an item in one or two words, or the number of the items that wait.",
+  "variants": [
+    {
+      "name": "neutral",
+      "use": "A status with no signal, for example Draft or Closed"
+    },
+    {
+      "name": "outline",
+      "use": "A quiet label next to a different badge, for example a type"
+    },
+    {
+      "name": "info",
+      "use": "A status that gives information, for example In review"
+    },
+    {
+      "name": "success",
+      "use": "A good result, for example Paid"
+    },
+    {
+      "name": "warning",
+      "use": "The user must look at the item soon, for example Low stock"
+    },
+    {
+      "name": "danger",
+      "use": "A problem that the user must solve, for example Payment failed"
+    },
+    {
+      "name": "highlight",
+      "use": "An item that is new, or a step that is on its way, for example New or Shipped"
+    },
+    {
+      "name": "count",
+      "use": "The number of the items that wait, for example 3"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "container",
+      "role": "The fill and the shape"
+    },
+    {
+      "part": "label",
+      "role": "The status in one or two words"
+    },
+    {
+      "part": "dot",
+      "role": "A dot in the color of the label, at the start side. For tables and lists",
+      "optional": true
+    },
+    {
+      "part": "count",
+      "role": "The number, in its own container",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "height": "size.control-xs",
+    "radius": "radius.sm",
+    "label.size": "font-size.caption",
+    "label.weight": "font-weight.strong",
+    "neutral.fill": "color.role.selected",
+    "neutral.label": "color.role.fg",
+    "outline.border": "color.role.line",
+    "outline.label": "color.role.fg-2",
+    "info.fill": "color.role.accent-soft",
+    "info.label": "color.role.accent-text",
+    "success.fill": "color.role.success-soft",
+    "success.label": "color.role.success-text",
+    "warning.fill": "color.role.warning-soft",
+    "warning.label": "color.role.warning-text",
+    "danger.fill": "color.role.danger-soft",
+    "danger.label": "color.role.danger-text",
+    "highlight.fill": "color.role.violet-soft",
+    "highlight.label": "color.role.violet-text",
+    "count.fill": "color.role.accent",
+    "count.label": "color.role.accent-fg",
+    "count.quiet.fill": "color.role.selected",
+    "count.quiet.label": "color.role.fg-2",
+    "count.radius": "radius.full",
+    "count.size": "font-size.tab-label"
+  },
+  "geometry": {
+    "padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "gap": {
+      "value": 5,
+      "unit": "px"
+    },
+    "border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "dot.size": {
+      "value": 6,
+      "unit": "px"
+    },
+    "count.height": {
+      "value": 18,
+      "unit": "px"
+    },
+    "count.min-width": {
+      "value": 18,
+      "unit": "px"
+    },
+    "count.padding": {
+      "value": 5,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "badge/label",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "A badge shows its status as a text of one or two words. Assistive technology reads the same text. Color is not the only sign of the status."
+    },
+    {
+      "id": "badge/variant",
+      "level": "MUST",
+      "text": "Each variant has the soft fill and the text color of its signal. The neutral variant has the selected fill and the text color."
+    },
+    {
+      "id": "badge/solid",
+      "level": "NEVER",
+      "text": "A status badge has a solid signal fill. Only a count has the accent fill."
+    },
+    {
+      "id": "badge/outline",
+      "level": "MUST",
+      "text": "The outline variant has no fill, a border of 1 px in the line color, and the secondary text color. The border does not add to the height."
+    },
+    {
+      "id": "badge/contrast",
+      "level": "MUST",
+      "text": "In each theme, the label of each variant has a contrast of 4.5 to 1 or more on its fill. On an area with a tint, for example a selected row, the fill of the badge is above the surface color. Thus the contrast stays."
+    },
+    {
+      "id": "badge/size",
+      "level": "MUST",
+      "text": "A badge is 22 px high for pointer and 26 px high for touch. A label that is longer than the space goes to a second line, and the badge becomes higher. The label is never cut. It has the caption size and the strong weight."
+    },
+    {
+      "id": "badge/dot",
+      "level": "MUST",
+      "text": "The dot is 6 px, in the color of the label, at the start side of the label. Assistive technology does not read it."
+    },
+    {
+      "id": "badge/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a border shows the shape of a badge and of a count, and the dot has a system color."
+    },
+    {
+      "id": "badge/dot-use",
+      "level": "SHOULD",
+      "text": "Add the dot only in tables and lists, where the user scans the status."
+    },
+    {
+      "id": "badge/one-status",
+      "level": "SHOULD",
+      "text": "Each state of a record has one badge. The badge has the same text and the same variant on all screens."
+    },
+    {
+      "id": "badge/control",
+      "level": "NEVER",
+      "text": "A badge is a control. It does not get the focus, it has no hover state, and it emits no moment."
+    },
+    {
+      "id": "badge/count",
+      "level": "MUST",
+      "text": "A count is a round container of 18 px or more, with the accent fill and tabular figures. A quiet count, for a number that is not new, has the selected fill."
+    },
+    {
+      "id": "badge/count-max",
+      "level": "MUST",
+      "text": "A count stops at its maximum. A larger number shows the maximum and a plus sign, for example 9+."
+    },
+    {
+      "id": "badge/count-name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology reads the full number and its meaning, for example 12 new, also when the screen shows 9+. A quiet count never tells that its items are new."
+    },
+    {
+      "id": "badge/count-zero",
+      "level": "MUST",
+      "text": "A count of zero does not show."
+    },
+    {
+      "id": "badge/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the dot is at the right of the label. The number and its plus sign keep their left-to-right sequence. The label keeps the direction of its script, and its lines start at the side of the page."
+    }
+  ]
+}

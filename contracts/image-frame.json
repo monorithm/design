@@ -145,7 +145,7 @@
     {
       "id": "image-frame/lazy",
       "level": "MUST",
-      "text": "The first image of a page loads immediately. Each other image loads when it comes near the screen."
+      "text": "The first image of a page loads immediately. With no thumbnail, it shows as soon as its data comes, also before the app starts. Each other image loads when it comes near the screen."
     },
     {
       "id": "image-frame/source",
@@ -170,7 +170,7 @@
     {
       "id": "image-frame/processing",
       "level": "MUST",
-      "text": "After an upload, the frame shows a spinner and the text Processing until the image is ready."
+      "text": "After an upload, the frame shows a spinner and the text Processing until the image is ready. An image that failed before the processing then loads again."
     },
     {
       "id": "image-frame/name",

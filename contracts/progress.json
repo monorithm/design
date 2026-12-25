@@ -301,6 +301,11 @@
       "text": "After 5 s, the shimmer stops and a status text shows."
     },
     {
+      "id": "progress/status-room",
+      "level": "MUST",
+      "text": "The status text of a skeleton does not go over the content next to its region. In a region that is 4 rem high or less, it has one line. In a region that is 6 rem wide or less, it does not show, and only assistive technology gets it."
+    },
+    {
       "id": "progress/animate",
       "level": "MUST",
       "text": "The motion of the bar, the spinner, and the shimmer changes only the opacity and the transform."

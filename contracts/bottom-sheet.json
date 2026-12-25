@@ -592,6 +592,11 @@
       "text": "In a right-to-left layout, the start side is the right side. The title is at the right of the header, and the close button is at the left. The sheet comes up from the bottom edge in each reading direction, and the drag does not mirror."
     },
     {
+      "id": "bottom-sheet/axes",
+      "level": "MUST",
+      "text": "The sheet has the theme, the density, the motion, the language, and the direction of its place on the page. When they change while the sheet is open, for example with a theme switch in the sheet, the sheet changes too."
+    },
+    {
       "id": "bottom-sheet/motion-reduced",
       "level": "MUST",
       "text": "With reduced motion, the sheet opens and closes with no slide. It fades in for 150 ms and fades out for 100 ms, and the scrim fades with it. The drag continues to follow the finger 1 : 1."
@@ -721,7 +726,7 @@
     {
       "id": "bottom-sheet/web-back",
       "level": "MUST",
-      "text": "On the web, the sheet adds a history entry. The Back button of the browser closes the sheet. When the sheet closes in a different way, its entry goes away. Thus each Back changes the screen."
+      "text": "On the web, the sheet adds a history entry. The Back button of the browser closes the sheet. When the sheet closes in a different way, its entry goes away. Thus each Back changes the screen. The browser still brings back the scroll position of each page."
     },
     {
       "id": "bottom-sheet/web-height",

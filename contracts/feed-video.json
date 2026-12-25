@@ -227,7 +227,7 @@
     {
       "id": "feed-video/start",
       "level": "MUST",
-      "text": "The video starts without sound when 60% of it or more is in view. One video of the page starts at a time: the video with the largest part in view."
+      "text": "The video starts without sound when 60% of it or more is in view. One video of the page starts at a time: the video with the largest part in view. With a feed or a dialog over the page, its video plays, and the video below it stops."
     },
     {
       "id": "feed-video/stop",
@@ -287,7 +287,7 @@
     {
       "id": "feed-video/failed",
       "level": "MUST",
-      "text": "When the video cannot play, the post shows the problem and Try again at the same size. The other posts continue."
+      "text": "When the video cannot play, the post shows the problem and Try again at the same size. The other posts continue. The information does not cover the problem, and a long information scrolls below it."
     },
     {
       "id": "feed-video/feed",
@@ -306,7 +306,7 @@
     {
       "id": "feed-video/forced-colors",
       "level": "MUST",
-      "text": "With forced colors, the parts on the picture keep their colors, because the theme of the system does not change a picture. The actions next to the picture and the message of a video that failed have system colors."
+      "text": "With forced colors, the parts on the picture keep their colors, because the theme of the system does not change a picture. The actions next to the picture, and all the parts on the picture of a video that failed, have system colors."
     },
     {
       "id": "feed-video/motion",

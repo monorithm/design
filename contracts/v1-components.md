@@ -94,6 +94,7 @@ The web package has more components, for the web apps of the products. Each one 
 | Slider | M | `drag-start`, `snap` | A slider sets one value, or a range of two values, between a minimum and a maximum |
 | File upload | L | `press`, `drag-start`, `select`, `snap`, `error`, `success` | A file upload adds photos, videos, and files to a form or a post |
 | Rich text editor | L | `select`, `press`, `open`, `close`, `error` | A rich text editor is a field for a long text with formats, for example a description, a note, or an article |
+| Composer | M | `send`, `error` | A composer takes a comment or a message and sends it |
 
 ### Navigation
 

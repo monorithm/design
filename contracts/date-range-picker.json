@@ -294,7 +294,7 @@
       "classes": [
         "phone"
       ],
-      "text": "At a width of less than 768 px, the picker is a bottom sheet: the presets as chips, one month, and Apply at the bottom edge. The full month is in view when the sheet opens. A horizontal swipe shows the previous or the next month."
+      "text": "At a width of less than 768 px, the picker is a bottom sheet: the presets as chips, one month, and Apply at the bottom edge. The full month is in view when the sheet opens. A horizontal swipe shows the previous or the next month. When the phone turns, the open sheet stays with its days."
     },
     {
       "id": "date-range-picker/field",
@@ -358,7 +358,7 @@
         "keyboard",
         "pointer"
       ],
-      "text": "The trigger and the picker are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the trigger and the picker sends no message. When the picker starts to close, the trigger has the focus again. Thus the next key is for the field, also while the picker fades out."
+      "text": "The trigger and the picker are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the trigger and the picker sends no message. When the picker starts to close, the trigger has the focus again. Thus the next key is for the field, also while the picker fades out. The message that the focus went out comes before the focus of the next field."
     },
     {
       "id": "date-range-picker/reset",

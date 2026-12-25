@@ -167,7 +167,7 @@
     {
       "id": "popover/close-action",
       "level": "MUST",
-      "text": "An action of the content can close the popover when the task is complete. The focus then goes back to the trigger. When the action also opens a dialog, the focus goes to the trigger after the dialog. When the action removes the trigger, the focus goes to the nearest control of the page after a key, and to the part of the page around the trigger after a press with a pointer."
+      "text": "An action of the content can close the popover when the task is complete. The focus then goes back to the trigger. When the action also opens a dialog, the focus goes to the trigger after the dialog. When a dialog opens from the popover and the popover stays open, the focus goes back to the control in the popover. When the action removes the trigger, the focus goes to the nearest control of the page after a key, and to the part of the page around the trigger after a press with a pointer."
     },
     {
       "id": "popover/position",

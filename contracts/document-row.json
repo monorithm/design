@@ -152,7 +152,7 @@
     {
       "id": "document-row/name-cut",
       "level": "MUST",
-      "text": "A long file name is cut in the middle, and three dots show the place of the cut. The extension stays at each width. With a text size of more than 130 %, the name wraps and no part is cut. Assistive technology reads the full name, and a copy of the name gives the full name."
+      "text": "A long file name is cut in the middle, and three dots show the place of the cut. The extension stays at each width. In the Arabic script, the letters at the cut keep their form. With a text size of more than 130 %, the name wraps and no part is cut. Assistive technology reads the full name, and a copy of the name gives the full name."
     },
     {
       "id": "document-row/direction",

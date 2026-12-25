@@ -232,6 +232,14 @@
       "text": "Keyboard focus shows the focus ring of the language: 2 px in the ring color. On a plain row, the ring is on the inner side of the edge, thus the edge of the screen does not cut it."
     },
     {
+      "id": "list-row/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When the row with the focus goes out of its list, the focus does not go to the top of the page. After a key, it goes to the next row, or to the previous row. When all the rows are new, it goes to the first row. After a press with a pointer, it goes to the list. When the list goes away too, it goes to the part of the page around the list."
+    },
+    {
       "id": "list-row/disabled",
       "level": "MUST",
       "text": "A disabled row opens nothing and emits no moment. It stays in the focus order, and it tells its cause to assistive technology."
