@@ -258,6 +258,26 @@
       "text": "The screen shows the cause of a disabled segment near the segmented control."
     },
     {
+      "id": "segmented-control/form",
+      "level": "MUST",
+      "text": "The form sends the value of the selected segment with the name of the control."
+    },
+    {
+      "id": "segmented-control/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first selection back, on the screen and in the form. The app gets the new value. Then Tab goes to the selected segment. A reset emits no moment."
+    },
+    {
+      "id": "segmented-control/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access",
+        "screen-reader"
+      ],
+      "text": "When the segment with the focus goes away, the focus moves to the nearest available segment."
+    },
+    {
       "id": "segmented-control/tv",
       "level": "MUST",
       "inputs": [

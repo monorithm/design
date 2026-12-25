@@ -144,7 +144,7 @@
     },
     {
       "moment": "error",
-      "when": "When the field shows its error"
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
     }
   ],
   "clauses": [
@@ -161,7 +161,7 @@
     {
       "id": "phone-field/international",
       "level": "MUST",
-      "text": "A typed or pasted number that starts with a plus sign selects its country, and the input keeps the national number. If the app accepts only some countries, a number of a different country stays as the user typed it, and the error tells the cause."
+      "text": "A typed or pasted number that starts with a plus sign selects its country, and the input keeps the national number. Some countries have the same country code: after the user moves away, the button shows the country of the digits after the code. If the app accepts only some countries, a number of a different country stays as the user typed it, and the error tells the cause."
     },
     {
       "id": "phone-field/signs",
@@ -187,6 +187,11 @@
       "text": "Each country shows its name in the language of the locale and its code. The names are in the alphabetical sequence of the locale. The selected country has a check."
     },
     {
+      "id": "phone-field/layer",
+      "level": "MUST",
+      "text": "The country list is above the page. When the phone field is in a dialog or in a bottom sheet, the country list is above that surface. A press out of the country list then closes only the country list, and the box of the field stays available."
+    },
+    {
       "id": "phone-field/search",
       "level": "MUST",
       "inputs": [
@@ -209,7 +214,12 @@
     {
       "id": "phone-field/error-timing",
       "level": "MUST",
-      "text": "The field examines the number when the focus leaves the box, and when the form sends. It never shows a new error while the user types. The error goes away when the number is complete."
+      "text": "The field examines the number when the focus leaves the box, and when the form sends. It never shows a new error while the user types. The error goes away when the number is complete. It shows after the end of a press, thus it does not move the control below the pointer. An error of the app is about its number, thus it does not show with a number that is not complete."
+    },
+    {
+      "id": "phone-field/incomplete",
+      "level": "MUST",
+      "text": "The app can tell the difference between an empty field and a number that is not complete. A form with such a number does not send: the error shows, and the first field with an error gets the focus."
     },
     {
       "id": "phone-field/error-text",
@@ -241,7 +251,7 @@
       "classes": [
         "phone"
       ],
-      "text": "At a width of less than 768 px, the country list is a full-screen search, with the search input at the top. In a wider window, it is a popover of 320 px, 4 px from the box."
+      "text": "At a width of less than 768 px, the country list is a full-screen search, with the search input at the top. It stays out of the safe areas of the device. In a wider window, it is a popover of 320 px, 4 px from the box."
     },
     {
       "id": "phone-field/density",
@@ -271,7 +281,39 @@
     {
       "id": "phone-field/disabled",
       "level": "MUST",
-      "text": "A disabled phone field has the disabled opacity and the background fill. Its button does not open the list, and the form does not send its value."
+      "text": "A disabled phone field has the disabled opacity and the background fill. Its button does not open the list, and the form does not send its value. The help text tells the cause, and no error shows."
+    },
+    {
+      "id": "phone-field/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a field becomes disabled while it has the focus, it keeps the focus. An open country list closes. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
+    },
+    {
+      "id": "phone-field/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The country button, the input, and the country list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. When the focus goes to a different control while the list is open, the focus stays there."
+    },
+    {
+      "id": "phone-field/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first country and the first number back, and removes the error. A reset emits no moment."
+    },
+    {
+      "id": "phone-field/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary field is necessary. The field adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
     },
     {
       "id": "phone-field/tv",

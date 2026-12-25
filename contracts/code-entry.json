@@ -19,6 +19,11 @@
       "role": "The digit at the center of the box"
     },
     {
+      "part": "help",
+      "role": "One line below the boxes, for example where the code went. The error replaces it",
+      "optional": true
+    },
+    {
       "part": "error-text",
       "role": "The text below the boxes that tells how to correct the code",
       "optional": true
@@ -64,7 +69,9 @@
     "timer.size": "font-size.small",
     "disabled.opacity": "opacity.disabled",
     "color.duration": "duration.fast",
-    "color.easing": "easing.standard"
+    "color.easing": "easing.standard",
+    "help.color": "color.role.fg-muted",
+    "help.size": "font-size.small"
   },
   "geometry": {
     "box.width": {
@@ -128,7 +135,7 @@
     {
       "id": "code-entry/digits",
       "level": "MUST",
-      "text": "A box accepts a Latin digit or a digit of the locale, for example 4 or ٤. It does not accept a letter or a sign. The app gets the code in Latin digits."
+      "text": "A box accepts a Latin digit or a digit of the locale, for example 4 or \u0664. It does not accept a letter or a sign. The app gets the code in Latin digits."
     },
     {
       "id": "code-entry/input-mode",
@@ -320,6 +327,36 @@
       "id": "code-entry/disabled",
       "level": "MUST",
       "text": "A disabled code entry has the disabled opacity on all boxes. The boxes do not accept a digit, a paste, or an autofill. The description of the group tells why the user cannot type a code."
+    },
+    {
+      "id": "code-entry/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When the code entry becomes disabled, the box with the focus keeps the focus. Thus the user can continue at the same box when the app examines the code and then enables the code entry again."
+    },
+    {
+      "id": "code-entry/help",
+      "level": "MUST",
+      "text": "The help text is below the boxes, and it is the description of the group. The error replaces it. When the code entry is disabled, the cause replaces it."
+    },
+    {
+      "id": "code-entry/necessary",
+      "level": "MUST",
+      "text": "Assistive technology tells that a necessary code is necessary. The platform does not examine the code: it shows no message of its own, and it does not stop the form."
+    },
+    {
+      "id": "code-entry/form",
+      "level": "MUST",
+      "text": "The form sends the full code in Latin digits, as one value, with the name of the code entry. For a code that is not complete, it sends an empty value. A disabled code entry sends no value."
+    },
+    {
+      "id": "code-entry/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first digits back and removes the error. The app gets the new value. A reset does not give the code to the app as a complete code, and it emits no moment."
     },
     {
       "id": "code-entry/timer",

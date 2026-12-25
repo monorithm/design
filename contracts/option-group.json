@@ -1,0 +1,210 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "option-group",
+  "name": "Option group",
+  "status": "draft",
+  "class": "S",
+  "purpose": "An option group selects one value from a few short options, each in a box, for example a size. An option that is not available stays in its place, and its look tells that it is not available.",
+  "anatomy": [
+    {
+      "part": "label",
+      "role": "The name of the group, above the options, for example Size"
+    },
+    {
+      "part": "options",
+      "role": "The container of the options. They go to the next line when the width is not sufficient"
+    },
+    {
+      "part": "option",
+      "role": "The target: a box with the text of one option"
+    },
+    {
+      "part": "text",
+      "role": "The name of the option, for example Medium"
+    },
+    {
+      "part": "help",
+      "role": "One line below the options, for example the cause of an option that is not available. The error replaces it",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "selected",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "label.color": "color.role.fg-2",
+    "option.height": "size.control-md",
+    "option.target": "size.target-min",
+    "option.radius": "radius.md",
+    "option.border": "color.role.line",
+    "option.border.hover": "color.role.line-strong",
+    "text.size": "font-size.body",
+    "text.color": "color.role.fg",
+    "selected.border": "color.role.accent",
+    "selected.fill": "color.role.accent-soft",
+    "selected.text.color": "color.role.fg-strong",
+    "selected.text.weight": "font-weight.strong",
+    "unavailable.text.color": "color.role.fg-muted",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.size": "font-size.small",
+    "error.color": "color.role.danger-text",
+    "invalid.border": "color.role.danger",
+    "disabled.opacity": "opacity.disabled",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring",
+    "color.duration": "duration.fast",
+    "color.easing": "easing.standard"
+  },
+  "geometry": {
+    "label.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "options.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "option.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "option.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.icon-gap": {
+      "value": 6,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "select",
+      "when": "At the change of the selection"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "option-group/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows a radio group with its name. Each option is a radio button, with its text as its name and its state. The help text or the error is the description of the group."
+    },
+    {
+      "id": "option-group/name",
+      "level": "MUST",
+      "text": "The group has a name that the user can see, for example Size. It is above the options at all times."
+    },
+    {
+      "id": "option-group/use",
+      "level": "SHOULD",
+      "text": "Use an option group for one value from two to eight short options, for example a size. For options with a description or a price, use option cards. For a view or a period, use a segmented control."
+    },
+    {
+      "id": "option-group/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus into the group, to the selected option, and out of the group. With no selection, it goes to the first available option. The arrow keys move the focus and the selection to the next or the previous available option."
+    },
+    {
+      "id": "option-group/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "The full box is the target. It is 32 px high for pointer and 44 px high for touch, and in the touch density it is 44 px wide or more. The text is 14 px for pointer and 16 px for touch."
+    },
+    {
+      "id": "option-group/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access"
+      ],
+      "text": "Keyboard focus shows the focus ring of the language on the box: 2 px in the ring color, 2 px from the box. A pointer press shows no ring."
+    },
+    {
+      "id": "option-group/selected-sign",
+      "level": "MUST",
+      "text": "The selected option has an accent border, the accent tint, the strong text color, and the strong weight. Color is not the only sign of the state. The change of weight does not change the width of an option."
+    },
+    {
+      "id": "option-group/unavailable",
+      "level": "MUST",
+      "text": "An option that is not available stays in its place, and the user cannot select it. It has a dashed border, the muted text color, and a line through its text. Its description tells assistive technology the cause, for example Not in stock. When the selected option becomes not available, it keeps the accent border and the accent tint, and the form does not send its value."
+    },
+    {
+      "id": "option-group/unavailable-cause",
+      "level": "SHOULD",
+      "text": "The help text below the options tells why an option is not available, for example Extra large is not in stock."
+    },
+    {
+      "id": "option-group/wrap",
+      "level": "MUST",
+      "text": "The options go to the next line when the width is not sufficient. The gap between two options is 8 px on each axis. The text of an option stays on one line. A text that is longer than the line ends with an ellipsis, and assistive technology reads all of it."
+    },
+    {
+      "id": "option-group/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the first option is at the right. An arrow key moves the selection in the direction of the key: the left arrow key selects the option at the left. The text of an option keeps its own direction."
+    },
+    {
+      "id": "option-group/motion",
+      "level": "MUST",
+      "text": "The border and the fill change color in 150 ms with the standard easing. Nothing moves and nothing scales. With reduced motion, the change of color stays."
+    },
+    {
+      "id": "option-group/error",
+      "level": "MUST",
+      "text": "The error replaces the help text, with an error icon before the text. The border of each available option takes the danger color, and the group has the invalid state. A selection does not remove the error: the app removes it."
+    },
+    {
+      "id": "option-group/moment",
+      "level": "MUST",
+      "text": "A change of the selection emits the moment select, at the change. A press on the selected option or on an option that is not available emits no moment. The group emits the moment error when the error shows."
+    },
+    {
+      "id": "option-group/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The option group starts a haptic or a sound directly."
+    },
+    {
+      "id": "option-group/disabled",
+      "level": "MUST",
+      "text": "A disabled group has the disabled opacity, and the user cannot change the selection. The cause replaces the help text. No error shows."
+    },
+    {
+      "id": "option-group/form",
+      "level": "MUST",
+      "text": "The group can start with no selection. The form sends the value of the selected option with the name of the group. A reset of the form brings the first selection back."
+    }
+  ]
+}

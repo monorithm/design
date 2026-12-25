@@ -132,6 +132,7 @@
     "match.color": "color.role.fg-strong",
     "path.size": "font-size.caption",
     "path.color": "color.role.fg-muted",
+    "path.color.active": "color.role.fg-2",
     "count.size": "font-size.caption",
     "count.color": "color.role.fg-muted",
     "group.size": "font-size.caption",
@@ -287,6 +288,10 @@
     {
       "moment": "close",
       "when": "When the list closes, with a change of the value or with no change"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
     }
   ],
   "clauses": [
@@ -306,7 +311,7 @@
     {
       "id": "combobox/match",
       "level": "MUST",
-      "text": "Each word of the query must be in the path or in the name of an option. Case and accents do not change the result. The options with a match in the name come first."
+      "text": "Each word of the query must be in the path or in the name of an option. Case, accents, and strokes do not change the result: lodz finds \u0141\u00f3d\u017a. The options with a match in the name come first."
     },
     {
       "id": "combobox/match-sign",
@@ -316,7 +321,7 @@
     {
       "id": "combobox/path",
       "level": "MUST",
-      "text": "An option with a path shows the path below its name, in the caption size and the muted text color. Thus, two options with the same name are clear. When an option with a path is selected, the text below the box shows the full path."
+      "text": "An option with a path shows the path below its name. Thus, two options with the same name are clear. The path has the caption size and the muted text color. On the active option, it has the second text color. When an option with a path is selected, the text below the box shows the full path."
     },
     {
       "id": "combobox/empty-query",
@@ -326,7 +331,7 @@
     {
       "id": "combobox/loading",
       "level": "MUST",
-      "text": "A search on a server starts 200 ms after the last key. The loading row shows only after 300 ms. The last results stay until the new results come."
+      "text": "A search on a server starts 200 ms after the last key. The loading row shows only after 300 ms. The last results stay until the new results come, but Enter does not select one of them."
     },
     {
       "id": "combobox/no-result",
@@ -354,7 +359,15 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "The focus stays in the input. The down arrow and the up arrow open the list and move the active option. After a key that types, the first result is active. Enter selects the active option and closes the list. Tab moves the focus out and does not select an option."
+      "text": "The focus stays in the input. The down arrow and the up arrow open the list and move the active option. After a key that types, the first result is active. Tab moves the focus out and does not select an option."
+    },
+    {
+      "id": "combobox/enter",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Enter selects the active option and closes the list. With no active option, Enter changes nothing: the list and the text stay, and the form does not send. When the list is closed, Enter sends the form."
     },
     {
       "id": "combobox/escape",
@@ -367,7 +380,7 @@
     {
       "id": "combobox/value",
       "level": "MUST",
-      "text": "At rest, the input shows the name of the selected option. If the user types and does not select, the name comes back when the list closes. An empty input has no value. The form sends the value of the selected option."
+      "text": "At rest, the input shows the name of the selected option. If the user types and does not select, the name comes back when the list closes. An empty input has no value. A value that is not in the options stays, and the input shows the value."
     },
     {
       "id": "combobox/active-option",
@@ -380,6 +393,11 @@
       "text": "The list opens 4 px from the box, below it, or above it if there is more space there. It has the width of the box and keeps it in each state. It shows a maximum of eight options and is 400 px high or less. The other options scroll."
     },
     {
+      "id": "combobox/layer",
+      "level": "MUST",
+      "text": "The list is above the page. When the combobox is in a dialog or in a bottom sheet, the list is above that surface. A press out of the list then closes only the list, and the box of the field stays available."
+    },
+    {
       "id": "combobox/screen",
       "level": "MUST",
       "inputs": [
@@ -388,7 +406,7 @@
       "classes": [
         "phone"
       ],
-      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search: the input at the top, then the options. A button closes it."
+      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search: the input at the top, then the options. A button closes it. The search stays out of the safe areas of the device."
     },
     {
       "id": "combobox/density",
@@ -416,7 +434,7 @@
     {
       "id": "combobox/moment",
       "level": "MUST",
-      "text": "The list emits the moment open when it opens and close when it closes. A change of the value emits the moment select before close. A move of the active option and a key that types emit no moment."
+      "text": "The list emits the moment open when it opens and close when it closes. A change of the value emits the moment select before close. The error emits the moment error one time, when it shows. A move of the active option and a key that types emit no moment."
     },
     {
       "id": "combobox/no-direct-feedback",
@@ -426,12 +444,54 @@
     {
       "id": "combobox/disabled",
       "level": "MUST",
-      "text": "A disabled combobox has the disabled opacity and the background fill, and its list does not open. The help text tells the cause."
+      "text": "A disabled combobox has the disabled opacity and the background fill, and its list does not open. The help text tells the cause, and no error shows."
+    },
+    {
+      "id": "combobox/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a combobox becomes disabled while it has the focus, it keeps the focus. An open list closes. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
     },
     {
       "id": "combobox/error",
       "level": "MUST",
       "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color. Assistive technology reads the error with the input."
+    },
+    {
+      "id": "combobox/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The input and the list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the list sends no message."
+    },
+    {
+      "id": "combobox/form",
+      "level": "MUST",
+      "text": "The form sends the value of the selected option with the name of the combobox."
+    },
+    {
+      "id": "combobox/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first value back. If the combobox had no value at the start, the input is empty again. A reset emits no moment."
+    },
+    {
+      "id": "combobox/autofill",
+      "level": "MUST",
+      "text": "The app can tell which data the combobox contains, for example a country. An autofill of the platform then selects the option with that value or that name. An autofill never selects a locked option."
+    },
+    {
+      "id": "combobox/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary combobox is necessary. The combobox adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
     },
     {
       "id": "combobox/tv",

@@ -72,6 +72,10 @@
     "separator.width": {
       "value": 20,
       "unit": "px"
+    },
+    "level.min-width": {
+      "value": 4.5,
+      "of": "font-size.body"
     }
   },
   "moments": [
@@ -132,7 +136,7 @@
     {
       "id": "breadcrumb/long",
       "level": "MUST",
-      "text": "The breadcrumb stays on one line. In a narrow header, a long label ends with an ellipsis. The levels become shorter before the current page. Assistive technology reads the full label."
+      "text": "The breadcrumb stays on one line. In a narrow header, a long label ends with an ellipsis. The levels become shorter before the current page, but the start of each label always shows. Assistive technology reads the full label."
     },
     {
       "id": "breadcrumb/icon",
@@ -145,12 +149,12 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Tab moves the focus to each link, in the visual sequence. The focus ring of the language shows on the link."
+      "text": "Tab moves the focus to each level, in the visual sequence. A level that starts an action is a button, and a level that opens a page is a link. The focus ring of the language shows on it. When the level with the focus becomes the page, the page gets the focus."
     },
     {
       "id": "breadcrumb/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the area is at the right and the page is at the left."
+      "text": "In a right-to-left layout, the area is at the right and the page is at the left. A label keeps the direction of its script, thus an ellipsis is at the end of the label."
     },
     {
       "id": "breadcrumb/moment",

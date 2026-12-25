@@ -247,6 +247,14 @@
       "text": "The label of a necessary field has a mark, for example an asterisk."
     },
     {
+      "id": "text-field/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary field is necessary. The field adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
+    },
+    {
       "id": "text-field/spacing",
       "level": "MUST",
       "text": "The gap between the label and the input is 6 px. The gap between the input and the help text or the error is also 6 px."
@@ -313,7 +321,16 @@
     {
       "id": "text-field/error-timing",
       "level": "MUST",
-      "text": "The field shows an error only after the user moves the focus away from the field, or sends the form. It never shows an error at each key."
+      "text": "The field shows an error only after the user moves the focus away from the field, or sends the form. It never shows an error at each key. When the value becomes correct, the error goes away immediately, also when the app changes the value."
+    },
+    {
+      "id": "text-field/press",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "If the user leaves the field with a press, the message shows after the end of the press. Thus it does not move a control away from the pointer, and one press operates."
     },
     {
       "id": "text-field/error-sign",
@@ -351,6 +368,16 @@
         "screen-reader"
       ],
       "text": "When the user sends a form with errors, move the focus to the error summary of the form."
+    },
+    {
+      "id": "text-field/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first value back and removes the message. The app gets the new value. If the app gives a different value in its own reset, that value stays. A reset emits no moment."
+    },
+    {
+      "id": "text-field/save",
+      "level": "MUST",
+      "text": "A field that saves its own value saves only a change of the user, when the focus goes out of the field or at Enter. A new value from the app is not a change of the user, and the new format of an amount is not. If a save fails, the field saves the change again at the next blur."
     },
     {
       "id": "text-field/composition",
@@ -460,6 +487,16 @@
       "text": "A disabled input has the disabled opacity and the background fill, and the user cannot change it. Its help text tells why, for example To change your number, go to Account recovery."
     },
     {
+      "id": "text-field/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a field becomes disabled while it has the focus, it keeps the focus. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
+    },
+    {
       "id": "text-field/read-only",
       "level": "MUST",
       "text": "A read-only input shows its value at the full opacity. The user can move the focus to it, and select and copy the value, but cannot change it."
@@ -487,7 +524,7 @@
     {
       "id": "text-field/moment-error",
       "level": "MUST",
-      "text": "The field emits the moment error in the frame in which the error shows. That is after the user moves away from the field or sends the form."
+      "text": "The field emits the moment error one time, in the frame in which the error shows. That is after the user moves away from the field or sends the form. A new text of the same error emits nothing."
     },
     {
       "id": "text-field/moment-warning",
@@ -613,19 +650,29 @@
       "text": "A money field gives the app an integer of the minor unit of the currency, for example 2550 for 25.50, or no value. An empty field has no value: it is not zero. The field never gives a decimal fraction."
     },
     {
+      "id": "text-field/money-limit",
+      "level": "MUST",
+      "text": "The app can limit or refuse an amount. When the focus goes out of a money field, the text is the amount of the app. The form always sends the amount of the app."
+    },
+    {
       "id": "text-field/money-currency",
       "level": "MUST",
-      "text": "The currency of the price sets the count of decimal digits: 2 for the euro, 0 for the yen, and 3 for the Kuwaiti dinar. A change of the locale changes the format only, not the value."
+      "text": "The currency of the price sets the count of decimal digits: 2 for the euro, 0 for the yen, and 3 for the Kuwaiti dinar. A change of the locale changes the format only, not the value. A change of the currency keeps the integer."
     },
     {
       "id": "text-field/money-format",
       "level": "MUST",
-      "text": "When the focus goes out of a money field, the field writes the amount in the format of the locale: its digits, its group sign, and its decimal sign. It does not change the text while the user types."
+      "text": "When the focus goes out of a money field, or at Enter, the field writes the amount in the format of the locale: its digits, its group sign, and its decimal sign. It does not change the text while the user types."
     },
     {
       "id": "text-field/money-input",
       "level": "MUST",
-      "text": "A money field accepts the Latin digits and the digits of the locale, spaces, group signs, and the symbol of the currency. It also accepts the decimal sign of a different locale if the meaning is clear, for example 25,50."
+      "text": "A money field accepts the Latin digits and the digits of the locale, group signs, spaces between the groups, and the symbol of the currency before or after the number. It also accepts the decimal sign of a different locale if the meaning is clear, for example 25,50 and 0,500. The field reads each amount that it writes."
+    },
+    {
+      "id": "text-field/money-negative",
+      "level": "MUST",
+      "text": "A money field shows and sends a negative amount that the app gives. The user can type a minus sign only if the app permits it, for example for a refund. Then the keyboard of a phone has a minus sign."
     },
     {
       "id": "text-field/money-error",

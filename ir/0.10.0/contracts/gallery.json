@@ -1,0 +1,286 @@
+{
+  "id": "gallery",
+  "name": "Gallery",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A gallery shows the photos of one item, one photo at a time. The user goes from photo to photo, and opens a photo in a full-screen viewer to see its details.",
+  "anatomy": [
+    {
+      "part": "thumbnails",
+      "role": "One small photo for each photo, at the start side. In a wide window only",
+      "optional": true
+    },
+    {
+      "part": "track",
+      "role": "The photos in one row. One photo fills the frame"
+    },
+    {
+      "part": "photo",
+      "role": "An Image frame with the ratio of the gallery"
+    },
+    {
+      "part": "arrow",
+      "role": "The two actions that go to the previous and to the next photo"
+    },
+    {
+      "part": "expand",
+      "role": "The action that opens the viewer"
+    },
+    {
+      "part": "counter",
+      "role": "The position and the number of photos, for example 2 / 6"
+    },
+    {
+      "part": "dots",
+      "role": "One dot for each photo, below the photo. In a narrow window only",
+      "optional": true
+    },
+    {
+      "part": "viewer",
+      "role": "The same photos on the full screen, each one complete, with zoom"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "selected",
+    "loading",
+    "error",
+    "disabled"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "photo.radius": "radius.lg",
+    "thumbnail.radius": "radius.md",
+    "thumbnail.selected": "color.role.fg-strong",
+    "control.fill": "color.media.scrim",
+    "control.fill.hover": "color.media.shade",
+    "control.icon": "color.media.fg",
+    "counter.fill": "color.media.scrim",
+    "counter.text": "color.media.fg",
+    "counter.size": "font-size.micro",
+    "dot.fill": "color.role.fg-faint",
+    "dot.current": "color.role.fg-strong",
+    "dot.duration": "duration.slide",
+    "dot.easing": "easing.out",
+    "viewer.fill": "color.role.bg",
+    "viewer.layer": "layer.dialog",
+    "viewer.in": "duration.base",
+    "viewer.out": "duration.fast",
+    "zoom.motion": "spring.sheet"
+  },
+  "geometry": {
+    "thumbnail.width": {
+      "value": 64,
+      "unit": "px"
+    },
+    "thumbnail.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "thumbnail.ring": {
+      "value": 1,
+      "unit": "px"
+    },
+    "thumbnail.selected-ring": {
+      "value": 2,
+      "unit": "px"
+    },
+    "photo.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "control.size": {
+      "value": 36,
+      "unit": "px"
+    },
+    "control.icon": {
+      "value": 18,
+      "unit": "px"
+    },
+    "control.inset": {
+      "value": 12,
+      "unit": "px"
+    },
+    "expand.icon": {
+      "value": 16,
+      "unit": "px"
+    },
+    "counter.height": {
+      "value": 22,
+      "unit": "px"
+    },
+    "counter.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "dot.size": {
+      "value": 6,
+      "unit": "px"
+    },
+    "dot.current-width": {
+      "value": 16,
+      "unit": "px"
+    },
+    "dot.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "dots.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "narrow.below-width": {
+      "of": "breakpoint.tablet",
+      "value": 1
+    },
+    "viewer.bar-gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "drag.slop": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At a press on an arrow, on the action of the viewer, or on a zoom action"
+    },
+    {
+      "moment": "select",
+      "when": "When a thumbnail, an arrow, or a key selects a different photo"
+    },
+    {
+      "moment": "snap",
+      "when": "When a swipe brings a different photo to the frame"
+    },
+    {
+      "moment": "open",
+      "when": "When the viewer opens"
+    },
+    {
+      "moment": "close",
+      "when": "When the viewer closes"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "gallery/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The gallery is a group with the name of the item, and the photos are the items of a list. A photo with no text of its own has the name and its position, for example Travel bag, photo 2 of 6."
+    },
+    {
+      "id": "gallery/thumbnails",
+      "level": "MUST",
+      "text": "In a window 768 px wide or more, the thumbnails are at the start side. The thumbnail of the photo that shows has a ring, and assistive technology hears that it is the current one."
+    },
+    {
+      "id": "gallery/arrows",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "The arrows show when the pointer is on the photo, and when they have the focus. An arrow that does not show takes no press: the press goes to the photo. At the first and at the last photo, one arrow is disabled."
+    },
+    {
+      "id": "gallery/keys",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The left and the right arrow keys go to the photo at that side. The row of the photos is one stop of the Tab key, also in the viewer, and the thumbnails are one stop. In the thumbnails, the focus moves with the photo."
+    },
+    {
+      "id": "gallery/swipe",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "text": "In a window less than 768 px wide, the photo goes from edge to edge with no radius. A swipe follows the finger and moves one photo. If the app keeps the old photo, the row goes back to it at the end of the swipe."
+    },
+    {
+      "id": "gallery/dots",
+      "level": "MUST",
+      "text": "The counter always shows. In a window less than 768 px wide, dots show below the photo when there are six photos or less."
+    },
+    {
+      "id": "gallery/viewer",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard"
+      ],
+      "text": "A press on the photo or on the action of the viewer opens the full screen at the same photo. The viewer shows the complete photo with no crop."
+    },
+    {
+      "id": "gallery/close",
+      "level": "MUST",
+      "text": "Escape, Back, and the close action close the viewer. The gallery then shows the photo that the viewer showed, and the focus goes back to the action that opened it."
+    },
+    {
+      "id": "gallery/zoom",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard"
+      ],
+      "text": "In the viewer, a double tap, a pinch, the zoom actions, and the plus and minus keys change the zoom from 1 to 4 times. A photo with zoom follows the finger 1 : 1 and stays in view. A different photo starts with no zoom."
+    },
+    {
+      "id": "gallery/load",
+      "level": "MUST",
+      "text": "Only the first photo of a page loads immediately. Each other photo loads when it is near the frame, and the viewer shows the photo of the gallery until the larger one is loaded."
+    },
+    {
+      "id": "gallery/announce",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "After an arrow, a key, or a thumbnail, assistive technology tells the text and the position of the new photo, also in the viewer."
+    },
+    {
+      "id": "gallery/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "A control on the photo is 36 px for pointer and 44 px for touch."
+    },
+    {
+      "id": "gallery/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the first photo is at the right, and the left arrow key goes to the next photo. A photo has no mirror."
+    },
+    {
+      "id": "gallery/motion",
+      "level": "MUST",
+      "text": "A release of a photo with zoom uses spring-sheet. With reduced motion, a new photo and a new zoom show immediately. The photo still follows the finger."
+    },
+    {
+      "id": "gallery/moment",
+      "level": "MUST",
+      "text": "The component emits select for a new photo, snap for a swipe, and open and close for the viewer."
+    },
+    {
+      "id": "gallery/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The component starts a haptic or a sound directly."
+    }
+  ]
+}

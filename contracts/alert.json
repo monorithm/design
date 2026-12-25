@@ -251,6 +251,16 @@
       "text": "An inline alert has a padding of 12 px at the top and the bottom, and 16 px at the sides. A banner has a padding of 12 px, and 16 px at the start side."
     },
     {
+      "id": "alert/align",
+      "level": "MUST",
+      "text": "The action and the close button are at the top of the alert, on the line of the title. They stay there when the text has more lines."
+    },
+    {
+      "id": "alert/long-word",
+      "level": "MUST",
+      "text": "A word or an address that is wider than the text goes to the next line. It does not go below the action or the close button, and the alert does not cut it."
+    },
+    {
       "id": "alert/gaps",
       "level": "MUST",
       "text": "The gap between the icon and the text is 12 px. The gap between the title and the text is 2 px. The gap between the action and the close button is 4 px."
@@ -302,7 +312,7 @@
     {
       "id": "alert/action",
       "level": "MUST",
-      "text": "An alert has one action or no action. The action is a small button. Its label tells the step for the user, for example Try again or Update stock."
+      "text": "An alert has one action or no action. The action is a small button: an outline button in an inline alert, and a secondary button with a fill in a banner. Its label tells the step for the user, for example Try again or Update stock."
     },
     {
       "id": "alert/action-solves",
@@ -327,6 +337,15 @@
         "voice"
       ],
       "text": "The close button has an accessible name that tells the action, for example Close. The icon is not the name."
+    },
+    {
+      "id": "alert/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When an alert with the focus goes away, the focus goes to the next control of the page, or to the previous control. After a press with a pointer, the focus does not go to a text field, because that opens the keyboard of a phone. The app can move the focus to a better place."
     },
     {
       "id": "alert/blocking",
@@ -482,7 +501,7 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "When the banner with the focus goes away, the focus goes to the first button of the next banner, or of the previous banner. With no button, the focus goes to the stack."
+      "text": "When the banner with the focus goes away, the focus goes to the first button of the next banner, or of the previous banner. With no button, the focus goes to the stack. When the user shows the banners again, the focus goes to the stack. When the stack goes away, the focus goes to the nearest control of the page."
     },
     {
       "id": "alert/stack-again",

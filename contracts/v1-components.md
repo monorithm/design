@@ -57,24 +57,76 @@ The 20 are 10 of class S, 9 of class M, and 1 of class L.
 6. Toast, Menu, and Dialog.
 7. Bottom sheet. It is last, because it uses the springs, the velocity tracker, and the conformance vectors of the motion system.
 
-## Not in version 1
+## The components after the core set
 
-These components have a page in the language. They come after version 1, when a consumer starts to use them.
+The web package has more components, for the web apps of the products. Each one has a contract in this folder. The other packages get a component when a product uses it.
 
-| Component | Class | Cause |
-| --- | --- | --- |
-| Combobox | L | A filter list with a keyboard model. A Select is sufficient for the first consumers |
-| Date picker | L | A calendar grid, ranges, and the formats of each region |
-| Data table | L | Sort, filters, selection, and pages. The web apps get it first, after version 1 |
-| Rich text editor | L | Eight formats, safe content, and a toolbar |
-| Address field | L | The rules of each country, an area, or a map pin |
-| Phone field and locale picker | M | The rules of each country |
-| Charts | L | The data visualization pattern has its own rules |
-| Media: gallery, upload, video, audio, documents | L | Each is a large component |
-| Command menu | M | Web apps only |
-| Tooltip and popover | S, M | An icon button has a text name. A tooltip is not necessary for version 1 |
-| Accordion | M | Few screens use it |
-| Notifications | M | The platform shows them, not the product |
-| Pagination and steps | S, M | Web apps only |
-| Web shell: header, sidebar, rail | L | The language site has its own shell. The web apps get it after version 1 |
-| Badge and empty state | S | Parts of other components in version 1: a count on a tab, a state of a card |
+### Text and data
+
+| Component | Class | Moments | Purpose |
+| --- | --- | --- | --- |
+| Text | S | `press` | Text gives the type scale and the text colors of the language to the words of an app: a heading, a text, and a link |
+| Prose | S | None | Prose shows a long text with eight safe formats to readers, for example a description, a note, or an article |
+| Badge | S | None | A badge gives the status of an item in one or two words, or the number of the items that wait |
+| Key-value list | S | None | A key-value list shows the details of one record: a name and its value on each row |
+| Identity line | S | `press` | An identity line shows a person or an organization: the avatar, the name, and the handle or a second text |
+| List row | S | `press` | A list row shows one item that opens something: a page, a sheet, or a menu |
+| Timeline | M | None | A timeline shows a status with steps, and the date of each step |
+| Deadline notice | M | None | A deadline notice shows the time limit of an action: the end date and the time that remains |
+| Empty state | S | None | An empty state tells why there is no content, and gives the next step |
+| Data table | L | `select`, `toggle`, `open`, `close` | A data table shows records that the user compares, finds, sorts, and selects, for example orders, files, or appointments |
+| Chart | L | `select`, `error` | A chart shows the shape of data: a change over time, or a comparison of amounts |
+
+### Fields and forms
+
+| Component | Class | Moments | Purpose |
+| --- | --- | --- | --- |
+| Form | L | `success`, `error` | A form gets data from the user in one column of fields, helps the user to correct the errors, and gives the data to the app one time |
+| Combobox | L | `open`, `select`, `close`, `error` | A combobox is a text field with a list of options |
+| Multi-combobox | L | `open`, `select`, `close`, `error` | A multi-combobox is a combobox for more than one value |
+| Date picker | L | `open`, `select`, `close`, `error` | A date picker is a field for one date |
+| Date range picker | L | `open`, `select`, `close`, `error` | A date range picker is a field for a first day and a last day, for example to filter a table and its totals |
+| Phone field | L | `open`, `select`, `close`, `error` | A phone field is a country selector with search, and an input for the national number |
+| Locale picker | L | `select` | A locale picker has two different choices: the language of the text, and the region of the formats |
+| Address field | L | `success`, `error` | An address field is a set of fields for one address |
+| Option group | S | `select`, `error` | An option group selects one value from a few short options, each in a box, for example a size |
+| Stepper | S | `select`, `error` | A stepper sets a small number, for example a quantity |
+| Slider | M | `drag-start`, `snap` | A slider sets one value, or a range of two values, between a minimum and a maximum |
+| File upload | L | `press`, `drag-start`, `select`, `snap`, `error`, `success` | A file upload adds photos, videos, and files to a form or a post |
+| Rich text editor | L | `select`, `press`, `open`, `close`, `error` | A rich text editor is a field for a long text with formats, for example a description, a note, or an article |
+
+### Navigation
+
+| Component | Class | Moments | Purpose |
+| --- | --- | --- | --- |
+| App shell | L | None | An app shell is the frame of each screen: the app bar, the primary navigation, and the content |
+| App bar | M | `press` | An app bar is the top of a screen |
+| Sidebar | M | `select` | A sidebar is the primary navigation of the web shell, in a window of 1024 px or more |
+| Navigation rail | M | `select` | A navigation rail is the primary navigation in a window of 768 to 1023 px |
+| Breadcrumb | S | `press` | A breadcrumb shows the area and the page in the header of the web shell, and opens the levels above the page |
+| Steps | S | None | Steps show the position in a flow |
+| Pagination | M | `select` | Pagination moves through a long list: with pages from a width of 768 px, and with a Load more button below it |
+
+### Overlays and actions
+
+| Component | Class | Moments | Purpose |
+| --- | --- | --- | --- |
+| Tooltip | S | None | A tooltip names a control, or tells one more fact about it, near the control |
+| Popover | M | `open`, `close` | A popover holds a small task near its trigger, without a change of the page |
+| Accordion | M | `open`, `close` | An accordion holds long secondary content in sections |
+| Action bar | S | None | An action bar puts the actions of a form, a page, or a panel in the correct order and at the correct place |
+| Command menu | L | `open`, `select`, `close` | The command menu finds a page or an action with the keyboard |
+| Notification list | M | `open`, `close`, `press`, `notify` | The notification list shows the changes that the user did not start, for example a new message or a shared file |
+
+### Media
+
+| Component | Class | Moments | Purpose |
+| --- | --- | --- | --- |
+| Image frame | S | None | An image frame shows one image at a fixed ratio |
+| Gallery | L | `press`, `select`, `snap`, `open`, `close` | A gallery shows the photos of one item, one photo at a time |
+| Video player | L | `press`, `toggle` | A video player plays one video on a page |
+| Feed video | L | `press`, `toggle` | A feed video is one post of a vertical feed |
+| Audio player | M | `press`, `select` | An audio player plays one sound item, for example a voice note or an audio file |
+| Audio recorder | L | `press`, `threshold`, `send`, `error` | An audio recorder records a short sound item, for example a voice note, and gives it to the app |
+| Document row | S | None | A document row shows one file in a list, for example a statement, an export, or a report |
+| Document viewer | L | `open`, `close`, `press` | A document viewer shows the pages of one file, for example a statement, a contract, or a receipt |

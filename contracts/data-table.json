@@ -122,6 +122,9 @@
     "cell.color": "color.role.fg",
     "cell.quiet.color": "color.role.fg-2",
     "identifier.color": "color.role.fg-strong",
+    "code.family": "font-family.code",
+    "code.size": "font-size.caption",
+    "code.color": "color.role.fg",
     "amount.color": "color.role.fg-strong",
     "sort.height": "size.control-sm",
     "sort.radius": "radius.sm",
@@ -166,7 +169,7 @@
       "unit": "px"
     },
     "actions.padding-inline": {
-      "value": 8,
+      "value": 4,
       "unit": "px"
     },
     "sort.icon": {
@@ -253,7 +256,7 @@
   "moments": [
     {
       "moment": "select",
-      "when": "At a change of the sort"
+      "when": "At a change of the sort from a header. In the list layout, the item of the Sort menu emits it"
     },
     {
       "moment": "toggle",
@@ -279,7 +282,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows a table with its name and a caption that tells the sort. Each column has a header, and the identifier is the header of its row. The list layout shows a list, with the name of each value."
+      "text": "The accessibility tree shows a table with its name and a caption that tells the sort, also when the sorted column is hidden. Each column has a header, and the identifier is the header of its row. The list layout shows a list, with the name of each value. A header that does not show still gives its name to assistive technology."
     },
     {
       "id": "data-table/keyboard",
@@ -296,7 +299,7 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "When a control goes away after its own action, for example Clear selection, the focus goes to the rows. After Load more, the focus goes to the first new row."
+      "text": "When a control goes away after its own action, the focus goes to the rows. Examples are Clear selection, and the menu of a row that removes the row. After Load more, the focus goes to the first new row."
     },
     {
       "id": "data-table/sort",
@@ -340,7 +343,7 @@
     {
       "id": "data-table/bulk",
       "level": "MUST",
-      "text": "While one row or more is selected, the bulk bar replaces the toolbar. It shows the count, the actions, and Clear selection. The rows do not move when the bar changes."
+      "text": "While one row or more is selected, the bulk bar replaces the toolbar. It shows the count, the actions, and Clear selection. The rows do not move when the bar changes. In the list layout, the bar has one row, and only its actions scroll horizontally."
     },
     {
       "id": "data-table/columns",
@@ -350,22 +353,22 @@
     {
       "id": "data-table/header",
       "level": "MUST",
-      "text": "The header stays at the top when the rows scroll. A table that is wider than its box scrolls horizontally in the box, and the identifier stays at the start side."
+      "text": "The header stays at the top when the rows scroll. A table that is wider than its box scrolls horizontally in the box, and the identifier stays at the start side. A long identifier wraps, and its column has 40 percent of the box or less. Thus it never covers the other columns."
     },
     {
       "id": "data-table/values",
       "level": "MUST",
-      "text": "Text aligns to the start side. Numbers and amounts align to the end side, with tabular figures. An amount has the decimals of its currency. The locale changes only the format, not the currency."
+      "text": "Text aligns to the start side. Numbers and amounts align to the end side, with tabular figures. An amount has the decimals of its currency. The locale changes only the format, not the currency. A code, for example the number of an order, has the font of the code."
     },
     {
       "id": "data-table/row",
       "level": "MUST",
-      "text": "A row is 44 px high. The identifier is a link to the record, and the checkbox and the actions menu are separate targets. A selected row has the accent tint, and its checkbox is on."
+      "text": "A row is 44 px high, or more when its identifier wraps. The identifier is a link to the record, and the checkbox and the actions menu are separate targets. A selected row has the accent tint, and its checkbox is on."
     },
     {
       "id": "data-table/pages",
       "level": "MUST",
-      "text": "At a width of 768 px or more, the table has pages, and the user selects the number of rows: 25, 50, or 100. At a width of less than 768 px, a button adds more rows at the end of the list."
+      "text": "At a width of 768 px or more, the table has pages, and the user selects the number of rows: 25, 50, or 100. At a width of less than 768 px, a button adds more rows at the end of the list. When all the rows are on one page, the table has no footer, unless the app asks for it."
     },
     {
       "id": "data-table/list",

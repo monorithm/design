@@ -183,6 +183,15 @@
       "text": "No part gets the focus or shows the focus ring. A loading button keeps its focus and its ring: 2 px in the ring color, 2 px from the container."
     },
     {
+      "id": "progress/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "If a new load removes the content that has the focus, the focus goes to the next item after the region that can get the focus. If there is no such item, it goes to the nearest item before the region."
+    },
+    {
       "id": "progress/target",
       "level": "MUST",
       "inputs": [

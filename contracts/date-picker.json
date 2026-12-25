@@ -236,6 +236,10 @@
     {
       "moment": "close",
       "when": "When the calendar closes, with a change of the date or with no change"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
     }
   ],
   "clauses": [
@@ -271,12 +275,12 @@
     {
       "id": "date-picker/format",
       "level": "MUST",
-      "text": "At rest, the field shows the month as a word, for example 27 Oct 2026. The placeholder shows the date sequence of the locale, for example DD/MM/YYYY."
+      "text": "At rest, the field shows the month as a word, for example 27 Oct 2026. The placeholder shows the date sequence of the locale, for example DD/MM/YYYY. If the calendar has no month numbers, the placeholder shows a sample date."
     },
     {
       "id": "date-picker/not-permitted",
       "level": "MUST",
-      "text": "A text that is not a date gives no value. A date that is not permitted also gives no value. The text stays. After the user moves away from the field, the error tells how to correct the text."
+      "text": "A text that is not a date gives no value. A date that is not permitted also gives no value. The text stays. After the user moves away from the field, the error tells how to correct the text. It shows after the end of a press, thus it does not move the control below the pointer. A form with such a text does not send: the error shows, and the first field with an error gets the focus."
     },
     {
       "id": "date-picker/locale",
@@ -286,7 +290,7 @@
     {
       "id": "date-picker/other-calendar",
       "level": "MUST",
-      "text": "The app can select a different calendar, for example the Persian calendar. The months, the years, and the typed dates are then in this calendar. The value does not change."
+      "text": "The app can select a different calendar, for example the Persian calendar. The months, the years, and the typed dates are then in this calendar. If the calendar has no month numbers, the user types the month as a word. The years of the Japanese calendar start again with each era, thus a typed date with no era is Gregorian. The value does not change."
     },
     {
       "id": "date-picker/keyboard",
@@ -318,9 +322,14 @@
       "text": "A press on a day sets the date and closes the calendar. The focus goes back to the field."
     },
     {
+      "id": "date-picker/layer",
+      "level": "MUST",
+      "text": "The calendar is above the page. When the date picker is in a dialog or in a bottom sheet, the calendar is above that surface. A press out of the calendar then closes only the calendar, and the box of the field stays available."
+    },
+    {
       "id": "date-picker/limits",
       "level": "MUST",
-      "text": "The app can set a first day, a last day, and days that are not permitted. The user cannot select a day that is not permitted. This day has the faint text color and no hover."
+      "text": "The app can set a first day, a last day, and days that are not permitted. The user cannot select a day that is not permitted. This day has the faint text color and no hover. With no limit of the app, the calendar stops at the first and at the last date of ISO 8601, in the years 0000 and 9999."
     },
     {
       "id": "date-picker/day-sign",
@@ -375,7 +384,7 @@
     {
       "id": "date-picker/moment",
       "level": "MUST",
-      "text": "The calendar emits the moment open when it opens and close when it closes. A press on a day emits the moment select before close. A typed date and a move of the focus emit no moment."
+      "text": "The calendar emits the moment open when it opens and close when it closes. A press on a day emits the moment select before close. The error emits the moment error one time, when it shows. A typed date and a move of the focus emit no moment."
     },
     {
       "id": "date-picker/no-direct-feedback",
@@ -385,12 +394,49 @@
     {
       "id": "date-picker/disabled",
       "level": "MUST",
-      "text": "A disabled date picker has the disabled opacity and the background fill, and its calendar does not open. The help text tells the cause."
+      "text": "A disabled date picker has the disabled opacity and the background fill, and its calendar does not open. The help text tells the cause, and no error shows."
+    },
+    {
+      "id": "date-picker/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a field becomes disabled while it has the focus, it keeps the focus. An open calendar closes. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
     },
     {
       "id": "date-picker/error",
       "level": "MUST",
       "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color. Assistive technology reads the error with the input."
+    },
+    {
+      "id": "date-picker/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The input, the open button, and the calendar are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the calendar sends no message."
+    },
+    {
+      "id": "date-picker/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first date back, and removes a text that is not a date and its error. If the field had no date at the start, it is empty again. A reset emits no moment."
+    },
+    {
+      "id": "date-picker/autofill",
+      "level": "MUST",
+      "text": "The app can tell which date the field contains, for example the date of birth. An autofill of the platform then sets the date."
+    },
+    {
+      "id": "date-picker/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary field is necessary. The field adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
     },
     {
       "id": "date-picker/tv",

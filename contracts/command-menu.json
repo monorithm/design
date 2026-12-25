@@ -372,7 +372,7 @@
     {
       "id": "command-menu/end",
       "level": "MUST",
-      "text": "A command can show a detail or a key at the end side. A long label goes to a second line. It does not truncate."
+      "text": "A command can show a detail or a key at the end side. A long label goes to a second line. It does not truncate. A long detail also goes to more lines, and it takes 40 % of the row at most. Thus the label stays readable."
     },
     {
       "id": "command-menu/density",

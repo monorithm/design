@@ -159,6 +159,11 @@
       "text": "The screen selects one open section at a time, or more than one. One at a time is the default: when a section opens, the open section closes. In the two modes, the user can close each section."
     },
     {
+      "id": "accordion/in-view",
+      "level": "MUST",
+      "text": "When the user opens a section and a section above it closes, the header of the press stays in the window, also during the motion."
+    },
+    {
       "id": "accordion/target",
       "level": "MUST",
       "inputs": [
@@ -174,6 +179,15 @@
         "keyboard"
       ],
       "text": "Each header is a tab stop. Enter and Space open or close its section, and the focus stays on the header. From the header of an open section, Tab moves the focus into the content."
+    },
+    {
+      "id": "accordion/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "If a section closes while the focus is in its content, its header gets the focus. If the section goes away, the header in its place gets the focus."
     },
     {
       "id": "accordion/closed",
@@ -229,7 +243,7 @@
     {
       "id": "accordion/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the text is at the right and the chevron is at the left."
+      "text": "In a right-to-left layout, the text is at the right and the chevron is at the left. The title and the summary keep the order of their characters, for example \"30 days\"."
     },
     {
       "id": "accordion/motion",

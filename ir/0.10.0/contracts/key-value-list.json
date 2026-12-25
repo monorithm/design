@@ -1,0 +1,107 @@
+{
+  "id": "key-value-list",
+  "name": "Key-value list",
+  "status": "draft",
+  "class": "S",
+  "purpose": "A key-value list shows the details of one record: a name and its value on each row.",
+  "anatomy": [
+    {
+      "part": "list",
+      "role": "The rows of one record"
+    },
+    {
+      "part": "row",
+      "role": "One name and its value"
+    },
+    {
+      "part": "key",
+      "role": "The name of the value, at the start side"
+    },
+    {
+      "part": "value",
+      "role": "The value, at the end side"
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "text.size": "font-size.small",
+    "key.color": "color.role.fg-2",
+    "value.color": "color.role.fg",
+    "value.strong.color": "color.role.fg-strong",
+    "value.strong.weight": "font-weight.strong",
+    "value.empty.color": "color.role.fg-muted"
+  },
+  "geometry": {
+    "row.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "column.gap": {
+      "value": 16,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "key-value-list/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree connects each name with its value. Assistive technology reads the name first, then the value."
+    },
+    {
+      "id": "key-value-list/layout",
+      "level": "MUST",
+      "text": "Each row has the key at the start side and the value at the end side, on one line. The gap between two rows is 8 px."
+    },
+    {
+      "id": "key-value-list/style",
+      "level": "MUST",
+      "text": "The key has the secondary text color and the value has the text color. The two have the small size."
+    },
+    {
+      "id": "key-value-list/strong",
+      "level": "MUST",
+      "text": "The most important value, for example the total, has the strong text color and the strong weight."
+    },
+    {
+      "id": "key-value-list/number",
+      "level": "MUST",
+      "text": "An amount or a number has tabular figures, and it stays on one line."
+    },
+    {
+      "id": "key-value-list/wrap",
+      "level": "MUST",
+      "text": "A long key or a long value wraps in its column, also inside a long word. The key has half of the width or less. The text is never cut and it never covers the other column."
+    },
+    {
+      "id": "key-value-list/empty-value",
+      "level": "MUST",
+      "text": "A row with no value shows a text that tells this, for example Not set, in the muted text color. The value is never blank."
+    },
+    {
+      "id": "key-value-list/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the key is at the right and the value is at the left."
+    },
+    {
+      "id": "key-value-list/control",
+      "level": "NEVER",
+      "text": "A row is a control. A value can contain a link, and then only the link is the target."
+    },
+    {
+      "id": "key-value-list/sequence",
+      "level": "SHOULD",
+      "text": "Keep the same keys in the same sequence for each record of the same type. Put the total last."
+    }
+  ]
+}

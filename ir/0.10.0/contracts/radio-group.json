@@ -1,0 +1,287 @@
+{
+  "id": "radio-group",
+  "name": "Radio group",
+  "status": "draft",
+  "class": "S",
+  "purpose": "A radio group selects one option from a list. Option cards are the variant for choices with a price or a time.",
+  "variants": [
+    {
+      "name": "list",
+      "use": "A list of rows. The default."
+    },
+    {
+      "name": "cards",
+      "use": "Option cards: choices with a price or a time, for example a delivery method or a plan."
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "group",
+      "role": "The options and the name of the group, for example Delivery method"
+    },
+    {
+      "part": "option",
+      "role": "The target: a row, or a card in the cards variant"
+    },
+    {
+      "part": "ring",
+      "role": "The control of an option. Its border and its dot show the state"
+    },
+    {
+      "part": "dot",
+      "role": "The sign of the selected option"
+    },
+    {
+      "part": "label",
+      "role": "The name of the option"
+    },
+    {
+      "part": "description",
+      "role": "Help text, or the cause when the option is disabled",
+      "optional": true
+    },
+    {
+      "part": "detail",
+      "role": "A value at the end side of a card, for example a price",
+      "optional": true
+    },
+    {
+      "part": "help",
+      "role": "One line below the options, or the cause when the group is disabled. The error replaces it",
+      "optional": true
+    },
+    {
+      "part": "error",
+      "role": "How to correct the selection. It replaces the help text",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "selected",
+    "hover",
+    "focus",
+    "pressed",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "unit": "size.control-unit",
+    "option.target": "size.target-min",
+    "ring.fill": "color.role.surface",
+    "ring.border": "color.role.field-line",
+    "selected.border": "color.role.accent",
+    "dot.fill": "color.role.accent",
+    "label.color": "color.role.fg",
+    "label.size": "font-size.body",
+    "description.color": "color.role.fg-muted",
+    "description.size": "font-size.small",
+    "detail.color": "color.role.fg-strong",
+    "card.fill": "color.role.surface",
+    "card.border": "color.role.line",
+    "card.border.hover": "color.role.line-strong",
+    "card.selected.border": "color.role.accent",
+    "card.selected.fill": "color.role.accent-soft",
+    "card.radius": "radius.lg",
+    "disabled.opacity": "opacity.disabled",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring",
+    "dot.motion": "spring.control",
+    "dot.motion.keyboard": "spring.quick",
+    "color.duration": "duration.fast",
+    "help.color": "color.role.fg-muted",
+    "help.size": "font-size.small",
+    "error.border": "color.role.danger",
+    "error.color": "color.role.danger-text",
+    "error.size": "font-size.small"
+  },
+  "geometry": {
+    "ring.size": {
+      "value": 1,
+      "of": "size.control-unit"
+    },
+    "dot.size": {
+      "value": 0.375,
+      "of": "size.control-unit"
+    },
+    "ring.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "option.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "card.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "card.padding-block": {
+      "value": 14,
+      "unit": "px"
+    },
+    "card.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "cards.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "help.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.icon-gap": {
+      "value": 6,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "select",
+      "when": "At the change of the selection, not at the end of the dot motion"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "radio-group/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows a radio group with its name. Each option is a radio button, with its label as its name and its state."
+    },
+    {
+      "id": "radio-group/name",
+      "level": "MUST",
+      "text": "The group has a name, for example Delivery method."
+    },
+    {
+      "id": "radio-group/use",
+      "level": "SHOULD",
+      "text": "Use a radio group for one option from a list. For independent options, use checkboxes."
+    },
+    {
+      "id": "radio-group/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus into the group, to the selected option, and out of the group. The arrow keys move the focus and the selection to the next or the previous option."
+    },
+    {
+      "id": "radio-group/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "The full row or the full card is the target. In the touch density, the target is 44 px high or more."
+    },
+    {
+      "id": "radio-group/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access"
+      ],
+      "text": "Keyboard focus shows the focus ring of the language: on the ring of a row, or on the full card. 2 px in the ring color, 2 px from the edge."
+    },
+    {
+      "id": "radio-group/selected-sign",
+      "level": "MUST",
+      "text": "The selected option has an accent border on the ring and an accent dot. A selected card also has an accent border and the accent tint. Color is not the only sign of the state."
+    },
+    {
+      "id": "radio-group/contrast",
+      "level": "MUST",
+      "text": "Each text of an option has a contrast of 4.5 to 1 or more, also in a selected card. Thus the accent tint of a selected card is on the surface fill."
+    },
+    {
+      "id": "radio-group/density",
+      "level": "MUST",
+      "text": "The ring follows the control unit of the density: 16 px for pointer, 20 px for touch. The dot is 0.375 of the ring."
+    },
+    {
+      "id": "radio-group/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the ring is at the right of the label, and the detail of a card is at the left."
+    },
+    {
+      "id": "radio-group/motion",
+      "level": "MUST",
+      "text": "The dot grows with spring-control. When the keyboard moves the selection, the dot grows with spring-quick. With reduced motion, the dot shows with no scale, and the change of color stays."
+    },
+    {
+      "id": "radio-group/moment",
+      "level": "MUST",
+      "text": "A change of the selection emits the moment select, at the change. The error emits the moment error one time, when it shows."
+    },
+    {
+      "id": "radio-group/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The radio group starts a haptic or a sound directly."
+    },
+    {
+      "id": "radio-group/disabled",
+      "level": "MUST",
+      "text": "A disabled option has the disabled opacity, and the user cannot select it. Its description tells why it is not available, for example Not available in your area at this time."
+    },
+    {
+      "id": "radio-group/help",
+      "level": "MUST",
+      "text": "The help text is below the options, and it is the description of the group. When the full group is disabled, the cause replaces the help text."
+    },
+    {
+      "id": "radio-group/optional",
+      "level": "MUST",
+      "text": "The name of an optional group ends with the word optional, in the muted text color. A necessary group has no mark."
+    },
+    {
+      "id": "radio-group/error",
+      "level": "MUST",
+      "text": "The error replaces the help text, with an error icon before the text, in the danger text color. The ring of each available option, or the border of each available card, takes the danger color. Assistive technology reads the error with the group and tells that the group is not valid. A selection does not remove the error: the app removes it. A disabled group shows no error."
+    },
+    {
+      "id": "radio-group/necessary",
+      "level": "MUST",
+      "text": "Assistive technology tells that a necessary group is necessary. The platform does not examine the group: it shows no message of its own, and it does not stop the form."
+    },
+    {
+      "id": "radio-group/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access",
+        "screen-reader"
+      ],
+      "text": "When the option with the focus goes away, the focus moves to the nearest available option."
+    },
+    {
+      "id": "radio-group/form",
+      "level": "MUST",
+      "text": "The form sends the value of the selected option with the name of the group."
+    },
+    {
+      "id": "radio-group/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first selection back, on the screen and in the form. The first selection can be no selection. The app gets the new value. Then Tab goes to the selected option. A reset emits no moment."
+    }
+  ]
+}

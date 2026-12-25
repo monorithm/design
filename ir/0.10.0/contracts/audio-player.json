@@ -1,0 +1,256 @@
+{
+  "id": "audio-player",
+  "name": "Audio player",
+  "status": "draft",
+  "class": "M",
+  "purpose": "An audio player plays one sound item, for example a voice note or an audio file. It shows the waveform, the time, and the speed on one line.",
+  "anatomy": [
+    {
+      "part": "container",
+      "role": "The surface with the parts on one line"
+    },
+    {
+      "part": "play",
+      "role": "The round control at the start side: play, pause, or try again. The spinner shows in it"
+    },
+    {
+      "part": "waveform",
+      "role": "The timeline: one bar for each part of the item. It is also the control that moves to a time"
+    },
+    {
+      "part": "time",
+      "role": "The current time, or the length of the item before the first play"
+    },
+    {
+      "part": "speed",
+      "role": "The control that changes the speed"
+    },
+    {
+      "part": "message",
+      "role": "The problem and the next step, when the item cannot play",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "loading",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "container.fill": "color.role.raised",
+    "container.ring": "color.role.line-subtle",
+    "container.radius": "radius.lg",
+    "container.error.fill": "color.role.danger-soft",
+    "play.fill": "color.role.primary",
+    "play.fill.hover": "color.role.primary-hover",
+    "play.icon.color": "color.role.primary-fg",
+    "play.radius": "radius.full",
+    "play.target": "size.target-min",
+    "play.press": "scale.press-icon",
+    "play.loading.fill": "color.role.selected",
+    "play.loading.color": "color.role.fg-strong",
+    "play.error.border": "color.role.danger",
+    "play.error.color": "color.role.danger-text",
+    "waveform.played": "color.role.fg-strong",
+    "waveform.remaining": "color.role.fg-faint",
+    "waveform.loading": "color.role.selected",
+    "waveform.radius": "radius.full",
+    "time.color": "color.role.fg-muted",
+    "time.size": "font-size.caption",
+    "time.family": "font-family.code",
+    "speed.fill": "color.role.selected",
+    "speed.fill.hover": "color.role.pressed",
+    "speed.color": "color.role.fg-strong",
+    "speed.height": "size.control-sm",
+    "speed.radius": "radius.md",
+    "speed.size": "font-size.caption",
+    "message.color": "color.role.danger-text",
+    "message.size": "font-size.small",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "container.ring": {
+      "value": 1,
+      "unit": "px"
+    },
+    "container.padding-block": {
+      "value": 10,
+      "unit": "px"
+    },
+    "container.padding-start": {
+      "value": 10,
+      "unit": "px"
+    },
+    "container.padding-end": {
+      "value": 12,
+      "unit": "px"
+    },
+    "container.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "play.size": {
+      "value": 40,
+      "unit": "px"
+    },
+    "play.icon": {
+      "value": 18,
+      "unit": "px"
+    },
+    "waveform.height": {
+      "value": 32,
+      "unit": "px"
+    },
+    "waveform.bar-gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "waveform.bar-min-width": {
+      "value": 2,
+      "unit": "px"
+    },
+    "waveform.bar-min-height": {
+      "value": 6,
+      "unit": "px"
+    },
+    "waveform.line-height": {
+      "value": 4,
+      "unit": "px"
+    },
+    "waveform.compact-below-width": {
+      "value": 144,
+      "unit": "px"
+    },
+    "waveform.wide-from-width": {
+      "value": 288,
+      "unit": "px"
+    },
+    "time.min-width": {
+      "value": 34,
+      "unit": "px"
+    },
+    "speed.min-width": {
+      "value": 44,
+      "unit": "px"
+    },
+    "speed.padding": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At a press on play, pause, or try again"
+    },
+    {
+      "moment": "select",
+      "when": "At the change of the speed"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "audio-player/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The player is a group with the name of the item. The round control has the name of its action: Play audio, Pause audio, or Try again."
+    },
+    {
+      "id": "audio-player/no-autoplay",
+      "level": "NEVER",
+      "text": "The audio starts with no action of the user."
+    },
+    {
+      "id": "audio-player/one-item",
+      "level": "MUST",
+      "text": "When one item starts to play, the item that played before stops and keeps its time."
+    },
+    {
+      "id": "audio-player/waveform",
+      "level": "MUST",
+      "text": "The waveform shows the played part in the strong text color and the remaining part in the faint color. With no waveform data, one line shows the two parts."
+    },
+    {
+      "id": "audio-player/seek",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "The waveform is a slider. Its value text gives the time and the length, for example 0:14 of 0:42. A press or a drag on it moves to that time. The left and right arrow keys move 5 seconds, Home goes to the start, and End goes to the end."
+    },
+    {
+      "id": "audio-player/direction",
+      "level": "MUST",
+      "text": "The waveform starts at the left in each language, and the right arrow key is always forward. The other parts follow the reading direction."
+    },
+    {
+      "id": "audio-player/time",
+      "level": "MUST",
+      "text": "Before the first play, the time shows the length of the item, or nothing when the length is not known. Then it shows the current time. The digits have the same width, and a change of the time does not move the other parts."
+    },
+    {
+      "id": "audio-player/end",
+      "level": "MUST",
+      "text": "At the end of the item, the player stops and goes back to the start. When the user moves an item that does not play to its end, the item stays there."
+    },
+    {
+      "id": "audio-player/speed",
+      "level": "MUST",
+      "text": "The speed changes in this sequence: 1, 1.5, 2, and then 1 again. The control shows the speed, and its name gives the speed."
+    },
+    {
+      "id": "audio-player/loading",
+      "level": "MUST",
+      "text": "While the player waits for data, the spinner is in the round control. Before the first play, the line of an item with no waveform data then has the quiet color. The user can still press the control to stop the wait."
+    },
+    {
+      "id": "audio-player/failed",
+      "level": "MUST",
+      "text": "When the item cannot play, the player shows the danger-soft fill, a text with the problem, and Try again in the round control. Try again loads the item again. The focus stays on the control."
+    },
+    {
+      "id": "audio-player/size",
+      "level": "MUST",
+      "text": "The loading state and the failed state do not change the height or the width of the player."
+    },
+    {
+      "id": "audio-player/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab goes to the round control, the waveform, and the speed, in this sequence. Space and Enter operate the two buttons. Each of the three shows the focus ring."
+    },
+    {
+      "id": "audio-player/density",
+      "level": "MUST",
+      "text": "The round control is 40 px for pointer and 44 px for touch. Each target is 24 px or more for pointer, and 44 px or more for touch."
+    },
+    {
+      "id": "audio-player/motion",
+      "level": "MUST",
+      "text": "With reduced motion, a press does not scale the control, and the spinner pulses. The timeline continues to show the time."
+    },
+    {
+      "id": "audio-player/moment",
+      "level": "MUST",
+      "text": "A press on the round control emits the moment press. A change of the speed emits the moment select. The player never starts a haptic or a signal sound directly. Its only sound is the item."
+    }
+  ]
+}

@@ -123,6 +123,16 @@
       "text": "The size and the line height follow the density. Display is 32 px for pointer and 30 px for touch, title-1 24 and 28, title-2 20 and 22, title-3 16 and 17, body 14 and 16, small 13 and 14, and caption 12 and 13."
     },
     {
+      "id": "text/letter-spacing",
+      "level": "MUST",
+      "text": "The letter spacing is a multiple of the font size, and it does not change with the density. Display has -0.03, title-2 and body -0.02, and title-1, title-3, body-strong, and small -0.01. Caption has 0. Each text of 12 px or less and each text in the code font also have 0."
+    },
+    {
+      "id": "text/scripts",
+      "level": "MUST",
+      "text": "Only the Latin script has the letter spacing: each other script has 0. The line height of body is 20 px for pointer and 22 px for touch in Latin, Cyrillic, and Greek. It is 24 and 28 in Arabic, Devanagari, Bengali, and Thai, 22 and 24 in Hebrew, and 22 and 26 in Chinese, Japanese, and Korean. The other styles grow in the same way. The fonts are Inter, the Noto Sans font of the script, and the font of the system. The language tag of the text selects the script, also for a part in a different language."
+    },
+    {
       "id": "text/weight",
       "level": "MUST",
       "text": "The display size, the titles, and body-strong have the strong weight. Body, small, and caption have the regular weight. One name or one value in a text can have the strong weight."

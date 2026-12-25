@@ -164,7 +164,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "One tab is selected at all times, and only its panel shows. The panels of the other tabs are not in the accessibility tree."
+      "text": "One tab is selected at all times, and only its panel shows. The panels of the other tabs are not in the accessibility tree. If the app removes the selected tab and does not select a different one, the first tab that is not disabled is selected. If the app gives a value that is not a tab, no tab is selected and no panel shows."
     },
     {
       "id": "tabs/keyboard",
@@ -215,6 +215,15 @@
         "switch-access"
       ],
       "text": "Keyboard focus shows the focus ring of the language on the tab: 2 px in the ring color, 2 px from the tab. A pointer press shows no ring."
+    },
+    {
+      "id": "tabs/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "If the tab with the focus or the panel with the focus goes away, the focus goes to the selected tab."
     },
     {
       "id": "tabs/selected-sign",

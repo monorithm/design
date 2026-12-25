@@ -22,7 +22,7 @@
     },
     {
       "part": "handle",
-      "role": "A bar of 36 × 4 px, 8 px from the top edge. It shows that the sheet moves. It is also a button for the keyboard and for assistive technology"
+      "role": "A bar of 36 \u00d7 4 px, 8 px from the top edge. It shows that the sheet moves. It is also a button for the keyboard and for assistive technology"
     },
     {
       "part": "header",
@@ -246,6 +246,15 @@
       "text": "When the sheet opens, the focus goes to the title. When the sheet closes, the focus goes back to the control that opened it."
     },
     {
+      "id": "bottom-sheet/lost-origin",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "If the control that opened the sheet is not there after the close, the focus goes to the next item. If no next item is there, it goes to the previous item, then to the container. The focus never goes to the top of the page."
+    },
+    {
       "id": "bottom-sheet/persistent-focus",
       "level": "MUST",
       "inputs": [
@@ -279,7 +288,7 @@
     {
       "id": "bottom-sheet/handle",
       "level": "MUST",
-      "text": "The handle is a bar of 36 × 4 px in the strong line color, with round ends. It is at the center of the sheet, 8 px from the top edge."
+      "text": "The handle is a bar of 36 \u00d7 4 px in the strong line color, with round ends. It is at the center of the sheet, 8 px from the top edge."
     },
     {
       "id": "bottom-sheet/header",
@@ -381,7 +390,7 @@
         "touch",
         "pointer"
       ],
-      "text": "At the release, the sheet calculates the projected point: P = x + v × 0.4995 s. The value x is the position of the sheet, and v is the velocity of the finger. The sheet goes to the snap point that is nearest to P."
+      "text": "At the release, the sheet calculates the projected point: P = x + v \u00d7 0.4995 s. The value x is the position of the sheet, and v is the velocity of the finger. The sheet goes to the snap point that is nearest to P."
     },
     {
       "id": "bottom-sheet/fling",
@@ -508,6 +517,15 @@
         "pointer"
       ],
       "text": "At Half, a scroll with a mouse wheel or a trackpad moves the sheet to Full."
+    },
+    {
+      "id": "bottom-sheet/overlay",
+      "level": "MUST",
+      "inputs": [
+        "touch",
+        "pointer"
+      ],
+      "text": "A list or a menu that opens from the sheet is above the sheet. A drag, a scroll, or an input in this overlay does not move the sheet. Escape closes the overlay first, and the sheet stays open."
     },
     {
       "id": "bottom-sheet/input-focus",
@@ -653,6 +671,15 @@
       "id": "bottom-sheet/web",
       "level": "MUST",
       "text": "On the web, a window that is less than 768 px wide shows a bottom sheet. From 768 px, it shows a side sheet. The drag operates on the handle and the header."
+    },
+    {
+      "id": "bottom-sheet/layout-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When the window becomes wider, a bottom sheet can change to a side sheet. The sheet stays open. If the focus is on the handle, which goes away, the focus goes to the title."
     },
     {
       "id": "bottom-sheet/web-back",

@@ -213,6 +213,10 @@
     {
       "moment": "close",
       "when": "When the list closes"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
     }
   ],
   "clauses": [
@@ -227,7 +231,7 @@
     {
       "id": "multi-combobox/chip",
       "level": "MUST",
-      "text": "Each selected value is a chip in the box: the name and a remove button. The box grows when the chips use more than one line."
+      "text": "Each selected value is a chip in the box: the name and a remove button. The space between two chips is 8 px. Before the first chip and before the input, it is 4 px. The box grows when the chips use more than one line. A value that is not in the options stays, and its chip shows the value."
     },
     {
       "id": "multi-combobox/more",
@@ -260,7 +264,7 @@
         "touch",
         "screen-reader"
       ],
-      "text": "The remove button has the name of its value: Remove Volta. After the press, the focus goes to the input. The target of the button has the minimum target of the density."
+      "text": "The remove button has the name of its value: Remove North. After the press, the focus goes to the input. The target of the button has the minimum target of the density."
     },
     {
       "id": "multi-combobox/keyboard",
@@ -268,7 +272,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "The keys are the keys of the combobox: the arrows move the active option, Enter adds or removes the active option, Escape closes the list, and Tab moves the focus out and does not select. A second Escape removes the text, not the values."
+      "text": "The keys are the keys of the combobox: the arrows move the active option, Enter adds or removes the active option, Escape closes the list, and Tab moves the focus out and does not select. With no active option, Enter changes nothing: the list and the text stay, and the form does not send. A second Escape removes the text, not the values."
     },
     {
       "id": "multi-combobox/count",
@@ -281,7 +285,7 @@
     {
       "id": "multi-combobox/match",
       "level": "MUST",
-      "text": "The match, the bold part of the name, the locked option, the empty query, the loading, the empty result, and the error of the list obey the rules of the combobox."
+      "text": "The match, the bold part of the name, the locked option, the empty query, the loading, the empty result, and the error of the list obey the rules of the combobox. While a search is not complete, Enter does not add one of the last results."
     },
     {
       "id": "multi-combobox/screen",
@@ -292,12 +296,39 @@
       "classes": [
         "phone"
       ],
-      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search with the same options. A button named Done closes it."
+      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search with the same options. A button named Done closes it. The search stays out of the safe areas of the device."
+    },
+    {
+      "id": "multi-combobox/layer",
+      "level": "MUST",
+      "text": "The list is above the page. When the field is in a dialog or in a bottom sheet, the list is above that surface. A press out of the list then closes only the list, and the box of the field stays available."
     },
     {
       "id": "multi-combobox/form",
       "level": "MUST",
       "text": "The form sends each selected value under the name of the field."
+    },
+    {
+      "id": "multi-combobox/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The box and the list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input, a chip, and the list sends no message."
+    },
+    {
+      "id": "multi-combobox/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first values back, and removes the text of the input. A reset emits no moment."
+    },
+    {
+      "id": "multi-combobox/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary field is necessary. The field adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
     },
     {
       "id": "multi-combobox/field",
@@ -317,7 +348,7 @@
     {
       "id": "multi-combobox/moment",
       "level": "MUST",
-      "text": "A value that is added or removed emits the moment select. The list emits open and close. A move of the active option emits no moment."
+      "text": "A value that is added or removed emits the moment select. The list emits open and close. The error emits the moment error one time, when it shows. A move of the active option emits no moment."
     },
     {
       "id": "multi-combobox/no-direct-feedback",
@@ -327,7 +358,17 @@
     {
       "id": "multi-combobox/disabled",
       "level": "MUST",
-      "text": "A disabled multi-combobox has the disabled opacity and the background fill. Its list does not open, and its chips have no remove button. The help text tells the cause."
+      "text": "A disabled multi-combobox has the disabled opacity and the background fill. Its list does not open, and its chips have no remove button. The help text tells the cause, and no error shows."
+    },
+    {
+      "id": "multi-combobox/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a field becomes disabled while it has the focus, it keeps the focus. An open list closes. If a remove button had the focus, the focus moves to the input. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
     },
     {
       "id": "multi-combobox/error",

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/monorithm/design/schemas/scripts.schema.json",
+  "title": "The script source of the language",
+  "description": "The letter spacing, the line height, and the font of a text in each script. The script of a text comes from its language tag: first the subtag of the script (sr-Latn), then the language with the region (sr-ME), then the language (sr). A language that is in no list has the values of Latin. The compiler also examines the codes, the languages, and the line heights.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["round", "scripts", "other"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "$description": { "type": "string" },
+    "round": { "type": "integer", "minimum": 1, "description": "In px. A line height with a scale of more than 1 goes up to the next multiple of this number" },
+    "scripts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "code", "languages", "font", "letterSpacing", "lineHeight"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "code": { "$ref": "#/$defs/code" },
+          "languages": { "$ref": "#/$defs/languages" },
+          "tags": { "$ref": "#/$defs/tags" },
+          "font": { "type": "string", "minLength": 1, "description": "The font of the script. It comes after the first font of the token font-family.text, thus digits and Latin names stay in that font" },
+          "letterSpacing": { "type": "boolean", "description": "True if the script has the letter spacing of the tokens. If not, its letter spacing is 0" },
+          "lineHeight": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["scale", "pointer", "touch"],
+            "properties": {
+              "scale": { "type": "number", "minimum": 1, "description": "A multiple of the line height of each text style, before the round. The scale 1 keeps the line heights of the tokens" },
+              "pointer": { "type": "integer", "minimum": 1, "description": "The line height of the body text for pointer, in px" },
+              "touch": { "type": "integer", "minimum": 1, "description": "The line height of the body text for touch, in px" }
+            }
+          }
+        }
+      }
+    },
+    "other": {
+      "description": "The scripts for which this source has no font and no line height at this time, for example Tamil, Georgian, and Armenian. They keep the line heights and the fonts of Latin, but their letter spacing is 0",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["codes", "languages"],
+      "properties": {
+        "codes": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/code" } },
+        "languages": { "$ref": "#/$defs/languages" },
+        "tags": { "$ref": "#/$defs/tags" }
+      }
+    }
+  },
+  "$defs": {
+    "code": { "type": "string", "pattern": "^[A-Z][a-z]{3}$", "description": "The code of the script in ISO 15924" },
+    "languages": {
+      "description": "The languages that usually use the script: primary subtags of BCP 47",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]{2,3}$" }
+    },
+    "tags": {
+      "description": "The languages that use the script in one region, but usually use a different script",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]{2,3}-[A-Z]{2}$" }
+    }
+  }
+}

@@ -91,7 +91,8 @@
     "press.easing": "easing.standard",
     "color.duration": "duration.fast",
     "color.easing": "easing.standard",
-    "content.fade": "duration.fast"
+    "content.fade": "duration.fast",
+    "label.line-height": "line-height.tab-label"
   },
   "geometry": {
     "bar.line": {
@@ -268,6 +269,11 @@
       "text": "The count is 5 px from the top edge of the destination. Its start edge is 6 px from the center of the icon, on the end side. A ring of 2 px in the background color goes around it."
     },
     {
+      "id": "tab-bar/count-maximum",
+      "level": "MUST",
+      "text": "A count larger than the maximum shows the maximum and a plus sign, for example 99+. The name tells the full number. The count stays in its destination: a long count goes to the start side."
+    },
+    {
       "id": "tab-bar/count-name",
       "level": "MUST",
       "inputs": [
@@ -297,6 +303,15 @@
         "switch-access"
       ],
       "text": "With a hardware keyboard, switch access, or full keyboard access, the focus ring shows on the destination. On the web, the ring is 2 px in the ring color, 2 px from the destination. A touch shows no ring."
+    },
+    {
+      "id": "tab-bar/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "If a destination changes while it has the focus, for example because it becomes disabled, the focus stays on it. If the destination goes away, the focus goes to the current destination."
     },
     {
       "id": "tab-bar/not-obscured",

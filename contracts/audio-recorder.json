@@ -257,7 +257,7 @@
     {
       "id": "audio-recorder/density",
       "level": "MUST",
-      "text": "The microphone is 52 px in the hold form. Each target is 24 px or more for pointer, and 44 px or more for touch. The start of a recording does not change the height of the recorder or the position of the microphone."
+      "text": "The microphone is 52 px in the hold form. Each target is 24 px or more for pointer, and 44 px or more for touch. When the time and the controls fit on one line, the start of a recording does not change the height of the recorder or the position of the microphone. In a smaller space, the controls go below the time."
     },
     {
       "id": "audio-recorder/motion",
