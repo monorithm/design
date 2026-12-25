@@ -1,0 +1,453 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "command-menu",
+  "name": "Command menu",
+  "status": "draft",
+  "class": "L",
+  "purpose": "The command menu finds a page or an action with the keyboard. It is for the web, for example in a dashboard or an admin console.",
+  "anatomy": [
+    {
+      "part": "scrim",
+      "role": "The dark layer that covers the page"
+    },
+    {
+      "part": "surface",
+      "role": "The raised surface of the menu"
+    },
+    {
+      "part": "input",
+      "role": "The search input at the top"
+    },
+    {
+      "part": "close",
+      "role": "The button that closes the menu. With a pointer, it shows the key Esc"
+    },
+    {
+      "part": "list",
+      "role": "The commands, in groups"
+    },
+    {
+      "part": "group-label",
+      "role": "The name of a group"
+    },
+    {
+      "part": "item",
+      "role": "A command: its icon, its label, and a detail or a key at the end side"
+    },
+    {
+      "part": "empty",
+      "role": "The text when no command matches"
+    },
+    {
+      "part": "footer",
+      "role": "The keys of the menu",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "selected",
+    "loading"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "scrim.color": "color.role.scrim",
+    "surface.fill": "color.role.raised",
+    "surface.shadow": "shadow.overlay",
+    "surface.radius": "radius.lg",
+    "surface.color": "color.role.fg",
+    "line.color": "color.role.line-subtle",
+    "input.size": "font-size.command-input",
+    "input.color": "color.role.fg",
+    "input.placeholder": "color.role.fg-muted",
+    "input.icon": "color.role.fg-muted",
+    "group-label.size": "font-size.caption",
+    "group-label.color": "color.role.fg-muted",
+    "item.size": "font-size.body",
+    "item.height": "size.control-md",
+    "item.radius": "radius.sm",
+    "item.icon": "color.role.fg-muted",
+    "item.icon-size": "size.icon",
+    "item.active-fill": "color.role.selected",
+    "item.pressed-fill": "color.role.pressed",
+    "item.match-weight": "font-weight.bold",
+    "item.match-color": "color.role.fg-strong",
+    "item.active-line": "color.role.line-strong",
+    "spinner.duration": "duration.spin",
+    "loading.delay": "duration.search-loading",
+    "count.wait": "duration.search-wait",
+    "detail.size": "font-size.caption",
+    "detail.color": "color.role.fg-muted",
+    "detail.active-color": "color.role.fg-2",
+    "key.fill": "color.role.selected",
+    "key.line": "color.role.line-strong",
+    "key.color": "color.role.fg-2",
+    "close.target": "size.target-min",
+    "layer": "layer.dialog",
+    "open.duration": "duration.fast",
+    "open.easing": "easing.out",
+    "open.scale": "scale.menu-in",
+    "close.duration": "duration.press",
+    "close.easing": "easing.in",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "surface.width": {
+      "value": 560,
+      "unit": "px"
+    },
+    "surface.top": {
+      "value": 96,
+      "unit": "px"
+    },
+    "surface.margin": {
+      "value": 16,
+      "unit": "px"
+    },
+    "surface.max-height": {
+      "value": 480,
+      "unit": "px"
+    },
+    "surface.phone-below": {
+      "value": 768,
+      "unit": "px"
+    },
+    "input.height": {
+      "value": 48,
+      "unit": "px"
+    },
+    "input.padding": {
+      "value": 14,
+      "unit": "px"
+    },
+    "input.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "input.icon": {
+      "value": 18,
+      "unit": "px"
+    },
+    "list.padding": {
+      "value": 6,
+      "unit": "px"
+    },
+    "list.group-gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "group-label.padding-top": {
+      "value": 6,
+      "unit": "px"
+    },
+    "group-label.padding-side": {
+      "value": 8,
+      "unit": "px"
+    },
+    "group-label.padding-bottom": {
+      "value": 4,
+      "unit": "px"
+    },
+    "item.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "item.padding-block": {
+      "value": 4,
+      "unit": "px"
+    },
+    "item.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "item.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "spinner.stroke": {
+      "value": 2,
+      "unit": "px"
+    },
+    "key.height": {
+      "value": 18,
+      "unit": "px"
+    },
+    "key.min-width": {
+      "value": 18,
+      "unit": "px"
+    },
+    "key.padding": {
+      "value": 4,
+      "unit": "px"
+    },
+    "key.radius": {
+      "value": 4,
+      "unit": "px"
+    },
+    "key.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "key.text": {
+      "value": 10.5,
+      "unit": "px"
+    },
+    "key.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "footer.padding-block": {
+      "value": 10,
+      "unit": "px"
+    },
+    "footer.padding-inline": {
+      "value": 14,
+      "unit": "px"
+    },
+    "footer.gap": {
+      "value": 14,
+      "unit": "px"
+    },
+    "empty.padding": {
+      "value": 20,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When the command menu opens, at the first frame of its entrance"
+    },
+    {
+      "moment": "select",
+      "when": "When the user does a command, before the moment close"
+    },
+    {
+      "moment": "close",
+      "when": "When the command menu closes, for each cause"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "command-menu/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the surface as a modal dialog with a name. The input is a combobox that controls a listbox. Each command is an option in a group with a name, and the input tells which option is active."
+    },
+    {
+      "id": "command-menu/open-keys",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Ctrl K opens the command menu from each place of the page, and Command K on a Mac. A second press closes it. The / key also opens it, but not while the user types in a field."
+    },
+    {
+      "id": "command-menu/open-block",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "While a different modal dialog is open, the keys do not open the command menu."
+    },
+    {
+      "id": "command-menu/slash-off",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "voice"
+      ],
+      "text": "The app can turn off the / key, or the two keys. Then a user of speech input does not open the menu by accident."
+    },
+    {
+      "id": "command-menu/trigger",
+      "level": "SHOULD",
+      "text": "A visible button also opens the command menu, for a user who does not know the keys. It tells assistive technology its keys."
+    },
+    {
+      "id": "command-menu/focus",
+      "level": "MUST",
+      "text": "When the menu opens, the focus goes to the input. It stays in the input while the user moves through the commands. When the menu closes, the focus goes back to the place it came from, before the app does the command. Thus a command can move the focus or open a dialog."
+    },
+    {
+      "id": "command-menu/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The down arrow and the up arrow move the active command, and they continue at the other end of the list. Enter does the active command. One command is always active, if a command matches."
+    },
+    {
+      "id": "command-menu/escape",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Escape closes the menu, also when the input has a text."
+    },
+    {
+      "id": "command-menu/pointer",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "A press on a command does it. A press on the scrim or on the close button closes the menu."
+    },
+    {
+      "id": "command-menu/select",
+      "level": "MUST",
+      "text": "When the user does a command, the menu closes, and then the app does the command."
+    },
+    {
+      "id": "command-menu/match",
+      "level": "MUST",
+      "text": "Each word of the query must be in the label, the detail, or the other names of a command. Case and accents do not change the result. The commands with a match in the label come first, and their groups too. A group with no command does not show."
+    },
+    {
+      "id": "command-menu/match-sign",
+      "level": "MUST",
+      "text": "The matched part of the label has the bold weight and the strong text color. It has no other color."
+    },
+    {
+      "id": "command-menu/no-result",
+      "level": "MUST",
+      "text": "When no command matches, the list repeats the query and tells the user what to do."
+    },
+    {
+      "id": "command-menu/loading",
+      "level": "MUST",
+      "text": "When the app needs more than 300 ms to get the commands from a server, a spinner replaces the search icon. The commands on the screen stay, and the list does not move."
+    },
+    {
+      "id": "command-menu/count",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells the number of results after the user stops typing, not at each key."
+    },
+    {
+      "id": "command-menu/reset",
+      "level": "MUST",
+      "text": "Each time that the menu opens, the input is empty."
+    },
+    {
+      "id": "command-menu/commands",
+      "level": "SHOULD",
+      "text": "The menu shows only the commands that the user can do. The label of an action starts with a verb."
+    },
+    {
+      "id": "command-menu/danger",
+      "level": "NEVER",
+      "text": "The command menu does an action that the user cannot undo without a dialog that confirms it."
+    },
+    {
+      "id": "command-menu/look",
+      "level": "MUST",
+      "text": "The menu has the raised fill, the overlay shadow, and the large radius. The input is 48 px high with a line below it, and the footer has a line above it."
+    },
+    {
+      "id": "command-menu/position",
+      "level": "MUST",
+      "text": "The menu is 560 px wide in the center of the window, and its top edge stays 96 px from the top. It does not move when the number of results changes. The list scrolls below its input."
+    },
+    {
+      "id": "command-menu/active",
+      "level": "MUST",
+      "text": "The active command has the selected fill and a line of 1 px, because color is not the only sign. Its detail has the secondary text color, for a contrast of 4.5:1 on the fill. A command at hover becomes the active command."
+    },
+    {
+      "id": "command-menu/end",
+      "level": "MUST",
+      "text": "A command can show a detail or a key at the end side. A long label goes to a second line. It does not truncate."
+    },
+    {
+      "id": "command-menu/density",
+      "level": "MUST",
+      "text": "The input text is 15 px for pointer and 16 px for touch. A command has the medium height of the density."
+    },
+    {
+      "id": "command-menu/hints",
+      "level": "MUST",
+      "text": "The footer and the key Esc show only with a pointer that can hover, from a window of 768 px wide. In other windows, a close button with an icon shows."
+    },
+    {
+      "id": "command-menu/phone",
+      "level": "MUST",
+      "classes": [
+        "phone"
+      ],
+      "text": "In a window less than 768 px wide, the menu fills the window. The last command stays above the keyboard of the screen. Back closes the menu."
+    },
+    {
+      "id": "command-menu/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the icons are at the right, and the details and the keys are at the left. A label and a detail keep the order of their characters, for example \"3 new\"."
+    },
+    {
+      "id": "command-menu/motion",
+      "level": "MUST",
+      "text": "The menu fades in from scale 0.98 for 150 ms with ease-out, and it fades out for 100 ms with ease-in. The scrim fades with it."
+    },
+    {
+      "id": "command-menu/motion-reduced",
+      "level": "MUST",
+      "text": "With reduced motion, the menu has no scale. The fade stays."
+    },
+    {
+      "id": "command-menu/moment",
+      "level": "MUST",
+      "text": "The command menu emits the moment open when it opens, select when the user does a command, and close when it closes. A move of the active command emits no moment."
+    },
+    {
+      "id": "command-menu/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The command menu starts a haptic or a sound directly."
+    },
+    {
+      "id": "command-menu/tv",
+      "level": "MUST",
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, there is no command menu: use a search page that accepts voice."
+    },
+    {
+      "id": "command-menu/car",
+      "level": "MUST",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, there is no command menu: use the search template of the platform."
+    },
+    {
+      "id": "command-menu/watch",
+      "level": "MUST",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, there is no command menu: use a list of the frequent actions."
+    },
+    {
+      "id": "command-menu/xr",
+      "level": "MUST",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the command menu stays inside the window of the app."
+    }
+  ]
+}

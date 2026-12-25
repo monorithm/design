@@ -110,6 +110,13 @@
       "path": "M12 5v14M5 12h14"
     },
     {
+      "name": "minus",
+      "group": "actions",
+      "mirror": "no",
+      "meaning": "Decrease a number, or zoom out.",
+      "path": "M5 12h14"
+    },
+    {
       "name": "close",
       "group": "actions",
       "mirror": "no",

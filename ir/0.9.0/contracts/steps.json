@@ -1,0 +1,157 @@
+{
+  "id": "steps",
+  "name": "Steps",
+  "status": "draft",
+  "class": "S",
+  "purpose": "Steps show the position in a flow. Examples are a checkout, a booking, or the setup of an account.",
+  "anatomy": [
+    {
+      "part": "list",
+      "role": "The steps of the flow, in one row"
+    },
+    {
+      "part": "step",
+      "role": "One step"
+    },
+    {
+      "part": "mark",
+      "role": "The number of the step, or a check when the step is completed"
+    },
+    {
+      "part": "label",
+      "role": "The name of the step in one or two words"
+    },
+    {
+      "part": "line",
+      "role": "Connects two steps"
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "mark.radius": "radius.full",
+    "mark.text.size": "font-size.caption",
+    "mark.done.fill": "color.role.accent",
+    "mark.done.icon": "color.role.accent-fg",
+    "mark.current.ring": "color.role.accent",
+    "mark.current.text": "color.role.accent-text",
+    "mark.upcoming.ring": "color.role.line-strong",
+    "label.size": "font-size.small",
+    "label.done.color": "color.role.fg-2",
+    "label.current.color": "color.role.fg-strong",
+    "label.current.weight": "font-weight.strong",
+    "label.upcoming.color": "color.role.fg-muted",
+    "line.done": "color.role.accent",
+    "line.upcoming": "color.role.line",
+    "motion": "duration.fast"
+  },
+  "geometry": {
+    "gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "label.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "mark.size": {
+      "value": 22,
+      "unit": "px"
+    },
+    "check.size": {
+      "value": 12,
+      "unit": "px"
+    },
+    "current.ring": {
+      "value": 2,
+      "unit": "px"
+    },
+    "upcoming.ring": {
+      "value": 1,
+      "unit": "px"
+    },
+    "line.width": {
+      "value": 1,
+      "unit": "px"
+    },
+    "line.min-length": {
+      "value": 24,
+      "unit": "px"
+    },
+    "line.min-length-narrow": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "steps/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the steps as a list with its name, for example Checkout steps. Each step is an item of the list."
+    },
+    {
+      "id": "steps/state-text",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology reads the number, the label, and the state of each step: completed, current, or not completed. It reads the current step as the current step."
+    },
+    {
+      "id": "steps/state-sign",
+      "level": "MUST",
+      "text": "Color is not the only sign of the state. A completed step has a check on the accent fill. The current step has its number in a ring of 2 px. A step that is not completed has its number in a ring of 1 px."
+    },
+    {
+      "id": "steps/one-current",
+      "level": "MUST",
+      "text": "One step or no step is the current step. The steps before it are completed. When the flow is completed, all the steps have the check."
+    },
+    {
+      "id": "steps/count",
+      "level": "SHOULD",
+      "text": "A flow has two to five steps."
+    },
+    {
+      "id": "steps/line",
+      "level": "MUST",
+      "text": "A line of 1 px connects two steps, and it is 24 px long or more. In a narrow container, it is 8 px long or more. After a completed step, the line has the accent color."
+    },
+    {
+      "id": "steps/style",
+      "level": "MUST",
+      "text": "The mark is 22 px. The label has the small size. The current label has the strong weight and the strong text color."
+    },
+    {
+      "id": "steps/narrow",
+      "level": "MUST",
+      "text": "In a narrow container, only the current step shows its label. Assistive technology reads all the labels. No step goes out of the container."
+    },
+    {
+      "id": "steps/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the first step is at the right. The check does not mirror."
+    },
+    {
+      "id": "steps/motion",
+      "level": "MUST",
+      "text": "When the current step changes, the colors change in 150 ms. Nothing moves. Thus reduced motion keeps this change."
+    },
+    {
+      "id": "steps/control",
+      "level": "NEVER",
+      "text": "A step is a control. The steps get no focus and emit no moment. The buttons of the flow move between the steps."
+    }
+  ]
+}

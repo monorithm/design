@@ -1,0 +1,289 @@
+{
+  "id": "accordion",
+  "name": "Accordion",
+  "status": "draft",
+  "class": "M",
+  "purpose": "An accordion holds long secondary content in sections. The user selects a header to open or close its section.",
+  "anatomy": [
+    {
+      "part": "container",
+      "role": "The surface that holds the sections"
+    },
+    {
+      "part": "section",
+      "role": "One header and its content"
+    },
+    {
+      "part": "header",
+      "role": "The full row that opens or closes the section: a button in a heading"
+    },
+    {
+      "part": "title",
+      "role": "The name of the section"
+    },
+    {
+      "part": "summary",
+      "role": "One line below the title that tells what is in the section",
+      "optional": true
+    },
+    {
+      "part": "chevron",
+      "role": "The sign of the state: down when the section is closed, up when it is open"
+    },
+    {
+      "part": "content",
+      "role": "The content of the section. It shows only when the section is open"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "container.fill": "color.role.surface",
+    "container.ring": "color.role.line",
+    "container.radius": "radius.lg",
+    "section.line": "color.role.line-subtle",
+    "header.height": "size.accordion-header",
+    "header.hover": "color.role.hover",
+    "header.pressed": "color.role.pressed",
+    "header.duration": "duration.fast",
+    "header.easing": "easing.standard",
+    "title.size": "font-size.accordion-title",
+    "title.line-height": "line-height.accordion-title",
+    "title.weight": "font-weight.strong",
+    "title.color": "color.role.fg-strong",
+    "summary.size": "font-size.small",
+    "summary.color": "color.role.fg-muted",
+    "chevron.color": "color.role.fg-2",
+    "content.size": "font-size.prose",
+    "content.line-height": "line-height.prose",
+    "content.color": "color.role.fg-2",
+    "open.duration": "duration.base",
+    "open.easing": "easing.in-out",
+    "focus.width": "focus.ring-width",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "container.ring": {
+      "value": 1,
+      "unit": "px"
+    },
+    "section.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "header.padding-block": {
+      "value": 10,
+      "unit": "px"
+    },
+    "header.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "header.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "text.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "chevron.size": {
+      "value": 18,
+      "unit": "px"
+    },
+    "content.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "content.padding-block-end": {
+      "value": 16,
+      "unit": "px"
+    },
+    "focus.offset": {
+      "value": -1,
+      "of": "focus.ring-width"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When a section opens, at the first frame of its motion"
+    },
+    {
+      "moment": "close",
+      "when": "When the user closes a section, at the first frame of its motion. Not when a section closes because a different section opens"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "accordion/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader",
+        "voice"
+      ],
+      "text": "Each header is a button in a heading. Its name starts with the title, and the summary comes after it. Assistive technology tells if the section is open or closed. The content of an open section is a region with the name of its header."
+    },
+    {
+      "id": "accordion/heading-level",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The screen sets the heading level of the headers: the level after the heading above the accordion. The default is level 3."
+    },
+    {
+      "id": "accordion/use",
+      "level": "SHOULD",
+      "text": "Use an accordion for long secondary content, for example the parts of an article or of an options page. Keep the content of each section short, because its height moves the content below it."
+    },
+    {
+      "id": "accordion/no-necessary-content",
+      "level": "NEVER",
+      "text": "A closed section holds an amount, a total, a warning, or a necessary action. Show this content outside the accordion."
+    },
+    {
+      "id": "accordion/one-or-more",
+      "level": "MUST",
+      "text": "The screen selects one open section at a time, or more than one. One at a time is the default: when a section opens, the open section closes. In the two modes, the user can close each section."
+    },
+    {
+      "id": "accordion/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "A press on a header opens its section, and a second press closes it. The full row is the target: the text, the chevron, and the space around them."
+    },
+    {
+      "id": "accordion/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Each header is a tab stop. Enter and Space open or close its section, and the focus stays on the header. From the header of an open section, Tab moves the focus into the content."
+    },
+    {
+      "id": "accordion/closed",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader",
+        "keyboard"
+      ],
+      "text": "The content of a closed section does not show. It is not in the accessibility tree, and it has no tab stop. Its state stays, for example a text that the user typed."
+    },
+    {
+      "id": "accordion/find",
+      "level": "SHOULD",
+      "text": "When the platform finds a text in a closed section, the section opens. Examples: the search in the page, and a link to a part of the content."
+    },
+    {
+      "id": "accordion/look",
+      "level": "MUST",
+      "text": "The container has the surface fill, the large radius, and a ring of 1 px in the line color. A line of 1 px in the subtle line color divides two sections. The content has the prose size and the secondary text color, with a padding of 16 px at the sides and below."
+    },
+    {
+      "id": "accordion/header",
+      "level": "MUST",
+      "text": "A header has a title in the strong weight, and it can have a summary 2 px below the title. A chevron of 18 px is at the end side, 12 px or more from the text. It points down when the section is closed, and up when it is open. The padding is 10 px above and below, and 16 px at the sides."
+    },
+    {
+      "id": "accordion/density",
+      "level": "MUST",
+      "text": "A header is 52 px high or more for pointer, and 56 px high or more for touch. The title is 15 px for pointer and 16 px for touch. The summary has the small size of the density."
+    },
+    {
+      "id": "accordion/wrap",
+      "level": "MUST",
+      "text": "A long title or a long summary goes to more lines, and the header becomes higher. No text is cut."
+    },
+    {
+      "id": "accordion/hover",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "A header has the hover fill at hover, only on a device with hover. At pointer down it has the pressed fill, also with touch."
+    },
+    {
+      "id": "accordion/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Keyboard focus shows the focus ring of the language on the header: 2 px in the ring color, on the inner side of its edge. A pointer press shows no ring. The ring of a control in the content is not cut."
+    },
+    {
+      "id": "accordion/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the text is at the right and the chevron is at the left."
+    },
+    {
+      "id": "accordion/motion",
+      "level": "MUST",
+      "text": "A section opens and closes in 200 ms with ease-in-out: its height changes. The chevron turns 180 degrees in the same time."
+    },
+    {
+      "id": "accordion/motion-reduced",
+      "level": "MUST",
+      "text": "With reduced motion, the section opens and closes with no animation, and the chevron changes its direction immediately. The change of the fill stays."
+    },
+    {
+      "id": "accordion/moment",
+      "level": "MUST",
+      "text": "When a section opens, the accordion emits the moment open. When the user closes a section, it emits the moment close. One action emits one moment, also when a different section closes."
+    },
+    {
+      "id": "accordion/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The accordion starts a haptic or a sound directly."
+    },
+    {
+      "id": "accordion/tv",
+      "level": "MUST",
+      "inputs": [
+        "remote"
+      ],
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, each header is a focus target. Select on the remote opens or closes its section."
+    },
+    {
+      "id": "accordion/car",
+      "level": "MUST",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, there is no accordion."
+    },
+    {
+      "id": "accordion/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, each section is a row that opens a new screen with its content."
+    },
+    {
+      "id": "accordion/xr",
+      "level": "MUST",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the accordion is the same as on a tablet. If the platform uses points, each header is 60 pt high or more."
+    }
+  ]
+}
