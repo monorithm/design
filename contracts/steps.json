@@ -66,6 +66,10 @@
       "value": 22,
       "unit": "px"
     },
+    "number.max-size": {
+      "value": 16,
+      "unit": "px"
+    },
     "check.size": {
       "value": 12,
       "unit": "px"
@@ -115,6 +119,11 @@
       "text": "Color is not the only sign of the state. A completed step has a check on the accent fill. The current step has its number in a ring of 2 px. A step that is not completed has its number in a ring of 1 px."
     },
     {
+      "id": "steps/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the marks, their rings, and the lines."
+    },
+    {
       "id": "steps/one-current",
       "level": "MUST",
       "text": "One step or no step is the current step. The steps before it are completed. When the flow is completed, all the steps have the check."
@@ -132,7 +141,7 @@
     {
       "id": "steps/style",
       "level": "MUST",
-      "text": "The mark is 22 px. The label has the small size. The current label has the strong weight and the strong text color."
+      "text": "The mark is 22 px. Its number has the caption size. It grows with the text size of the user to 16 px, thus it stays in the mark. The label has the small size. The current label has the strong weight and the strong text color."
     },
     {
       "id": "steps/narrow",
@@ -142,7 +151,7 @@
     {
       "id": "steps/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the first step is at the right. The check does not mirror."
+      "text": "In a right-to-left layout, the first step is at the right. The check does not mirror. A label keeps the direction of its script, thus an ellipsis is at the end of the label."
     },
     {
       "id": "steps/motion",

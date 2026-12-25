@@ -73,9 +73,9 @@
       "value": 20,
       "unit": "px"
     },
-    "level.min-width": {
-      "value": 4.5,
-      "of": "font-size.body"
+    "level.min-text": {
+      "value": 32,
+      "unit": "px"
     }
   },
   "moments": [
@@ -136,7 +136,7 @@
     {
       "id": "breadcrumb/long",
       "level": "MUST",
-      "text": "The breadcrumb stays on one line. In a narrow header, a long label ends with an ellipsis. The levels become shorter before the current page, but the start of each label always shows. Assistive technology reads the full label."
+      "text": "The breadcrumb stays on one line. In a narrow header, a long label ends with an ellipsis. The levels become shorter before the current page, but the start of each label shows. If there is no space for each start, all the labels become shorter, and nothing goes out of the breadcrumb. A short label has no empty space after it. Assistive technology reads the full label."
     },
     {
       "id": "breadcrumb/icon",

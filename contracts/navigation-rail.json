@@ -4,7 +4,7 @@
   "name": "Navigation rail",
   "status": "draft",
   "class": "M",
-  "purpose": "A navigation rail is the primary navigation in a window of 768 to 1023 px. It has the same destinations as the tab bar.",
+  "purpose": "A navigation rail is the primary navigation in a window of 768 to 1023 px. It has the destinations of the tab bar, and it can have more of them.",
   "anatomy": [
     {
       "part": "bar",
@@ -156,7 +156,7 @@
     {
       "id": "navigation-rail/current",
       "level": "MUST",
-      "text": "The current destination tells assistive technology that it is the current page. Its icon is on the selected fill, in a round shape of 44 by 28 px. Its label has the strong weight and the strong text color. Color is not the only sign."
+      "text": "The current destination tells assistive technology that it is the current page. Its icon is on the selected fill, in a round shape of 44 by 28 px. Its label has the strong weight and the strong text color. Color is not the only sign. A destination with more weight keeps the primary fill."
     },
     {
       "id": "navigation-rail/forced-colors",
@@ -203,7 +203,7 @@
       "inputs": [
         "pointer"
       ],
-      "text": "At hover, the mark has the hover fill and the label has the strong text color, in 150 ms."
+      "text": "At hover, the mark has the hover fill and the label has the strong text color, in 150 ms. The current destination and the destination with more weight keep their fill."
     },
     {
       "id": "navigation-rail/press",
@@ -224,7 +224,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "When the destination with the focus goes away or becomes disabled, the focus goes to the same destination, or to the current one if there is no such destination. The focus is not lost."
+      "text": "If a destination changes while it has the focus, for example because it becomes disabled, the focus stays on it. If the destination goes away, the focus goes to the current destination."
     },
     {
       "id": "navigation-rail/direction",
@@ -249,7 +249,7 @@
     {
       "id": "navigation-rail/sequence",
       "level": "SHOULD",
-      "text": "Keep the same destinations in the same sequence as in the tab bar and in the sidebar. Only the container changes."
+      "text": "Keep the destinations in the same sequence as in the tab bar and in the sidebar. Only the container changes."
     }
   ]
 }

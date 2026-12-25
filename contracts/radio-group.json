@@ -101,7 +101,10 @@
     "help.size": "font-size.small",
     "error.border": "color.role.danger",
     "error.color": "color.role.danger-text",
-    "error.size": "font-size.small"
+    "error.size": "font-size.small",
+    "group.label.size": "font-size.small",
+    "group.label.weight": "font-weight.strong",
+    "group.label.color": "color.role.fg-2"
   },
   "geometry": {
     "ring.size": {
@@ -147,6 +150,10 @@
     "error.icon-gap": {
       "value": 6,
       "unit": "px"
+    },
+    "label.gap": {
+      "value": 6,
+      "unit": "px"
     }
   },
   "moments": [
@@ -172,6 +179,11 @@
       "id": "radio-group/name",
       "level": "MUST",
       "text": "The group has a name, for example Delivery method."
+    },
+    {
+      "id": "radio-group/label",
+      "level": "MUST",
+      "text": "The name of the group looks like the label of a field: the small size, the strong weight, and the secondary text color, 6 px above the options."
     },
     {
       "id": "radio-group/use",
@@ -242,7 +254,12 @@
     {
       "id": "radio-group/disabled",
       "level": "MUST",
-      "text": "A disabled option has the disabled opacity, and the user cannot select it. Its description tells why it is not available, for example Not available in your area at this time."
+      "text": "The user cannot select a disabled option. Its ring, its label, and its detail have the disabled opacity. The description stays readable: it tells why the option is not available, for example Not available in your area at this time."
+    },
+    {
+      "id": "radio-group/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the ring and the dot of the selected option."
     },
     {
       "id": "radio-group/help",

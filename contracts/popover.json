@@ -146,7 +146,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Enter and Space on the trigger open the popover. The focus goes to the first control of the content. In a bottom sheet, the focus goes to the title."
+      "text": "Enter and Space on the trigger open the popover. The focus goes to the first control of the content. In a bottom sheet, the focus goes to the title. An app can give the focus to a different control of the task."
     },
     {
       "id": "popover/tab",
@@ -167,17 +167,22 @@
     {
       "id": "popover/close-action",
       "level": "MUST",
-      "text": "An action of the content can close the popover when the task is complete. The focus then goes back to the trigger."
+      "text": "An action of the content can close the popover when the task is complete. The focus then goes back to the trigger. When the action also opens a dialog, the focus goes to the trigger after the dialog. When the action removes the trigger, the focus goes to the nearest control of the page after a key, and to the part of the page around the trigger after a press with a pointer."
     },
     {
       "id": "popover/position",
       "level": "MUST",
-      "text": "The popover opens 4 px below the trigger, and its start edge aligns with the start edge of the trigger. If there is no space below, it opens 4 px above. It stays inside the window."
+      "text": "The popover opens 4 px below the trigger, and its start edge aligns with the start edge of the trigger. If there is no space below, it opens 4 px above. It stays inside the window. It does not make the page wider, also when a phone turns."
+    },
+    {
+      "id": "popover/trigger-hidden",
+      "level": "MUST",
+      "text": "When the page hides the trigger while the popover is open, for example when a phone turns, the popover stays in the window, at the last place of the trigger. When the popover then closes, the focus goes to a place near the trigger. It does not go to the top of the page."
     },
     {
       "id": "popover/layer",
       "level": "MUST",
-      "text": "The popover is above the page. When its trigger is in a dialog or in a bottom sheet, the popover is above that surface."
+      "text": "The popover is above the page. When its trigger is in a dialog or in a bottom sheet, the popover is above that surface. This also applies when the window becomes narrow and a side sheet becomes a modal sheet."
     },
     {
       "id": "popover/look",
@@ -187,7 +192,7 @@
     {
       "id": "popover/width",
       "level": "MUST",
-      "text": "The popover is 300 px wide. The large size is 400 px wide, for a list. In a small window, it becomes narrower. A high content scrolls inside the popover."
+      "text": "The popover is 300 px wide. The large size is 400 px wide, for a list. In a small window, it becomes narrower. A high content scrolls inside the popover. A long word or an address in the title or in the description goes to a second line."
     },
     {
       "id": "popover/density",
@@ -195,9 +200,14 @@
       "text": "The title has the body size, and the description has the caption size: 14 px and 12 px for pointer, 16 px and 13 px for touch."
     },
     {
+      "id": "popover/axes",
+      "level": "MUST",
+      "text": "The popover has the theme, the density, the motion, the language, and the direction of its trigger. When they change while the popover is open, for example with a switch in the popover, the popover changes too."
+    },
+    {
       "id": "popover/trigger-look",
       "level": "MUST",
-      "text": "While the popover is open, a trigger that is a button of the language keeps its hover look."
+      "text": "While the popover is open, a trigger that is a button of the language keeps its hover look. When only the tooltip of the trigger shows, the trigger has its look at rest."
     },
     {
       "id": "popover/phone",
@@ -205,7 +215,7 @@
       "classes": [
         "phone"
       ],
-      "text": "On a phone, and at a width of less than 768 px, the task opens in a bottom sheet with the same title and the same content. If the width changes while the popover is open, the container stays. Thus the typed text and the focus also stay."
+      "text": "On a phone, and at a width of less than 768 px, the task opens in a bottom sheet with the same title and the same content. If the width changes while the popover is open, the container stays. Thus the typed text and the focus also stay. Back closes the popover, if the browser gives Back to the page. The popover adds no entry to the history of the page. Thus a link or a router that closes the popover keeps its new address."
     },
     {
       "id": "popover/direction",

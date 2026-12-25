@@ -100,12 +100,12 @@
     {
       "id": "locale-picker/value",
       "level": "MUST",
-      "text": "The value is one locale tag in BCP 47: the language, the script if it is necessary, and the region, for example en-DE. A tag with no script selects the language with the same script: zh-TW selects zh-Hant. The form sends the tag."
+      "text": "The value is one locale tag in BCP 47: the language, the script if it is necessary, and the region, for example en-DE. A tag with no script selects the language with the same script: zh-TW selects zh-Hant. The form sends the tag. A region that the app does not have stays, and the region control shows it. A tag with no region gets the usual region of its language, or else the region of the system."
     },
     {
       "id": "locale-picker/system",
       "level": "MUST",
-      "text": "With no value, the language and the region come from the languages of the system. The picker never reads the location of the user."
+      "text": "With no value, the language and the region come from the languages of the system. A tag that the platform does not know has no effect. The picker never reads the location of the user."
     },
     {
       "id": "locale-picker/own-name",
@@ -128,7 +128,7 @@
         "pointer",
         "touch"
       ],
-      "text": "The search finds a language by its own name, by its name in the current language, and by the start of its code. When no language matches, the list tells the user what to do."
+      "text": "The search finds a language by its own name, by its name in the current language, and by the start of its code. When no language matches, the list tells the user what to do. The start of a code comes first, and a full name comes before a longer name."
     },
     {
       "id": "locale-picker/keyboard",
@@ -136,7 +136,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "The focus stays in the input. The arrow keys move the active option, and Enter selects it. With no active option, Enter changes nothing and does not send the form. Escape removes the query and does not change the language. Tab goes to the region."
+      "text": "The focus stays in the input. The arrow keys move the active option, and Enter selects it. With no active option, Enter changes nothing and does not send the form. Escape removes the query and does not change the language. Tab goes to the region. In an input method, a key that selects or removes characters does not change the list or the value."
     },
     {
       "id": "locale-picker/role",
@@ -195,6 +195,11 @@
       "text": "The locale picker starts a haptic or a sound directly."
     },
     {
+      "id": "locale-picker/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the search and the active language."
+    },
+    {
       "id": "locale-picker/disabled",
       "level": "MUST",
       "text": "In a disabled picker, the user cannot select a language or a region, and the form does not send the value."
@@ -222,6 +227,11 @@
       "id": "locale-picker/reset",
       "level": "MUST",
       "text": "A reset of the form brings the first language and the first region back, and removes the query. A reset emits no moment."
+    },
+    {
+      "id": "locale-picker/early-text",
+      "level": "MUST",
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the list shows its results."
     },
     {
       "id": "locale-picker/platform",

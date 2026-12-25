@@ -254,7 +254,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Backspace in an empty input removes the last value. Backspace in an input with text removes only text."
+      "text": "Backspace in an empty input removes the last value. Backspace in an input with text removes only text. A key that the user holds removes only text."
     },
     {
       "id": "multi-combobox/remove",
@@ -272,7 +272,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "The keys are the keys of the combobox: the arrows move the active option, Enter adds or removes the active option, Escape closes the list, and Tab moves the focus out and does not select. With no active option, Enter changes nothing: the list and the text stay, and the form does not send. A second Escape removes the text, not the values."
+      "text": "The keys are the keys of the combobox: the arrows move the active option, Enter adds or removes the active option, Escape closes the list, and Tab moves the focus out and does not select. With no active option, Enter changes nothing: the list and the text stay, and the form does not send. A second Escape removes the text, not the values. In an input method, a key that selects or removes characters does not change the list or the value."
     },
     {
       "id": "multi-combobox/count",
@@ -285,7 +285,7 @@
     {
       "id": "multi-combobox/match",
       "level": "MUST",
-      "text": "The match, the bold part of the name, the locked option, the empty query, the loading, the empty result, and the error of the list obey the rules of the combobox. While a search is not complete, Enter does not add one of the last results."
+      "text": "The match, the bold part of the name, the locked option, the empty query, the loading, the empty result, and the error of the list obey the rules of the combobox. While a search is not complete, Enter does not add one of the last results. When the list opens again, it shows the options for the text in the input."
     },
     {
       "id": "multi-combobox/screen",
@@ -301,12 +301,12 @@
     {
       "id": "multi-combobox/layer",
       "level": "MUST",
-      "text": "The list is above the page. When the field is in a dialog or in a bottom sheet, the list is above that surface. A press out of the list then closes only the list, and the box of the field stays available."
+      "text": "The list is above the page. When the field is in a dialog or in a bottom sheet, the list is above that surface. A press out of the list then closes only the list, and the box of the field stays available, also when it moves or its size changes."
     },
     {
       "id": "multi-combobox/form",
       "level": "MUST",
-      "text": "The form sends each selected value under the name of the field."
+      "text": "The form sends each selected value under the name of the field. With no value, it sends nothing."
     },
     {
       "id": "multi-combobox/field-focus",
@@ -321,6 +321,11 @@
       "id": "multi-combobox/reset",
       "level": "MUST",
       "text": "A reset of the form brings the first values back, and removes the text of the input. A reset emits no moment."
+    },
+    {
+      "id": "multi-combobox/early-text",
+      "level": "MUST",
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the list opens with its results."
     },
     {
       "id": "multi-combobox/required",
@@ -338,7 +343,7 @@
     {
       "id": "multi-combobox/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the chips start at the right, and the remove button is at the left of the name."
+      "text": "In a right-to-left layout, the chips start at the right, the remove button is at the left of the name, and the right arrow key moves the focus to the chips."
     },
     {
       "id": "multi-combobox/motion",
@@ -354,6 +359,11 @@
       "id": "multi-combobox/no-direct-feedback",
       "level": "NEVER",
       "text": "The multi-combobox starts a haptic or a sound directly."
+    },
+    {
+      "id": "multi-combobox/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the field, the edge of each chip, the edge of the list, and the active option."
     },
     {
       "id": "multi-combobox/disabled",

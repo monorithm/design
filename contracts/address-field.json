@@ -157,7 +157,7 @@
     {
       "id": "address-field/country",
       "level": "MUST",
-      "text": "The country comes first. It sets the fields, their labels, their sequence, and the necessary fields. The default is the region of the locale. If the app has no format for that region, the default is its first country."
+      "text": "The country comes first. It sets the fields, their labels, their sequence, and the necessary fields. The default is the region of the locale. If the app has no format for that region, the default is its first country. A saved address of a country with no format shows no country: the user selects one, and the address does not change before that."
     },
     {
       "id": "address-field/formats",
@@ -172,7 +172,7 @@
     {
       "id": "address-field/keep",
       "level": "MUST",
-      "text": "A different country keeps the name, the phone number, and the instructions. The other fields start empty. If the user goes back to a country, its values and its location come back."
+      "text": "A different country keeps the name, the phone number, and the instructions, if it shows these fields. The other fields start empty. If the user goes back to a country, its values and its location come back."
     },
     {
       "id": "address-field/free-text",
@@ -212,7 +212,7 @@
     {
       "id": "address-field/location",
       "level": "MUST",
-      "text": "The user can give an area or a map pin. An area is approximate and needs no permission."
+      "text": "The user can give an area or a map pin. An area is approximate and needs no permission. A saved area or a saved pin that the app does not have now stays, and the field shows it. If the app has no pin and no area for a region, the address has no location."
     },
     {
       "id": "address-field/permission",
@@ -227,7 +227,7 @@
     {
       "id": "address-field/lines",
       "level": "MUST",
-      "text": "The address shows in the format of its country. An empty part leaves no empty line and no sign. The name of the country shows only for a reader in a different country."
+      "text": "The address shows in the format of its country. An empty part leaves no empty line, no sign, and no brackets. The name of the country shows only for a reader in a different country."
     },
     {
       "id": "address-field/privacy",
@@ -261,6 +261,11 @@
       "id": "address-field/no-direct-feedback",
       "level": "NEVER",
       "text": "The address field starts a haptic or a sound directly."
+    },
+    {
+      "id": "address-field/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the button of a suggestion."
     },
     {
       "id": "address-field/disabled",

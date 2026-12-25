@@ -102,7 +102,7 @@
     {
       "id": "identity-line/long",
       "level": "MUST",
-      "text": "In a narrow container, the name and the handle stay on one line and end with an ellipsis. The handle becomes shorter before the name. Assistive technology reads the full text."
+      "text": "In a narrow container, the handle becomes shorter before the name, and it ends with an ellipsis. A name that is longer than the line goes to a second line, and it is never cut. Assistive technology reads the full text."
     },
     {
       "id": "identity-line/link",

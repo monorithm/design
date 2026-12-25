@@ -254,6 +254,11 @@
       "text": "The current destination has the strong text color on its icon and its label, and its label has the strong weight. The icon is not filled. Color is not the only sign of the state."
     },
     {
+      "id": "tab-bar/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the current destination, the count, the dot, and the focus ring."
+    },
+    {
       "id": "tab-bar/primary-destination",
       "level": "MUST",
       "text": "One destination can have more weight, for example Create. Its icon is on the primary fill, in a shape of 38 by 28 px. It keeps its label, and it is not a floating button."
@@ -412,7 +417,7 @@
     {
       "id": "tab-bar/layouts",
       "level": "MUST",
-      "text": "The tab bar shows only in the phone layout, in a window with a width of 320 to 767 px. From 768 px, a rail of 72 px with the same destinations replaces it. From 1024 px, the sidebar replaces it."
+      "text": "The tab bar shows only in the phone layout, in a window with a width of 320 to 767 px. From 768 px, a rail of 72 px replaces it. From 1024 px, the sidebar replaces it. The two have the same destinations in the same sequence, and they can have more of them."
     },
     {
       "id": "tab-bar/foldable",

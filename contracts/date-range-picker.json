@@ -253,12 +253,12 @@
         "keyboard",
         "pointer"
       ],
-      "text": "Escape and a press out of the picker close it, and the range of the field does not change. The focus goes back to the trigger."
+      "text": "Escape and a press out of the picker close it, and the range of the field does not change. A press on the label or on the trigger also closes it. The content of the picker does not change while it fades out. The focus goes back to the trigger."
     },
     {
       "id": "date-range-picker/layer",
       "level": "MUST",
-      "text": "The picker is above the page. When the date range picker is in a dialog or in a bottom sheet, the picker is above that surface. A press out of the picker then closes only the picker, and the box of the field stays available."
+      "text": "The picker is above the page. When the date range picker is in a dialog or in a bottom sheet, the picker is above that surface. A press out of the picker then closes only the picker, and the box of the field stays available, also when it moves or its size changes."
     },
     {
       "id": "date-range-picker/clear",
@@ -327,6 +327,11 @@
       "text": "The date range picker starts a haptic or a sound directly."
     },
     {
+      "id": "date-range-picker/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the trigger, the edge of the picker, the first day, the last day, the days between them, and the selected preset."
+    },
+    {
       "id": "date-range-picker/disabled",
       "level": "MUST",
       "text": "A disabled date range picker has the disabled opacity and the background fill, and its picker does not open. The help text tells the cause, and no error shows."
@@ -353,7 +358,7 @@
         "keyboard",
         "pointer"
       ],
-      "text": "The trigger and the picker are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the trigger and the picker sends no message."
+      "text": "The trigger and the picker are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the trigger and the picker sends no message. When the picker starts to close, the trigger has the focus again. Thus the next key is for the field, also while the picker fades out."
     },
     {
       "id": "date-range-picker/reset",

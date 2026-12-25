@@ -126,7 +126,7 @@
   },
   "geometry": {
     "trigger.padding": {
-      "value": 12,
+      "value": 10,
       "unit": "px"
     },
     "trigger.border": {
@@ -134,7 +134,7 @@
       "unit": "px"
     },
     "chevron.inset": {
-      "value": 12,
+      "value": 10,
       "unit": "px"
     },
     "chevron.gap": {
@@ -398,6 +398,11 @@
       "id": "select/disabled",
       "level": "MUST",
       "text": "A disabled select has the disabled opacity and the background fill, and its list does not open. It stays in the focus order. Its help text tells why the select is not available. A disabled select shows no error."
+    },
+    {
+      "id": "select/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the trigger, the edge of the list, and the active option."
     },
     {
       "id": "select/disabled-option",

@@ -167,7 +167,7 @@
     {
       "id": "segmented-control/density",
       "level": "MUST",
-      "text": "The track is 32 px high for pointer and 44 px high for touch. The label is 14 px for pointer and 16 px for touch. An icon is 16 px for pointer and 20 px for touch."
+      "text": "The track is 32 px high for pointer and 44 px high for touch, or more when a label is longer than its segment. The label is 14 px for pointer and 16 px for touch. An icon is 16 px for pointer and 20 px for touch."
     },
     {
       "id": "segmented-control/segment",
@@ -190,6 +190,11 @@
         "phone"
       ],
       "text": "On a phone, the segmented control fills the width of its container. Each segment has the same width."
+    },
+    {
+      "id": "segmented-control/wrap",
+      "level": "MUST",
+      "text": "The control is not wider than its container. A label that is longer than its segment goes to a second line, and it is never cut."
     },
     {
       "id": "segmented-control/hover",
@@ -251,6 +256,11 @@
       "id": "segmented-control/disabled",
       "level": "MUST",
       "text": "A disabled segment has the disabled opacity, and the user cannot select it. Its description tells assistive technology why it is not available, for example Not possible in this view."
+    },
+    {
+      "id": "segmented-control/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the track and the selected segment."
     },
     {
       "id": "segmented-control/disabled-cause",

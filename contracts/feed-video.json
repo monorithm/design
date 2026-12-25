@@ -66,12 +66,15 @@
     },
     {
       "moment": "toggle",
-      "when": "When the user turns the sound on or off"
+      "when": "When the user turns the sound on or off, or presses an action that has two states"
     }
   ],
   "tokens": {
     "picture.fill": "color.media.ground",
     "picture.ratio": "ratio.story",
+    "picture.ratio.square": "ratio.square",
+    "picture.ratio.portrait": "ratio.portrait",
+    "picture.ratio.wide": "ratio.wide",
     "picture.radius": "radius.lg",
     "center.fill": "color.media.scrim",
     "center.icon.color": "color.media.fg",
@@ -244,7 +247,7 @@
         "pointer",
         "keyboard"
       ],
-      "text": "With reduced motion or the data saver, the video does not start. The post shows the poster, the play icon, and the length, and with the data saver a label. The browser does not load the video before the press. A press plays this video only."
+      "text": "With reduced motion or the data saver, the video does not start. The post shows the poster, the play icon, and the length, and with the data saver a label. In a low picture, the length does not show where the information is, but assistive technology still tells it. The browser does not load the video before the press. A press plays this video only."
     },
     {
       "id": "feed-video/press",
@@ -274,7 +277,7 @@
     {
       "id": "feed-video/layout",
       "level": "MUST",
-      "text": "In a window less than 768 px wide, the picture goes from edge to edge with no radius, and the actions are on the picture. In a wider window, the picture is one column at the center with the ratio of the video and the large radius, and the actions are next to it, at the end side. The information ends below the top row. Longer information scrolls, also with the arrow keys, and a press on its text is a press on the picture."
+      "text": "In a window less than 768 px wide, the picture goes from edge to edge with no radius, and the actions are on the picture. A video that is not 9:16 shows complete there. In a wider window, the picture is one column at the center with the ratio of the video and the large radius, and the actions are next to it, at the end side. With no feed, a picture of 1:1 or 16:9 is too low for the actions. Thus the actions are next to it in each window. The ratio is 1:1, 4:5, 9:16, or 16:9. The information ends below the top row. Longer information scrolls, also with the arrow keys, and a press on its text is a press on the picture."
     },
     {
       "id": "feed-video/waiting",
@@ -301,14 +304,19 @@
       "text": "The control of the sound and each action are 44 px or more in the two densities. The number of an action is a part of its target. The complete picture is the target of play and pause."
     },
     {
+      "id": "feed-video/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, the parts on the picture keep their colors, because the theme of the system does not change a picture. The actions next to the picture and the message of a video that failed have system colors."
+    },
+    {
       "id": "feed-video/motion",
       "level": "MUST",
-      "text": "With reduced motion, an arrow key shows the new post immediately, and a press does not scale a control."
+      "text": "When the icon of a control changes, the old icon fades out, and the new icon fades in and grows from 0.8 in 150 ms. Only the filled icon of Save grows from 0 with spring-pop, and it goes out in 100 ms. With reduced motion, the icons only fade, in 100 ms, an arrow key shows the new post immediately, and a press does not scale a control."
     },
     {
       "id": "feed-video/moment",
       "level": "MUST",
-      "text": "Play and pause from a press emit the moment press, and the control of the sound emits the moment toggle with on or off. A start or a stop from a scroll emits nothing. The component never starts a haptic or a signal sound directly."
+      "text": "Play and pause from a press emit the moment press, and the control of the sound emits the moment toggle with on or off. An action with two states, for example Save, also emits toggle. A start or a stop from a scroll emits nothing. The component never starts a haptic or a signal sound directly."
     }
   ]
 }

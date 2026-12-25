@@ -63,6 +63,11 @@
     {
       "part": "scrim",
       "role": "The dark layer behind the action sheet. The menu on a larger screen has no scrim"
+    },
+    {
+      "part": "check",
+      "role": "The sign of the value that applies, at the end side of its item. Only in a group that selects a value",
+      "optional": true
     }
   ],
   "states": [
@@ -70,7 +75,8 @@
     "hover",
     "focus",
     "pressed",
-    "disabled"
+    "disabled",
+    "selected"
   ],
   "axes": [
     "theme",
@@ -92,6 +98,7 @@
     "label.size": "font-size.body",
     "icon.size": "size.icon",
     "icon.color": "color.role.fg-muted",
+    "check.color": "color.role.accent",
     "shortcut.fill": "color.role.selected",
     "shortcut.line": "color.role.line-strong",
     "shortcut.color": "color.role.fg-2",
@@ -124,7 +131,8 @@
     "reduced.in.duration": "duration.fast",
     "reduced.out.duration": "duration.press",
     "tv.focus.motion": "spring.quick",
-    "tv.focus.scale": "scale.tv-focus"
+    "tv.focus.scale": "scale.tv-focus",
+    "check.size": "size.icon"
   },
   "geometry": {
     "menu.offset": {
@@ -264,12 +272,17 @@
     {
       "id": "menu/use",
       "level": "SHOULD",
-      "text": "Use a menu for a list of actions. To select one value from a list, use a select. To name a control, use a tooltip. For a small task with no page change, use a popover."
+      "text": "Use a menu for a list of actions, or for the values of a filter chip. To select one value from a list in a form, use a select. To name a control, use a tooltip. For a small task with no page change, use a popover."
     },
     {
       "id": "menu/trigger",
       "level": "MUST",
       "text": "The trigger is a button or an icon button, for example an icon button with three dots. While the menu is open, the trigger keeps its hover look."
+    },
+    {
+      "id": "menu/trigger-element",
+      "level": "MUST",
+      "text": "A different control can be the trigger, for example an avatar button or a menu chip. It keeps its look, its name, and its disabled state. It tells that it opens a menu, and it tells if the menu is open. It can also emit its own moment at the press."
     },
     {
       "id": "menu/position",
@@ -343,6 +356,11 @@
       "id": "menu/group",
       "level": "MUST",
       "text": "A group label names the items below it, for example the name of a product. It has the caption size and the muted text color. Its padding is 6 px at the top, 8 px at the sides, and 4 px at the bottom."
+    },
+    {
+      "id": "menu/choice",
+      "level": "MUST",
+      "text": "A group can select one value, for example the values of a filter. The item of the value that applies has a check in the accent color at the end side, and its label has the strong weight. Assistive technology tells which value applies. A press on an item selects its value and closes the menu. A move of the focus does not select a value."
     },
     {
       "id": "menu/separator",
@@ -472,6 +490,11 @@
       "id": "menu/disabled",
       "level": "MUST",
       "text": "A disabled item has the disabled opacity and does not start its action. The arrow keys can move the focus to it. Its description tells assistive technology why the action is not possible."
+    },
+    {
+      "id": "menu/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the menu and the active item."
     },
     {
       "id": "menu/disabled-trigger",

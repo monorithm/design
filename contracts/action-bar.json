@@ -34,6 +34,7 @@
     "direction"
   ],
   "tokens": {
+    "action.padding": "space.1",
     "bar.fill": "color.role.surface",
     "bar.line": "color.role.line-subtle",
     "bar.margin": "space.4",
@@ -43,6 +44,7 @@
     "bar.tab-bar": "size.tab-bar",
     "stack.action.height": "size.control-lg",
     "start.color": "color.role.fg-muted",
+    "start.gap": "space.2",
     "start.size": "font-size.small"
   },
   "geometry": {
@@ -103,17 +105,17 @@
     {
       "id": "action-bar/start",
       "level": "MUST",
-      "text": "A status text or a separate action stays at the start side of the row, for example Delete or Saved. In the column, it is last, below the other actions."
+      "text": "A status text or a separate action stays at the start side of the row, for example Delete or Saved. In the column, it is last, below the other actions. An action next to a text, for example Undo after Saved, keeps its size in the column. A long text goes to more lines."
     },
     {
       "id": "action-bar/wrap",
       "level": "MUST",
-      "text": "If the actions do not fit in the row, they go to a second row at the end side. An action does not go out of the bar, and its label does not truncate."
+      "text": "If the actions do not fit in the row, they go to a second row at the end side. An action does not go out of the bar, and its label does not truncate: a label that is longer than the bar goes to a second line."
     },
     {
       "id": "action-bar/bottom",
       "level": "MUST",
-      "text": "The bar can stay at the bottom edge of the screen while the content scrolls. It then has the surface fill, a line of 1 px in the subtle line color at its top edge, and a padding of 16 px. In a window that is less than 320 px high, for example at a zoom of 400%, the bar stays at the end of the content."
+      "text": "The bar can stay at the bottom edge of the screen while the content scrolls. It then has the surface fill, a line of 1 px in the subtle line color at its top edge, and a padding of 16 px. In a window that is less than 320 px high, for example at a zoom of 400%, the bar stays at the end of the content. The height that the screen keyboard covers does not count, for example on a phone in landscape."
     },
     {
       "id": "action-bar/flush",
@@ -126,17 +128,17 @@
       "inputs": [
         "touch"
       ],
-      "text": "A bar at the bottom edge stays above the screen keyboard and above the bottom safe area."
+      "text": "A bar at the bottom edge stays above the screen keyboard and above the bottom safe area. In a panel or a sheet that scrolls by itself, the bar moves up only by the part of the panel that the keyboard covers."
     },
     {
       "id": "action-bar/tab-bar",
       "level": "MUST",
-      "text": "On a phone, a bar at the bottom edge of a page stays above the tab bar. The tab bar then has the bottom safe area."
+      "text": "On a phone, a bar at the bottom edge of a page stays above the tab bar. The tab bar then has the bottom safe area. A bar in a panel that ends above the tab bar stays at the bottom edge of the panel, also after the panel moves with the page."
     },
     {
       "id": "action-bar/focus-hidden",
       "level": "NEVER",
-      "text": "The bar covers the control that gets the focus. The content scrolls until the control is above the bar. The scroll waits for the end of a press, thus the press operates the correct control."
+      "text": "The bar covers the control that has the focus, or the line that the user writes. The content scrolls until the control is above the bar, also when the bar or the screen keyboard becomes higher. The scroll waits for the end of a press, thus the press operates the correct control."
     },
     {
       "id": "action-bar/role",

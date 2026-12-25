@@ -160,6 +160,7 @@
     "keyboard-toolbar.fill": "color.role.raised",
     "keyboard-toolbar.line": "color.role.line",
     "keyboard-toolbar.button.radius": "radius.md",
+    "keyboard-toolbar.button.color": "color.role.fg",
     "disabled.opacity": "opacity.disabled",
     "disabled.fill": "color.role.bg",
     "color.duration": "duration.fast",
@@ -400,7 +401,7 @@
     {
       "id": "rich-text-editor/name",
       "level": "MUST",
-      "text": "The label shows above the box at all times and is the name of the text box. A press on the label moves the focus to the text. Assistive technology reads the text box as a text box with more than one line, with the help text or the error as its description."
+      "text": "The label shows above the box at all times and is the name of the text box. A press on the label moves the focus to the text. Assistive technology reads the text box as a text box with more than one line, with the help text or the error as its description. The text box of the full-screen editor has the same description."
     },
     {
       "id": "rich-text-editor/toolbar",
@@ -479,7 +480,7 @@
       "classes": [
         "tablet"
       ],
-      "text": "On a tablet, the toolbar is above the on-screen keyboard while the user writes. With a hardware keyboard, it is at the top of the box."
+      "text": "On a tablet, the toolbar is above the on-screen keyboard while the user writes. With a hardware keyboard, it is at the top of the box. When the user moves the page, the toolbar stays above the keyboard. When the user zooms the page, the text does not jump."
     },
     {
       "id": "rich-text-editor/screen",
@@ -509,6 +510,11 @@
       "text": "When the full-screen editor opens, the focus goes to the text, and the keyboard opens. When it closes, the focus goes back to the field. The page behind it is not available."
     },
     {
+      "id": "rich-text-editor/caret",
+      "level": "MUST",
+      "text": "When the on-screen keyboard opens, the line with the caret goes into view: it is above the keyboard and above the toolbar. It stays there while the user writes. The page behind a dialog does not move."
+    },
+    {
       "id": "rich-text-editor/layout-change",
       "level": "MUST",
       "text": "When the window changes its width, the text, the draft, and the focus stay."
@@ -519,7 +525,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Escape moves the focus from the text to the toolbar. Tab then goes to the next control of the page. Assistive technology tells this with the text box. Thus a keyboard user does not get stuck."
+      "text": "Escape moves the focus from the text to the toolbar. Tab then goes past the text one time, to the next control. In a full-screen editor with no change, Escape closes the editor. Assistive technology tells with the text box what Escape does. Thus a keyboard user does not get stuck."
     },
     {
       "id": "rich-text-editor/announce",
@@ -572,7 +578,7 @@
     {
       "id": "rich-text-editor/direction",
       "level": "MUST",
-      "text": "Each block takes the direction of its own text. In a right-to-left layout, the toolbar starts at the right, and the arrow keys follow it. Undo and redo mirror."
+      "text": "Each block takes the direction of its own text. In a right-to-left layout, the toolbar starts at the right, and the arrow keys follow it. Undo and redo mirror. The count keeps the direction of its language."
     },
     {
       "id": "rich-text-editor/motion",

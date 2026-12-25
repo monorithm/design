@@ -94,6 +94,10 @@
       "value": 2,
       "unit": "px"
     },
+    "text.min-width": {
+      "value": 11,
+      "of": "font-size.small"
+    },
     "icon.size": {
       "value": 18,
       "unit": "px"
@@ -124,7 +128,15 @@
     {
       "id": "deadline-notice/action",
       "level": "MUST",
-      "text": "After the end, the action is not available. It stays in the focus order, and its description tells that the time ended. When the action goes away while it has the focus, the notice gets the focus."
+      "text": "After the end, the action is not available. It stays in the focus order, and its description tells that the time ended."
+    },
+    {
+      "id": "deadline-notice/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When the action goes away while it has the focus, the notice gets the focus. When the notice goes away with the focus, the focus does not go to the top of the page. After a key, it goes to the nearest control of the page. After a press with a pointer, it goes to the part of the page around the notice."
     },
     {
       "id": "deadline-notice/remaining",
@@ -134,7 +146,7 @@
     {
       "id": "deadline-notice/update",
       "level": "MUST",
-      "text": "The notice updates itself while the screen is open. It changes to the ended state at the end of the time, with no action of the user."
+      "text": "The notice updates itself while the screen is open. It changes to the ended state at the end of the time, with no action of the user. After a sleep of the device, it shows the true time as soon as the screen shows."
     },
     {
       "id": "deadline-notice/announce",
@@ -142,7 +154,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "When the state changes while the screen is open, assistive technology tells the new text one time, and it does not interrupt the user. It does not tell each minute."
+      "text": "When the state changes while the screen is open, assistive technology tells the new text one time, and it does not interrupt the user. It does not tell each minute. Assistive technology never finds an old time there."
     },
     {
       "id": "deadline-notice/time-zone",
@@ -157,12 +169,12 @@
     {
       "id": "deadline-notice/layout",
       "level": "MUST",
-      "text": "The clock is 18 px, at the start side of the text. The time that remains is below the title. A long text wraps and is never cut."
+      "text": "The clock is 18 px, at the start side of the text. The time that remains is below the title. A long text wraps and is never cut. The text has a line of 11 times its size or more, or its longest word when that is more. When the action leaves less space, it goes below the text. With forced colors, a border shows the shape of the notice."
     },
     {
       "id": "deadline-notice/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the clock is at the right and the action is at the left. The clock does not mirror."
+      "text": "In a right-to-left layout, the clock is at the right and the action is at the left. The clock does not mirror. The title and the time that remains keep the direction of their script."
     },
     {
       "id": "deadline-notice/no-direct-feedback",

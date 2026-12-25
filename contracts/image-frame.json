@@ -75,8 +75,12 @@
     "ratio.wide": "ratio.wide",
     "shape.fill": "color.role.selected",
     "shape.shimmer": "color.skeleton.shimmer",
+    "shape.shimmer.limit": "duration.shimmer-limit",
     "image.fade": "duration.fast",
     "image.easing": "easing.standard",
+    "shared.duration": "duration.page",
+    "shared.easing": "easing.in-out",
+    "shared.reduced.fade": "duration.fast",
     "message.color": "color.role.fg-muted",
     "message.size": "font-size.caption"
   },
@@ -131,7 +135,7 @@
     {
       "id": "image-frame/loading",
       "level": "MUST",
-      "text": "While the image loads, the frame has the raised color and a ring of 1 px. With no thumbnail, the shape of a skeleton with its shimmer fills the frame."
+      "text": "While the image loads, the frame has the raised color and a ring of 1 px. With no thumbnail, the shape of a skeleton with its shimmer fills the frame. The shimmer stops after 5 s."
     },
     {
       "id": "image-frame/thumbnail",
@@ -177,9 +181,19 @@
       "text": "The alternative text is the name of the image in each state. Assistive technology does not read the thumbnail, the shape, or a decorative image."
     },
     {
+      "id": "image-frame/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of a frame that loads, that failed, or that waits for the processing."
+    },
+    {
       "id": "image-frame/motion",
       "level": "MUST",
       "text": "With reduced motion, the shimmer does not show, and the sharp image shows with no fade."
+    },
+    {
+      "id": "image-frame/shared-element",
+      "level": "SHOULD",
+      "text": "A photo that is on a card and on the page that the card opens moves from the one place to the other in 360 ms, with the ease-in-out curve. It keeps its proportions. With reduced motion, the photo does not move: the new image replaces the old image in a fade of 150 ms."
     },
     {
       "id": "image-frame/density",

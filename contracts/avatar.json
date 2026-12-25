@@ -238,6 +238,11 @@
       "text": "In a group, each item after the first overlaps the item before it by 8 px, at its start side. On each item, a ring of 2 px in the surface color replaces the avatar ring."
     },
     {
+      "id": "avatar/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of each avatar, also in a group."
+    },
+    {
       "id": "avatar/count",
       "level": "MUST",
       "text": "The count item has the shape, the size, and the initials style of an avatar, on the pressed fill."

@@ -104,7 +104,7 @@
   "moments": [
     {
       "moment": "select",
-      "when": "At each change of the number"
+      "when": "At a press that changes the number"
     },
     {
       "moment": "error",
@@ -145,7 +145,7 @@
     {
       "id": "stepper/limits",
       "level": "MUST",
-      "text": "The number does not go below the minimum or above the maximum. At a limit, the button for that direction has the disabled opacity, and a press on it does nothing. When a limit changes, the number obeys the new limit."
+      "text": "The number does not go below the minimum or above the maximum. At a limit, the button for that direction has the disabled opacity, and a press on it does nothing. When a limit changes, a number that the stepper keeps obeys the new limit, and the app gets the new number. A number that the app controls, and a first number out of the limits, stay until the next press."
     },
     {
       "id": "stepper/live",
@@ -196,12 +196,12 @@
     {
       "id": "stepper/error",
       "level": "MUST",
-      "text": "The error replaces the help text, with an error icon before the text. The line around the control takes the danger color."
+      "text": "The error replaces the help text, with an error icon before the text. The line around the control takes the danger color, and the group has the invalid state. Thus a form with this error does not send its data."
     },
     {
       "id": "stepper/moment",
       "level": "MUST",
-      "text": "A change of the number emits the moment select, at the change. A press at a limit emits no moment. The stepper emits the moment error when the error shows."
+      "text": "A press that changes the number emits the moment select, at the change. A press at a limit, a new limit, and a reset of the form emit no moment. The stepper emits the moment error when the error shows."
     },
     {
       "id": "stepper/no-direct-feedback",
@@ -216,7 +216,7 @@
     {
       "id": "stepper/form",
       "level": "MUST",
-      "text": "The form sends the number with the name of the stepper, in Latin digits. A reset of the form brings the first number back."
+      "text": "The form sends the number with the name of the stepper, in Latin digits. A reset of the form brings the first number back. If the first number is out of the limits at that time, the number goes to the limit."
     }
   ]
 }

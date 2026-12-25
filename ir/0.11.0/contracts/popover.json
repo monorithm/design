@@ -1,0 +1,277 @@
+{
+  "id": "popover",
+  "name": "Popover",
+  "status": "draft",
+  "class": "M",
+  "purpose": "A popover holds a small task near its trigger, without a change of the page. Example: copy a link.",
+  "anatomy": [
+    {
+      "part": "trigger",
+      "role": "The button that opens the popover"
+    },
+    {
+      "part": "surface",
+      "role": "The raised surface with the task"
+    },
+    {
+      "part": "title",
+      "role": "The name of the task"
+    },
+    {
+      "part": "description",
+      "role": "One line of help below the title",
+      "optional": true
+    },
+    {
+      "part": "content",
+      "role": "The controls of the task"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "surface.fill": "color.role.raised",
+    "surface.shadow": "shadow.overlay",
+    "surface.radius": "radius.lg",
+    "surface.color": "color.role.fg",
+    "title.size": "font-size.body",
+    "title.weight": "font-weight.strong",
+    "title.color": "color.role.fg-strong",
+    "description.size": "font-size.caption",
+    "description.color": "color.role.fg-muted",
+    "open.duration": "duration.fast",
+    "open.easing": "easing.out",
+    "open.scale": "scale.menu-in",
+    "close.duration": "duration.press",
+    "close.easing": "easing.in",
+    "layer": "layer.popover",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "surface.width": {
+      "value": 300,
+      "unit": "px"
+    },
+    "surface.width-large": {
+      "value": 400,
+      "unit": "px"
+    },
+    "surface.padding": {
+      "value": 16,
+      "unit": "px"
+    },
+    "surface.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "surface.offset": {
+      "value": 4,
+      "unit": "px"
+    },
+    "header.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "open.offset": {
+      "value": 4,
+      "unit": "px"
+    },
+    "sheet.below": {
+      "value": 768,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When the popover opens, at the first frame of its entrance"
+    },
+    {
+      "moment": "close",
+      "when": "When the popover closes, for each cause"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "popover/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the surface as a dialog that is not modal. Its title is its name, and the line below the title is its description."
+    },
+    {
+      "id": "popover/trigger-state",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The trigger is a button. It tells assistive technology that it opens a dialog, and if the dialog is open."
+    },
+    {
+      "id": "popover/use",
+      "level": "SHOULD",
+      "text": "Use a popover for a small task with one to three controls. To name a control, use a tooltip. For a list of actions, use a menu. For a decision that stops the task, use a dialog."
+    },
+    {
+      "id": "popover/title",
+      "level": "MUST",
+      "text": "A popover always has a title. If the content shows the title itself, the popover hides its own title and keeps it as its name."
+    },
+    {
+      "id": "popover/pointer",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "A press on the trigger opens the popover, and a second press closes it. A press out of the popover closes it."
+    },
+    {
+      "id": "popover/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Enter and Space on the trigger open the popover. The focus goes to the first control of the content. In a bottom sheet, the focus goes to the title. An app can give the focus to a different control of the task."
+    },
+    {
+      "id": "popover/tab",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus through the controls of the popover, then to the next control after the trigger. The popover does not hold the focus inside it."
+    },
+    {
+      "id": "popover/escape",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Escape closes the popover, and the focus goes back to the trigger."
+    },
+    {
+      "id": "popover/close-action",
+      "level": "MUST",
+      "text": "An action of the content can close the popover when the task is complete. The focus then goes back to the trigger. When the action also opens a dialog, the focus goes to the trigger after the dialog. When the action removes the trigger, the focus goes to the nearest control of the page after a key, and to the part of the page around the trigger after a press with a pointer."
+    },
+    {
+      "id": "popover/position",
+      "level": "MUST",
+      "text": "The popover opens 4 px below the trigger, and its start edge aligns with the start edge of the trigger. If there is no space below, it opens 4 px above. It stays inside the window. It does not make the page wider, also when a phone turns."
+    },
+    {
+      "id": "popover/trigger-hidden",
+      "level": "MUST",
+      "text": "When the page hides the trigger while the popover is open, for example when a phone turns, the popover stays in the window, at the last place of the trigger. When the popover then closes, the focus goes to a place near the trigger. It does not go to the top of the page."
+    },
+    {
+      "id": "popover/layer",
+      "level": "MUST",
+      "text": "The popover is above the page. When its trigger is in a dialog or in a bottom sheet, the popover is above that surface. This also applies when the window becomes narrow and a side sheet becomes a modal sheet."
+    },
+    {
+      "id": "popover/look",
+      "level": "MUST",
+      "text": "The popover has the raised fill, the overlay shadow, the large radius, and a padding of 16 px. The gap between the title, the content, and the actions is 12 px. It has no scrim."
+    },
+    {
+      "id": "popover/width",
+      "level": "MUST",
+      "text": "The popover is 300 px wide. The large size is 400 px wide, for a list. In a small window, it becomes narrower. A high content scrolls inside the popover. A long word or an address in the title or in the description goes to a second line."
+    },
+    {
+      "id": "popover/density",
+      "level": "MUST",
+      "text": "The title has the body size, and the description has the caption size: 14 px and 12 px for pointer, 16 px and 13 px for touch."
+    },
+    {
+      "id": "popover/axes",
+      "level": "MUST",
+      "text": "The popover has the theme, the density, the motion, the language, and the direction of its trigger. When they change while the popover is open, for example with a switch in the popover, the popover changes too."
+    },
+    {
+      "id": "popover/trigger-look",
+      "level": "MUST",
+      "text": "While the popover is open, a trigger that is a button of the language keeps its hover look. When only the tooltip of the trigger shows, the trigger has its look at rest."
+    },
+    {
+      "id": "popover/phone",
+      "level": "MUST",
+      "classes": [
+        "phone"
+      ],
+      "text": "On a phone, and at a width of less than 768 px, the task opens in a bottom sheet with the same title and the same content. If the width changes while the popover is open, the container stays. Thus the typed text and the focus also stay. Back closes the popover, if the browser gives Back to the page. The popover adds no entry to the history of the page. Thus a link or a router that closes the popover keeps its new address."
+    },
+    {
+      "id": "popover/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the popover aligns with the right edge of the trigger."
+    },
+    {
+      "id": "popover/motion",
+      "level": "MUST",
+      "text": "The popover opens from the corner of the trigger. It starts 4 px nearer to the trigger at scale 0.98, and it fades in for 150 ms with ease-out. It fades out for 100 ms with ease-in."
+    },
+    {
+      "id": "popover/motion-reduced",
+      "level": "MUST",
+      "text": "With reduced motion, the popover has no move and no scale. The fade stays."
+    },
+    {
+      "id": "popover/moment",
+      "level": "MUST",
+      "text": "The popover emits the moment open when it opens, and close when it closes."
+    },
+    {
+      "id": "popover/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The popover starts a haptic or a sound directly."
+    },
+    {
+      "id": "popover/tv",
+      "level": "MUST",
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, the task opens in a side panel from the right edge. Back closes it, and the focus goes back to the trigger."
+    },
+    {
+      "id": "popover/car",
+      "level": "MUST",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, there is no popover: use a list template of the platform."
+    },
+    {
+      "id": "popover/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, the task is a full screen in one column."
+    },
+    {
+      "id": "popover/xr",
+      "level": "MUST",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the popover opens next to its trigger, inside the window."
+    }
+  ]
+}

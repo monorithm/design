@@ -133,6 +133,10 @@
       "value": 144,
       "unit": "px"
     },
+    "waveform.small-below-width": {
+      "value": 72,
+      "unit": "px"
+    },
     "waveform.wide-from-width": {
       "value": 288,
       "unit": "px"
@@ -244,9 +248,14 @@
       "text": "The round control is 40 px for pointer and 44 px for touch. Each target is 24 px or more for pointer, and 44 px or more for touch."
     },
     {
+      "id": "audio-player/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the surface and of each control, the waveform, and the played part."
+    },
+    {
       "id": "audio-player/motion",
       "level": "MUST",
-      "text": "With reduced motion, a press does not scale the control, and the spinner pulses. The timeline continues to show the time."
+      "text": "When the icon of the round control changes, the old icon fades out, and the new icon fades in and grows from 0.8 in 150 ms. With reduced motion, the icons only fade, in 100 ms, a press does not scale the control, and the spinner pulses. The timeline continues to show the time."
     },
     {
       "id": "audio-player/moment",

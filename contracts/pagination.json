@@ -126,6 +126,11 @@
       "text": "One page is the current page, and it tells assistive technology this. It has the selected fill, a border of 1 px, and the strong weight. Color is not the only sign. When a list becomes shorter than the current page, the last page is the current page."
     },
     {
+      "id": "pagination/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the current page and its focus ring."
+    },
+    {
       "id": "pagination/layouts",
       "level": "MUST",
       "text": "In a window of 768 px or more, the pages show. Below 768 px, the count and the Load more button show. The two never show at the same time."
@@ -143,7 +148,7 @@
     {
       "id": "pagination/one-page",
       "level": "MUST",
-      "text": "When all the items fit on one page, the pages do not show."
+      "text": "When all the items fit on one page, the pages do not show. While the app does not know the number of the pages, for example during a load, the last number stays."
     },
     {
       "id": "pagination/url",
@@ -188,12 +193,20 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Tab moves the focus to each control, in the visual sequence. The focus ring of the language shows on it. After a change of the page, the focus stays on the control. When that control goes away, the focus moves to the current page."
+      "text": "Tab moves the focus to each control, in the visual sequence. The focus ring of the language shows on it."
+    },
+    {
+      "id": "pagination/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "After a change of the page, the focus stays on the control. When that control goes away, the focus moves to the current page. When the layout hides that control, the focus moves to the part that shows. A focus with its ring then also comes into the window, but after a touch the page does not move. With no part, the focus moves to the nearest control."
     },
     {
       "id": "pagination/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the first page is at the right, and the two arrows mirror."
+      "text": "In a right-to-left layout, the first page is at the right, and the two arrows mirror. The count keeps the direction of its script."
     },
     {
       "id": "pagination/moment",

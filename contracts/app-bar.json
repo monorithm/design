@@ -187,7 +187,7 @@
         "touch",
         "screen-reader"
       ],
-      "text": "The switcher is at the start of a bar of 52 px with no line: the avatar of 32 px, the name of the current account, and a chevron. It is one button that opens the list of the accounts. Its name tells the action and the current account."
+      "text": "The switcher is at the start of a bar of 52 px with no line. It shows the avatar of 32 px, the name of the current account, and a chevron. It is one button that opens the list of the accounts. Its name tells the action and the current account."
     },
     {
       "id": "app-bar/back",

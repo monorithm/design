@@ -92,7 +92,7 @@
     {
       "id": "key-value-list/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the key is at the right and the value is at the left."
+      "text": "In a right-to-left layout, the key is at the right and the value is at the left. A key and a value keep the direction of their script."
     },
     {
       "id": "key-value-list/control",

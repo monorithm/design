@@ -146,7 +146,7 @@
     {
       "id": "form/error-time",
       "level": "MUST",
-      "text": "An error shows only after the user moves the focus out of its field, or after the user sends the form. No new error shows while the user types. A field with an open list or an open calendar keeps the focus: its error waits."
+      "text": "An error shows only after the user moves the focus out of its field, or after the user sends the form. No new error shows while the user types. A press on the label of a field keeps the focus in the field. A field with an open list or an open calendar also keeps the focus: its error waits until the user goes to a different field."
     },
     {
       "id": "form/correct",
@@ -156,7 +156,7 @@
     {
       "id": "form/summary",
       "level": "MUST",
-      "text": "When the user sends a form with errors, a summary shows above the first field and gets the focus. It tells the number of the fields to correct. It lists each error one time, in the sequence of the fields, with the label of the field."
+      "text": "When the user sends a form with errors, a summary shows above the first field and gets the focus. It tells the number of the fields to correct. It lists each error one time, in the sequence of the fields, with the label of the field and the text that the field shows. A group of options is one field. The title of the summary is in view, also when the summary is higher than the window."
     },
     {
       "id": "form/summary-field",
@@ -167,7 +167,7 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "Each error in the summary is a button that moves the focus to its field and brings the field into view. This applies to each field of the language, for example an input, a select, a checkbox, a slider, and a date. In a radio group, the selected option gets the focus, or the first option. In an editor, the text gets the focus, not the toolbar."
+      "text": "Each error in the summary is a button that moves the focus to its field and brings the field into view. This applies to each field of the language, for example an input, a select, a checkbox, a slider, and a date. In a radio group, the selected option gets the focus, or the first option. In an editor, the text gets the focus, not the toolbar. If the field is in a closed section, the section opens. If a field is higher than the window, its control with the focus is in view."
     },
     {
       "id": "form/summary-stable",
@@ -187,17 +187,27 @@
     {
       "id": "form/server-errors",
       "level": "MUST",
-      "text": "The app can give errors for the fields by name after the send, for example from its server. They show at the fields and in the summary. An error of the server goes away when the value of its field changes. The user can also send the same value again. An error for no field is a text in the summary."
+      "text": "The app can give errors for the fields by name after the send, for example from its server. They show at the fields and in the summary. An error of the server goes away when the user changes the value of its field. A change by the app does not remove it, for example when the app removes a space at the end of a text. The user can also send the same value again. An error for no field is a text in the summary."
+    },
+    {
+      "id": "form/outside",
+      "level": "MUST",
+      "text": "A field in a different place of the page can belong to the form. The form shows its error, lists it in the summary, and sends its value, the same as for a field in the form."
     },
     {
       "id": "form/failure",
       "level": "MUST",
-      "text": "If a send fails with no answer, the form keeps its data, and the summary tells the user to try again."
+      "text": "If a send fails with no answer, the form keeps its data, and the summary tells the user to try again. This also applies when the check of the app fails."
     },
     {
       "id": "form/send",
       "level": "MUST",
-      "text": "A form with no error gives its data to the app one time: the name and the value of each field."
+      "text": "A form with no error gives its data to the app one time: the name and the value of each field, and of the action that sends the form. An error in a disabled field or in a field of a different form does not stop the send. If the app stops the send, the form does nothing."
+    },
+    {
+      "id": "form/draft",
+      "level": "MUST",
+      "text": "An action can send the form with no check, for example \"Save the draft\". Then no new error shows, and the app gets the data that the form has."
     },
     {
       "id": "form/enter",
@@ -205,7 +215,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Enter in a field with one line sends the form, the same as a press on the primary action."
+      "text": "Enter in a field with one line sends the form, the same as a press on the primary action. This also applies when a different action sends the form too, for example \"Save as a draft\"."
     },
     {
       "id": "form/press",
@@ -232,9 +242,14 @@
       "text": "The browser examines a field and shows its own error message. The app finds the errors, and the form shows them in the look of the language."
     },
     {
+      "id": "form/privacy",
+      "level": "NEVER",
+      "text": "The data of the user goes into the address of the page, also when the user sends the form before the script of the page operates."
+    },
+    {
       "id": "form/reset",
       "level": "MUST",
-      "text": "A reset of the form removes each error and the summary, and each field goes back to its first value. If the app stops the reset, nothing changes."
+      "text": "A reset of the form removes each error and the summary, and each field goes back to its first value. A reset emits no error. If the app stops the reset, nothing changes."
     },
     {
       "id": "form/actions",
@@ -247,7 +262,7 @@
       "classes": [
         "phone"
       ],
-      "text": "At a width of less than 768 px, the actions are in one column with the primary action first. They have the width of the fields. They stay at the bottom edge while the fields scroll, above the screen keyboard."
+      "text": "At a width of less than 768 px, the actions are in one column with the primary action first. They have the width of the fields. They stay at the bottom edge while the fields scroll, above the screen keyboard, and the field that has the focus stays above them. If the keyboard leaves less than 320 px of the window, the actions are at the end of the fields."
     },
     {
       "id": "form/role",
@@ -263,7 +278,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Keyboard focus shows the focus ring of the language on the summary and on each error in it: 2 px in the ring color."
+      "text": "Tab goes from the summary to each error in it. This applies to each browser, also to Safari with its default setting. Keyboard focus shows the focus ring of the language on the summary and on each error in it: 2 px in the ring color."
     },
     {
       "id": "form/focus-kept",
@@ -282,7 +297,7 @@
     {
       "id": "form/motion",
       "level": "MUST",
-      "text": "The summary fades in 150 ms. It does not move and does not shake, and the page goes to it with no scroll animation."
+      "text": "The summary fades in 150 ms. It does not move and does not shake, and the page goes to it with no scroll animation, also when the app has such an animation."
     },
     {
       "id": "form/motion-reduced",

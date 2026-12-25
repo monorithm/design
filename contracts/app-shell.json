@@ -67,6 +67,7 @@
     "skip.radius": "radius.md",
     "page-head.line.color": "color.role.line-subtle",
     "focus.width": "focus.ring-width",
+    "focus.color": "color.role.ring",
     "focus.offset": "focus.ring-offset"
   },
   "geometry": {
@@ -98,6 +99,10 @@
       "value": 16,
       "unit": "px"
     },
+    "page-head.text-min-width": {
+      "value": 14,
+      "of": "font-size.body"
+    },
     "page-head.padding-end": {
       "value": 20,
       "unit": "px"
@@ -115,7 +120,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows one banner, one navigation landmark with a name, and one main region. A container that does not show is not in the tree and not in the focus order."
+      "text": "The accessibility tree shows one banner, one landmark of the primary navigation with a name, and one main region. A breadcrumb in the app bar is a landmark of its own. A container that does not show is not in the tree and not in the focus order."
     },
     {
       "id": "app-shell/layouts",
@@ -144,6 +149,14 @@
         "keyboard"
       ],
       "text": "When a bar goes away, or when the layout changes, the focus is not lost. A destination with the focus keeps it in the bar that shows. When no bar takes its place, the focus goes to the content. An overlay that a bar opened gives the focus back to a control that shows."
+    },
+    {
+      "id": "app-shell/new-screen",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When a different screen opens and an element of the old content had the focus, the focus goes to the content. The app can then move it to a better place, for example to Back. While a screen shows, it keeps the focus of its own elements. A content that has no part of the old content is a different screen, also with the same destination."
     },
     {
       "id": "app-shell/detail",
@@ -192,12 +205,35 @@
     {
       "id": "app-shell/content",
       "level": "MUST",
-      "text": "The content is not wider than 1200 px, and it is at the center of the space next to the navigation. Its margin at each side is 16 px below 768 px, 24 px from 768 to 1023 px, and 40 px from 1024 px, in each density. There are 28 px above it and 48 px below it. Below the app bar of a phone, there are 16 px above it. A screen can also use the full space."
+      "text": "The content is not wider than 1200 px, and it is at the center of the space next to the navigation. The margin at each side is the same in each density. It is 16 px below 768 px, 24 px from 768 to 1023 px, and 40 px from 1024 px. There are 28 px above it and 48 px below it. Below the app bar of a phone, there are 16 px above it. A screen can also use the full space."
+    },
+    {
+      "id": "app-shell/side-sheet",
+      "level": "MUST",
+      "classes": [
+        "tablet",
+        "laptop",
+        "desktop"
+      ],
+      "text": "While a side sheet is open, the app bar, the navigation, and the content are next to it. The sheet covers no part of them."
     },
     {
       "id": "app-shell/page-head",
       "level": "MUST",
-      "text": "The head of a page has the title as a heading, one line of text below it, and the actions of the page at the end side. The title is the main heading of the screen. In the phone layout, the title does not show when the app bar has the main heading, and the text and the actions stay. A line of 1 px separates the head from the content. Below 768 px, the actions are below the text. They are also below it when they leave less than one third of the width for the title."
+      "text": "The head of a page has a title and one line of text below it. The actions of the page are at the end side. A line of 1 px separates the head from the content."
+    },
+    {
+      "id": "app-shell/page-title",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The title is the main heading of the screen. In the phone layout, the title does not show when the app bar has the main heading. The text and the actions stay."
+    },
+    {
+      "id": "app-shell/page-actions",
+      "level": "MUST",
+      "text": "Below 768 px, the actions are below the text. In a wider window, they are also below it when they leave too little width for the title. The title needs one third of the width, 14 times the text size, and its longest word."
     },
     {
       "id": "app-shell/narrow",
@@ -212,7 +248,7 @@
     {
       "id": "app-shell/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the sidebar and the rail are at the right."
+      "text": "In a right-to-left layout, the sidebar and the rail are at the right. The title and the text of a page keep the direction of their script."
     },
     {
       "id": "app-shell/moment",

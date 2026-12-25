@@ -211,6 +211,11 @@
       "text": "The track is 6 px high, with the full radius and the selected color. The fill has the full radius and the accent color."
     },
     {
+      "id": "progress/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the track, the fill, and the edge of each skeleton shape."
+    },
+    {
       "id": "progress/label",
       "level": "MUST",
       "text": "A bar shows its label and its percentage on one line, 8 px above the track, for example Uploading 3 photos 64%. The label is at the start side. The percentage is at the end side, with tabular figures."

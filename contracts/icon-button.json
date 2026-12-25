@@ -21,6 +21,14 @@
     {
       "name": "round",
       "use": "Search and the account, on the raised fill. Use it only for these two actions."
+    },
+    {
+      "name": "primary",
+      "use": "The main action of a row that has no space for a label, for example Send. It is round."
+    },
+    {
+      "name": "destructive",
+      "use": "An action that removes data, for example Delete."
     }
   ],
   "anatomy": [
@@ -60,7 +68,7 @@
     "container.target": "size.target-min",
     "icon.size": "size.icon",
     "icon.color": "color.role.fg",
-    "ghost.fill.hover": "color.role.hover",
+    "ghost.fill.hover": "color.role.selected",
     "outline.border": "color.role.line",
     "outline.border.hover": "color.role.line-strong",
     "outline.fill.hover": "color.role.selected",
@@ -70,6 +78,13 @@
     "round.fill": "color.role.raised",
     "round.fill.hover": "color.role.selected",
     "round.icon": "color.role.fg-2",
+    "primary.radius": "radius.full",
+    "primary.fill": "color.role.primary",
+    "primary.fill.hover": "color.role.primary-hover",
+    "primary.icon": "color.role.primary-fg",
+    "destructive.fill": "color.role.danger-soft",
+    "destructive.fill.hover": "color.role.danger-soft-strong",
+    "destructive.icon": "color.role.danger-text",
     "pressed.fill": "color.role.pressed",
     "badge.fill": "color.role.accent",
     "badge.ring": "color.role.bg",
@@ -80,7 +95,12 @@
     "press.scale": "scale.press-icon",
     "press.duration": "duration.press",
     "press.easing": "easing.standard",
-    "color.duration": "duration.fast"
+    "color.duration": "duration.fast",
+    "icon.from": "scale.icon-in",
+    "icon.duration": "duration.fast",
+    "icon.reduced": "duration.press",
+    "save.motion": "spring.pop",
+    "save.out": "easing.in"
   },
   "geometry": {
     "badge.size": {
@@ -104,6 +124,10 @@
     {
       "moment": "press",
       "when": "When the user releases the pointer on the icon button, or presses Enter or Space. Not at pointer down"
+    },
+    {
+      "moment": "toggle",
+      "when": "When the user presses an icon button that has two states, with on or off. It replaces press"
     }
   ],
   "clauses": [
@@ -149,12 +173,22 @@
     {
       "id": "icon-button/icon",
       "level": "MUST",
-      "text": "The icon has the icon size of the density, at the center of the container. Assistive technology does not read the icon."
+      "text": "The icon has the icon size of the density, at the center of the container. Assistive technology does not read the icon. An action with two states, for example Save, can have an icon for each state, and assistive technology tells the state."
     },
     {
       "id": "icon-button/round",
       "level": "SHOULD",
       "text": "Use the round variant only for search and for the account."
+    },
+    {
+      "id": "icon-button/primary",
+      "level": "SHOULD",
+      "text": "Use the primary variant for the main action of a row that has no space for a label, for example Send. It is round, with the primary fill. A row has one primary action."
+    },
+    {
+      "id": "icon-button/destructive",
+      "level": "MUST",
+      "text": "An icon button for an action that removes data has the soft danger fill, and its icon has the danger text color. Color is not the only sign: the accessible name tells the action with a verb, for example Delete the photo."
     },
     {
       "id": "icon-button/badge",
@@ -200,12 +234,12 @@
     {
       "id": "icon-button/motion",
       "level": "MUST",
-      "text": "With reduced motion, the press has no scale. The change of color stays."
+      "text": "When the icon changes with the state, the old icon fades out, and the new icon fades in and grows from 0.8 in 150 ms. Only the filled icon of Save grows from 0 with spring-pop, and it goes out in 100 ms. With reduced motion, the press has no scale, and the icons only fade, in 100 ms. The change of color stays."
     },
     {
       "id": "icon-button/moment",
       "level": "MUST",
-      "text": "A press emits the moment press when the user releases the pointer on the icon button, or presses Enter or Space. A disabled icon button emits no moment."
+      "text": "A press emits the moment press when the user releases the pointer on the icon button, or presses Enter or Space. An action with two states emits the moment toggle with on or off in its place. A disabled icon button emits no moment."
     },
     {
       "id": "icon-button/no-direct-feedback",

@@ -421,6 +421,11 @@
       "text": "A disabled action has the disabled opacity, and it does not start its action. The dialog tells why the action is not possible."
     },
     {
+      "id": "dialog/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of the dialog."
+    },
+    {
       "id": "dialog/surfaces",
       "level": "MUST",
       "text": "The title, the text, and the actions stay the same on each device class. Only the container, the place, and the input change."

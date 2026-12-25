@@ -111,7 +111,8 @@
     "side-sheet.out.duration": "duration.base",
     "side-sheet.out.easing": "easing.in",
     "reduced.in.duration": "duration.fast",
-    "reduced.out.duration": "duration.press"
+    "reduced.out.duration": "duration.press",
+    "line.color": "color.role.line-subtle"
   },
   "geometry": {
     "handle.top": {
@@ -135,6 +136,14 @@
     {
       "moment": "drag-start",
       "when": "At the first move past the slop of 8 px, at the first frame of the 1 : 1 tracking. Not at pointer down, and not for a tap"
+    },
+    {
+      "moment": "threshold",
+      "variants": [
+        "on",
+        "off"
+      ],
+      "when": "On when the drag gets to the point where a release closes the sheet. Off when the sheet goes back"
     },
     {
       "moment": "snap",
@@ -243,7 +252,15 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "When the sheet opens, the focus goes to the title. When the sheet closes, the focus goes back to the control that opened it."
+      "text": "When the sheet opens, the focus goes to the title. An app can give the focus to a control of the sheet, for example the search field of a list. When the sheet closes, the focus goes back to the control that opened it."
+    },
+    {
+      "id": "bottom-sheet/focus-view",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When the keyboard gives the focus to a control that is out of view, the sheet goes to the first snap point that shows the control above the footer. At Full, the content scrolls to the control."
     },
     {
       "id": "bottom-sheet/lost-origin",
@@ -296,6 +313,11 @@
       "text": "The header has the title and the count at the start side, and the close button at the end side. The title has the title-3 size, the strong weight, and the strong text color. The count has the muted text color."
     },
     {
+      "id": "bottom-sheet/lines",
+      "level": "MUST",
+      "text": "While a part of the content is out of view, a line of 1 px is below the header and above the footer. The lines have the subtle line color."
+    },
+    {
       "id": "bottom-sheet/drag-area",
       "level": "MUST",
       "inputs": [
@@ -312,7 +334,7 @@
     {
       "id": "bottom-sheet/snap-only",
       "level": "MUST",
-      "text": "The sheet stops only at its snap points. It opens at Half."
+      "text": "The sheet stops only at its snap points. It opens at Half. If the user must see all the content, for example the options of a product, the sheet can open at Full."
     },
     {
       "id": "bottom-sheet/snap-values",
@@ -332,7 +354,7 @@
     {
       "id": "bottom-sheet/short-content",
       "level": "MUST",
-      "text": "If the content is shorter than Half, the sheet has one snap point at the height of the content."
+      "text": "A sheet is never higher than its content. If the content is shorter than Half, or higher than Half by less than one row (44 px), the sheet has one snap point at the height of the content. If the content is shorter than the screen, Full is the height of the content."
     },
     {
       "id": "bottom-sheet/use",
@@ -448,6 +470,11 @@
       "text": "A drag or a fling down from Half, a tap on the scrim, the close button, Back, and Escape close a modal sheet."
     },
     {
+      "id": "bottom-sheet/close-refused",
+      "level": "MUST",
+      "text": "An app can keep the sheet open at a close, for example to ask about a change that is not saved. Then the sheet goes back to its snap point, and the next Back comes to the sheet again."
+    },
+    {
       "id": "bottom-sheet/motion",
       "level": "MUST",
       "text": "A sheet that opens from a button comes up from the bottom edge in 320 ms with ease-out, or with spring-sheet. When the close button, the scrim, Escape, or Back closes the sheet, the exit is 200 ms with ease-in. After a drag, the sheet closes with spring-sheet."
@@ -547,7 +574,7 @@
       "inputs": [
         "touch"
       ],
-      "text": "From the bottom, the order is the keyboard, the footer, the content, and the header with the handle at the top gap. The content becomes shorter, and it never goes below the footer. It keeps the latest item in view."
+      "text": "From the bottom, the order is the keyboard, the footer, the content, and the header with the handle at the top gap. The content becomes shorter, and it never goes below the footer. It keeps the latest item in view. A sheet with a short content goes up by the height of the keyboard."
     },
     {
       "id": "bottom-sheet/width",
@@ -584,6 +611,11 @@
       "text": "A drag of the sheet emits the moment drag-start at the first move past the slop of 8 px. A tap emits no drag-start. After a scroll of the content in the same gesture, drag-start comes when the sheet starts to move."
     },
     {
+      "id": "bottom-sheet/moment-threshold",
+      "level": "MUST",
+      "text": "A drag of a modal sheet emits the moment threshold: on when the sheet goes below the close line, where a release closes it, and off when it goes back above the line. A persistent sheet does not emit it."
+    },
+    {
       "id": "bottom-sheet/moment-snap",
       "level": "MUST",
       "text": "A released sheet emits the moment snap at the contact with its snap point, not at the settle time, when the spring stops. For a move of 100 px with no start velocity, the contact is at 333 ms, and the settle time is 372 ms."
@@ -607,6 +639,11 @@
       "id": "bottom-sheet/disabled",
       "level": "MUST",
       "text": "A sheet has no disabled state. A disabled control in the sheet has the disabled opacity and emits no moment. The sheet tells why the action is not possible."
+    },
+    {
+      "id": "bottom-sheet/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of the sheet."
     },
     {
       "id": "bottom-sheet/surfaces",
@@ -655,7 +692,7 @@
         "laptop",
         "desktop"
       ],
-      "text": "A side sheet is 400 px wide, next to the content. It has no scrim and no handle. The page behind it continues to operate."
+      "text": "A side sheet is 400 px wide, next to the content. The page leaves this space free, thus the sheet covers no part of the page. It has no scrim and no handle. The page behind it continues to operate, and a menu of the page opens above the sheet."
     },
     {
       "id": "bottom-sheet/side-sheet-motion",
@@ -684,12 +721,12 @@
     {
       "id": "bottom-sheet/web-back",
       "level": "MUST",
-      "text": "On the web, the sheet adds a history entry. The Back button of the browser closes the sheet."
+      "text": "On the web, the sheet adds a history entry. The Back button of the browser closes the sheet. When the sheet closes in a different way, its entry goes away. Thus each Back changes the screen."
     },
     {
       "id": "bottom-sheet/web-height",
       "level": "MUST",
-      "text": "On the web, the sheet uses the height of the screen area in view, because the address bar changes its height. The page behind the sheet does not scroll."
+      "text": "On the web, the sheet uses the height of the screen area in view, because the address bar changes its height. The page behind the sheet does not scroll. A zoom of the page with two fingers does not move the sheet."
     },
     {
       "id": "bottom-sheet/tv",
