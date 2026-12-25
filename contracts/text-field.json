@@ -125,7 +125,7 @@
       "unit": "px"
     },
     "input.padding-inline": {
-      "value": 12,
+      "value": 10,
       "unit": "px"
     },
     "label.gap": {
@@ -173,7 +173,15 @@
       "unit": "px"
     },
     "hint.padding-inline": {
-      "value": 6,
+      "value": 5,
+      "unit": "px"
+    },
+    "hint.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "hint.text": {
+      "value": 11,
       "unit": "px"
     },
     "warning.icon": {
@@ -295,6 +303,11 @@
       "text": "The input has a border of 1 px in the field line color. The border has a contrast of 3 : 1 or more with the fill and with the background."
     },
     {
+      "id": "text-field/inset",
+      "level": "MUST",
+      "text": "The text, a prefix, and a leading icon start 10 px from the border. After a prefix, the text starts 10 px from the line of the prefix."
+    },
+    {
       "id": "text-field/hover",
       "level": "MUST",
       "inputs": [
@@ -349,6 +362,11 @@
       "id": "text-field/error-focus",
       "level": "MUST",
       "text": "An invalid input that has the focus keeps the danger border. Its soft ring of 3 px takes the danger tint."
+    },
+    {
+      "id": "text-field/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the focus of the field."
     },
     {
       "id": "text-field/error-text",
@@ -465,6 +483,11 @@
         "keyboard"
       ],
       "text": "The keyboard hint shows only on a laptop or a desktop. It is 20 px high, with a radius of 5 px."
+    },
+    {
+      "id": "text-field/hint-look",
+      "level": "MUST",
+      "text": "The keyboard hint is a key cap. It has the selected fill and a line of 1 px in the strong line color at its bottom edge, and it has no other border. Its text is the mono font at 11 px, in the secondary text color."
     },
     {
       "id": "text-field/other-fields",

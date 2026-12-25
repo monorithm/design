@@ -219,7 +219,7 @@
     {
       "id": "phone-field/incomplete",
       "level": "MUST",
-      "text": "The app can tell the difference between an empty field and a number that is not complete. A form with such a number does not send: the error shows, and the first field with an error gets the focus. The app knows this before it gets the value."
+      "text": "The app can tell the difference between an empty field and a number that is not complete. A form with such a number does not send: the error shows, and the first field with an error gets the focus. The app knows this before it gets the value. The app gets this message only when the answer changes, also for a text that came before the page ran."
     },
     {
       "id": "phone-field/error-text",

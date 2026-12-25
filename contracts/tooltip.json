@@ -82,7 +82,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows the tip as a tooltip. While the tip shows, its text is the description of the trigger. If the text is already the reason of a disabled trigger, assistive technology reads it only one time."
+      "text": "The accessibility tree shows the tip as a tooltip. Its text is the description of the trigger while the tip shows, and also while the trigger has the focus. Thus assistive technology reads it when the focus comes. If the text is already the name of the trigger or the reason of its disabled state, assistive technology reads it only one time."
     },
     {
       "id": "tooltip/name",
@@ -93,9 +93,18 @@
       "text": "The trigger has its own name. The tooltip is not the only name of a control: assistive technology reads the name when no tip shows."
     },
     {
+      "id": "tooltip/icon-only",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "keyboard"
+      ],
+      "text": "Each control that shows only an icon, with no label next to it on the screen, has a tooltip with its name. Examples are an icon button, the trigger of a menu, and an arrow of a gallery. If the control is disabled and has a reason, the tooltip tells the reason. The component gives this tooltip. A tooltip of the app around the control takes its place."
+    },
+    {
       "id": "tooltip/use",
       "level": "SHOULD",
-      "text": "Use a tooltip to name a control that has only an icon, or to tell one short fact. Put necessary text on the screen. For a small task, use a popover."
+      "text": "Use a tooltip to tell one short fact about a control, or its key. Put necessary text on the screen. For a small task, use a popover."
     },
     {
       "id": "tooltip/no-control",
@@ -108,7 +117,7 @@
       "inputs": [
         "pointer"
       ],
-      "text": "The tip shows after 500 ms of hover on the trigger. It goes away when the pointer goes out of the trigger and of the tip."
+      "text": "The tip shows after 500 ms of hover on the trigger. It goes away when the pointer goes out of the trigger and of the tip. Only one tip shows at a time."
     },
     {
       "id": "tooltip/focus",
@@ -116,7 +125,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Keyboard focus on the trigger shows the tip immediately. The tip goes away when the focus goes out of the trigger. A pointer press does not show it."
+      "text": "When a key moves the focus to the trigger, the tip shows immediately. The tip goes away when the focus goes out of the trigger. A pointer press does not show it. A focus that the app moves does not show it, for example when a dialog opens or closes."
     },
     {
       "id": "tooltip/hover-only",
@@ -137,7 +146,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Escape hides the tip. The focus and the pointer do not move. One Escape hides only the tip: a dialog, a bottom sheet, or a popover that contains the trigger stays open, also when the focus is in one of its fields."
+      "text": "Escape hides the tip. The focus and the pointer do not move, and the tip shows again only when the pointer or the focus comes again. One Escape hides only the tip: a dialog, a bottom sheet, or a popover that contains the trigger stays open, also when the focus is in one of its fields."
     },
     {
       "id": "tooltip/press",
@@ -145,7 +154,7 @@
       "inputs": [
         "pointer"
       ],
-      "text": "A press on the trigger starts its action and hides the tip."
+      "text": "A press on the trigger starts its action and hides the tip. While the popup of the trigger is open, for example its menu, no tip shows."
     },
     {
       "id": "tooltip/keys",
@@ -155,7 +164,7 @@
     {
       "id": "tooltip/look",
       "level": "MUST",
-      "text": "The tip has the inverse colors: the strong text color as its fill, and the page color as its text. Its radius is the small radius. Its padding is 5 px above and below, and 8 px at the sides."
+      "text": "The tip has the inverse colors: the strong text color as its fill, and the page color as its text. Its radius is the small radius. Its padding is 5 px above and below, and 8 px at the sides. With the forced colors of the system, an outline shows its edge."
     },
     {
       "id": "tooltip/density",
@@ -165,12 +174,12 @@
     {
       "id": "tooltip/position",
       "level": "MUST",
-      "text": "The tip is above the trigger, at its center, with a gap of 6 px. If there is no space above, it goes below. It stays inside the window."
+      "text": "The tip is above the trigger, at its center, with a gap of 6 px. If there is no space above, it goes below. It stays inside the window. When the page scrolls, the tip stays at its trigger, and it goes away when the trigger goes out of view."
     },
     {
       "id": "tooltip/layer",
       "level": "MUST",
-      "text": "The tip is above the page. When its trigger is in a dialog or in a bottom sheet, the tip is above that surface."
+      "text": "The tip is above the page and above each surface that can contain its trigger: a dialog, a bottom sheet, a toast, and a video that fills the screen."
     },
     {
       "id": "tooltip/wrap",

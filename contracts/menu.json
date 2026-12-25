@@ -467,7 +467,7 @@
         "pointer",
         "keyboard"
       ],
-      "text": "The trigger can have a tooltip that tells its name. The tooltip shows as it does for a button, and the menu opens as before."
+      "text": "A trigger with only an icon has a tooltip that tells its name. If the trigger is disabled and has a reason, the tooltip tells the reason. The app can put its own tooltip around each trigger. The tooltip shows as it does for a button, and the menu opens as before. While the menu is open, no tooltip shows."
     },
     {
       "id": "menu/pointer",

@@ -192,7 +192,7 @@
     {
       "id": "address-field/error-timing",
       "level": "MUST",
-      "text": "The field examines each part when the focus goes out of it, and all the parts when the form sends. A part and its suggestions are one part. The error waits for the end of a press. It goes away when the part is correct. The field never shows a new error or a new summary at a key."
+      "text": "The field examines each part when the focus goes out of it, and all the parts when the form sends. A part and its suggestions are one part. The error waits for the end of a press. It goes away when the part is correct. The field never shows a new error or a new summary at a key. The app can give an error for each part and for the location, for example an error of the server. The error of the field itself comes first."
     },
     {
       "id": "address-field/summary",
@@ -207,7 +207,7 @@
     {
       "id": "address-field/autofill",
       "level": "MUST",
-      "text": "Each part has the autofill value and the keyboard of its content, for example the postal code."
+      "text": "Each part has the autofill value and the keyboard of its content, for example the postal code. When a form has two addresses, the app gives each one its group, for example shipping and billing. Then the autofill of one address does not change the other one."
     },
     {
       "id": "address-field/location",

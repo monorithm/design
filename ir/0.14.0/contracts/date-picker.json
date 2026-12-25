@@ -1,0 +1,486 @@
+{
+  "id": "date-picker",
+  "name": "Date picker",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A date picker is a field for one date. The user types the date, or selects it in a calendar. On a phone and on a tablet, it opens the date picker of the system. For two dates, use a date range picker.",
+  "anatomy": [
+    {
+      "part": "field",
+      "role": "The label, the box with the input, and the help text or the error"
+    },
+    {
+      "part": "label",
+      "role": "The name of the date, above the box"
+    },
+    {
+      "part": "icon",
+      "role": "A calendar icon at the start side of the input. Assistive technology does not read it"
+    },
+    {
+      "part": "input",
+      "role": "The text input for a typed date. At rest, it shows the date with the month as a word"
+    },
+    {
+      "part": "open",
+      "role": "A button with a down chevron that opens and closes the calendar"
+    },
+    {
+      "part": "help",
+      "role": "One line of help text below the box",
+      "optional": true
+    },
+    {
+      "part": "error",
+      "role": "The error text with an error icon. It replaces the help text",
+      "optional": true
+    },
+    {
+      "part": "popup",
+      "role": "The raised surface with the calendar, 4 px from the box"
+    },
+    {
+      "part": "title",
+      "role": "The name of the month and the year, between the two buttons"
+    },
+    {
+      "part": "previous",
+      "role": "The button that shows the previous month"
+    },
+    {
+      "part": "next",
+      "role": "The button that shows the next month"
+    },
+    {
+      "part": "grid",
+      "role": "The days of one month: one row for each week, and one column for each day of the week"
+    },
+    {
+      "part": "weekday",
+      "role": "The short name of a day of the week, above its column"
+    },
+    {
+      "part": "day",
+      "role": "A button that selects one day"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "selected",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "field.height": "size.control-md",
+    "field.fill": "color.role.surface",
+    "field.border": "color.role.field-line",
+    "field.border.hover": "color.role.fg-muted",
+    "field.radius": "radius.md",
+    "value.size": "font-size.body",
+    "value.color": "color.role.fg",
+    "placeholder.color": "color.role.fg-muted",
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "label.color": "color.role.fg-2",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.color": "color.role.danger-text",
+    "error.border": "color.role.danger",
+    "error.focus.ring": "color.role.danger-soft",
+    "focus.border": "color.role.ring",
+    "focus.ring": "color.role.accent-soft",
+    "focus.ring.width": "focus.field-ring-width",
+    "disabled.opacity": "opacity.disabled",
+    "disabled.fill": "color.role.bg",
+    "color.duration": "duration.fast",
+    "color.easing": "easing.standard",
+    "icon.size": "size.icon",
+    "icon.color": "color.role.fg-2",
+    "button.size": "size.control-sm",
+    "button.target": "size.target-min",
+    "button.color": "color.role.fg-2",
+    "button.fill.hover": "color.role.hover",
+    "popup.fill": "color.role.raised",
+    "popup.radius": "radius.lg",
+    "popup.shadow": "shadow.overlay",
+    "popup.layer": "layer.popover",
+    "open.duration": "duration.fast",
+    "open.easing": "easing.out",
+    "open.scale": "scale.menu-in",
+    "close.duration": "duration.press",
+    "close.easing": "easing.in",
+    "title.size": "font-size.body",
+    "title.weight": "font-weight.strong",
+    "title.color": "color.role.fg-strong",
+    "nav.size": "size.control-md",
+    "nav.radius": "radius.md",
+    "nav.color": "color.role.fg-2",
+    "nav.fill.hover": "color.role.hover",
+    "nav.color.hover": "color.role.fg-strong",
+    "weekday.size": "font-size.caption",
+    "weekday.color": "color.role.fg-muted",
+    "day.size": "font-size.small",
+    "day.color": "color.role.fg",
+    "day.radius": "radius.md",
+    "day.target": "size.target-min",
+    "day.fill.hover": "color.role.hover",
+    "day.fill.selected": "color.role.accent",
+    "day.color.selected": "color.role.accent-fg",
+    "day.weight.selected": "font-weight.strong",
+    "day.line.today": "color.role.fg-muted",
+    "day.color.disabled": "color.role.fg-faint",
+    "day.fill.range": "color.role.accent-soft",
+    "day.focus.color": "color.role.ring",
+    "day.focus.width": "focus.ring-width"
+  },
+  "geometry": {
+    "field.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "field.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "field.padding": {
+      "value": 12,
+      "unit": "px"
+    },
+    "field.icon-gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "field.end": {
+      "value": 4,
+      "unit": "px"
+    },
+    "button.radius": {
+      "value": 6,
+      "unit": "px"
+    },
+    "popup.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "open.offset": {
+      "value": 4,
+      "unit": "px"
+    },
+    "calendar.gap": {
+      "value": 20,
+      "unit": "px"
+    },
+    "calendar.padding-top": {
+      "value": 10,
+      "unit": "px"
+    },
+    "calendar.padding-inline": {
+      "value": 14,
+      "unit": "px"
+    },
+    "calendar.padding-bottom": {
+      "value": 8,
+      "unit": "px"
+    },
+    "month.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "weekday.height": {
+      "value": 28,
+      "unit": "px"
+    },
+    "day.size": {
+      "value": 36,
+      "unit": "px"
+    },
+    "day.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "day.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "swipe.distance": {
+      "value": 48,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When the calendar or the date picker of the system opens"
+    },
+    {
+      "moment": "select",
+      "when": "At a press on a day, or at a change in the date picker of the system. It comes before the moment close"
+    },
+    {
+      "moment": "close",
+      "when": "When the calendar closes, with a change of the date or with no change"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "date-picker/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows a text input with the label as its name, and a button that opens the calendar. The calendar is a dialog with a name. Each month is a grid, and its name is the month and the year."
+    },
+    {
+      "id": "date-picker/day",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Each day is a button with the full date as its name, for example 27 October 2026. The selected day has the state pressed. The name of the current day also has the word today."
+    },
+    {
+      "id": "date-picker/value",
+      "level": "MUST",
+      "text": "The value is one date in ISO 8601, for example 2026-10-27, in each locale and in each calendar. The time zone does not change it. The form sends this value. An empty field has no value. The limits can change after the user types: when they permit the date of the text, the app gets it. A date of the app that the limits do not permit stays, and the form sends it. But when the first or the last permitted day moves past the date, the form does not send: the date stays, and the field shows the error. For a date that the user selected, each new limit does this."
+    },
+    {
+      "id": "date-picker/typed",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The user can type the date. The field accepts the date sequence of the locale with one or two digits for the day and the month, the month as a word, and ISO 8601. It accepts the digits of each script, also the wide digits of a Japanese keyboard. The name of a day of the week is not the month, and a text with two months is not a date. In an input method, Enter and the arrow keys select only characters."
+    },
+    {
+      "id": "date-picker/format",
+      "level": "MUST",
+      "text": "At rest, the field shows the month as a word, for example 27 Oct 2026. If the short date of a language has only numbers, the field shows the long name of the month. The placeholder shows the date sequence of the locale, for example DD/MM/YYYY. If the field cannot read this sequence, for example in a calendar with no month numbers, the placeholder shows a sample date."
+    },
+    {
+      "id": "date-picker/not-permitted",
+      "level": "MUST",
+      "text": "A text that is not a date gives no value. A date that is not permitted also gives no value. The text stays. After the user moves away from the field, the error tells how to correct the text. It shows after the end of a press, thus it does not move the control below the pointer. A form with such a text does not send: the error shows, and the first field with an error gets the focus. In a form with a summary of its errors, the summary gets the focus."
+    },
+    {
+      "id": "date-picker/locale",
+      "level": "MUST",
+      "text": "The locale gives the names of the months and of the days, the digits, the first day of the week, and the direction of the calendar. The app can set the first day of the week. If the platform has no correct dates for the language, the field has the usual language of the platform."
+    },
+    {
+      "id": "date-picker/other-calendar",
+      "level": "MUST",
+      "text": "The app can select a different calendar, for example the Persian calendar. The months, the years, and the typed dates are then in this calendar. If the calendar has no month numbers, the user types the month as a word. A date in ISO 8601 is Gregorian in each calendar. In a country with two usual calendars, a year of the other calendar gives the near date: 2026 and 2569 are the same year in Thailand. The years of the Japanese calendar start again with each era, thus a typed date with no era is Gregorian. The value does not change."
+    },
+    {
+      "id": "date-picker/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The left and right arrows move to the previous and the next day. The up and down arrows move to the same day of the previous and the next week. Page Up and Page Down move by one month, and with Shift by one year, also in a calendar with years of 13 months. A key at a limit moves nothing. Home and End move to the first and the last day of the week. Enter and Space select the day."
+    },
+    {
+      "id": "date-picker/focus-day",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "One day of the calendar is in the Tab order: the selected day, or today. When the calendar opens, this day gets the focus."
+    },
+    {
+      "id": "date-picker/escape",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The down arrow in the input opens the calendar. Escape closes the calendar with no change of the date, and the focus goes back to the field."
+    },
+    {
+      "id": "date-picker/select",
+      "level": "MUST",
+      "text": "A press on a day sets the date and closes the calendar. The focus goes back to the field."
+    },
+    {
+      "id": "date-picker/layer",
+      "level": "MUST",
+      "text": "The calendar is above the page. When the date picker is in a dialog or in a bottom sheet, the calendar is above that surface. A press out of the calendar then closes only the calendar, and the box of the field stays available, also when it moves or its size changes."
+    },
+    {
+      "id": "date-picker/limits",
+      "level": "MUST",
+      "text": "The app can set a first day, a last day, and days that are not permitted. The user cannot select a day that is not permitted. This day has the faint text color and no hover. With no limit of the app, the calendar stops at the first and at the last date of ISO 8601, in the years 0000 and 9999. If a limit has a time, only its day counts."
+    },
+    {
+      "id": "date-picker/day-sign",
+      "level": "MUST",
+      "text": "The selected day has the accent fill and the strong weight. The current day has a line of 1 px in the muted text color. Color is not the only sign of the two states."
+    },
+    {
+      "id": "date-picker/field",
+      "level": "MUST",
+      "text": "The box has the look of a text field: the medium height, the surface fill, the medium radius, and a border of 1 px in the field line color. The calendar icon is at the start side. The open button is at the end side."
+    },
+    {
+      "id": "date-picker/density",
+      "level": "MUST",
+      "text": "A day is 36 px for pointer and 44 px for touch. Each button of the box and of the calendar has the minimum target of the density or more. If the short names of the days do not fit in the columns, the narrow names show. Assistive technology reads the full names."
+    },
+    {
+      "id": "date-picker/month",
+      "level": "MUST",
+      "text": "The title of the month is between the button for the previous month and the button for the next month. A button that goes to a month with no permitted day is disabled. The height of the calendar does not change between two months. If a title of the year does not fit, for example at a large text size, the titles have the short names of the months, and a longer title wraps."
+    },
+    {
+      "id": "date-picker/system-picker",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "classes": [
+        "phone",
+        "tablet"
+      ],
+      "text": "On a phone and on a tablet, the field opens the date picker of the system. The field keeps its look, its label, its limits, and its value. The device can change while the field is in the page: the date, the text of a full date, and the focus stay. A different text goes away, because the new input cannot show it. With a keyboard, only a full date gives a value, and a part of a date stops the form."
+    },
+    {
+      "id": "date-picker/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the calendar icon is at the right and the open button is at the left. The first day of the week is at the right of the grid, and the left arrow moves to the next day."
+    },
+    {
+      "id": "date-picker/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The input shows its focus on the box, as a text field. A day with the keyboard focus has a focus ring of 2 px in the ring color."
+    },
+    {
+      "id": "date-picker/motion",
+      "level": "MUST",
+      "text": "The calendar fades in for 150 ms from scale 0.98 and an offset of 4 px, and fades out for 100 ms. With reduced motion, it only fades."
+    },
+    {
+      "id": "date-picker/moment",
+      "level": "MUST",
+      "text": "The calendar emits the moment open when it opens and close when it closes. A press on a day emits the moment select before close. The error emits the moment error one time, when it shows. A typed date and a move of the focus emit no moment."
+    },
+    {
+      "id": "date-picker/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The date picker starts a haptic or a sound directly."
+    },
+    {
+      "id": "date-picker/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the field, the edge of the calendar, the selected day, the current day, and each day that is not permitted."
+    },
+    {
+      "id": "date-picker/disabled",
+      "level": "MUST",
+      "text": "A disabled date picker has the disabled opacity and the background fill, and its calendar does not open. The help text tells the cause, and no error shows."
+    },
+    {
+      "id": "date-picker/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a field becomes disabled while it has the focus, it keeps the focus. An open calendar closes. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
+    },
+    {
+      "id": "date-picker/error",
+      "level": "MUST",
+      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color. Assistive technology reads the error with the input."
+    },
+    {
+      "id": "date-picker/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The input, the open button, and the calendar are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the calendar sends no message. When the calendar starts to close, the field has the focus again. Thus the next key is for the field, also while the calendar fades out. The message that the focus went out comes before the focus of the next field."
+    },
+    {
+      "id": "date-picker/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first date back, and removes a text that is not a date and its error. If the field had no date at the start, it is empty again. A reset emits no moment. A part of a date in the date picker of the system goes away. The first date then counts as a new date of the app."
+    },
+    {
+      "id": "date-picker/early-text",
+      "level": "MUST",
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the app gets its date. On a device with the date picker of the system, only a full date stays."
+    },
+    {
+      "id": "date-picker/autofill",
+      "level": "MUST",
+      "text": "The app can tell which date the field contains, for example the date of birth. An autofill of the platform then sets the date."
+    },
+    {
+      "id": "date-picker/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary field is necessary. The field adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
+    },
+    {
+      "id": "date-picker/tv",
+      "level": "SHOULD",
+      "inputs": [
+        "remote"
+      ],
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, the date picker has three columns: the day, the month, and the year. The up and down keys change the value. The left and right keys move between the columns."
+    },
+    {
+      "id": "date-picker/car",
+      "level": "SHOULD",
+      "classes": [
+        "car"
+      ],
+      "text": "A car display has no date picker. The user selects a preset or uses the voice."
+    },
+    {
+      "id": "date-picker/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, the field opens the date picker of the platform."
+    },
+    {
+      "id": "date-picker/xr",
+      "level": "SHOULD",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the calendar opens in the window. Each day is 60 pt or more."
+    }
+  ]
+}

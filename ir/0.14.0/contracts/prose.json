@@ -1,0 +1,230 @@
+{
+  "id": "prose",
+  "name": "Prose",
+  "status": "draft",
+  "class": "S",
+  "purpose": "Prose shows a long text with eight safe formats to readers, for example a description, a note, or an article. The rich text editor uses the same styles.",
+  "variants": [
+    {
+      "name": "markdown",
+      "use": "The saved text of a user. The reader of the language changes the Markdown to the eight formats"
+    },
+    {
+      "name": "elements",
+      "use": "A text that the app writes, as the elements of the page"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "container",
+      "role": "The text size, the color, and the gap between the blocks"
+    },
+    {
+      "part": "paragraph",
+      "role": "The text",
+      "optional": true
+    },
+    {
+      "part": "list",
+      "role": "Items with a bullet or a number, in two levels or less",
+      "optional": true
+    },
+    {
+      "part": "quote",
+      "role": "A text with a rule at its start side",
+      "optional": true
+    },
+    {
+      "part": "code-block",
+      "role": "Lines of code on a fill",
+      "optional": true
+    },
+    {
+      "part": "inline-code",
+      "role": "A word of code in the text, on a fill",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "size": "font-size.prose",
+    "line-height": "line-height.prose",
+    "color": "color.role.fg",
+    "gap": "space.prose-gap",
+    "bold.weight": "font-weight.bold",
+    "list.indent": "space.prose-indent",
+    "list.gap": "space.1",
+    "list.marker": "color.role.fg-muted",
+    "quote.rule.color": "color.role.line-strong",
+    "quote.color": "color.role.fg-2",
+    "code.family": "font-family.code",
+    "code.size": "font-size.code",
+    "code.line-height": "line-height.code",
+    "code.fill": "color.role.selected",
+    "code.radius": "radius.md",
+    "inline-code.radius": "radius.xs"
+  },
+  "geometry": {
+    "quote.rule": {
+      "value": 1,
+      "of": "size.quote-rule"
+    },
+    "quote.padding": {
+      "value": 14,
+      "unit": "px"
+    },
+    "code.padding-block": {
+      "value": 10,
+      "unit": "px"
+    },
+    "code.padding-inline": {
+      "value": 14,
+      "unit": "px"
+    },
+    "inline-code.size": {
+      "value": 0.9,
+      "of": "font-size.prose"
+    },
+    "inline-code.padding-block": {
+      "value": 1,
+      "unit": "px"
+    },
+    "inline-code.padding-inline": {
+      "value": 4,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "prose/formats",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Prose has eight formats: bold, italic, strikethrough, inline code, bulleted lists, numbered lists, quotes, and code blocks. Each one uses its HTML element. Thus assistive technology tells a list, a quote, and code."
+    },
+    {
+      "id": "prose/allowlist",
+      "level": "NEVER",
+      "text": "The saved text of a user makes an HTML element, a link, an image, a heading, or a table. Prose shows all other marks as text."
+    },
+    {
+      "id": "prose/markdown",
+      "level": "MUST",
+      "text": "The page, the editor, and a saved copy use the same reader and the same writer of Markdown. A text that the writer saves has the same formats and the same characters when the reader shows it."
+    },
+    {
+      "id": "prose/clean",
+      "level": "MUST",
+      "text": "The package gives one function that keeps only the eight formats of a Markdown text. A server uses it before it saves the text. In the result, no other renderer of Markdown finds HTML, a link, an image, a heading, or a table."
+    },
+    {
+      "id": "prose/count",
+      "level": "MUST",
+      "text": "The count of a text is the number of the characters that the reader sees. The marks and the line breaks are not in the count."
+    },
+    {
+      "id": "prose/size",
+      "level": "MUST",
+      "text": "The text is 14 px with a line height of 22 px for pointer, and 16 px with 24 px for touch. A code block is 13 px with 20 px for pointer, and 14 px with 21 px for touch."
+    },
+    {
+      "id": "prose/gap",
+      "level": "MUST",
+      "text": "The gap between two blocks is 12 px. The gap between two items of a list is 4 px. No gap shows before the first block or after the last block."
+    },
+    {
+      "id": "prose/list",
+      "level": "MUST",
+      "text": "The text of a list starts 24 px from the start side. A list with numbers of two digits or more gets a wider indent, so that the full number shows. A list has two levels or less, and the bullets of the second level are open circles. The bullets and the numbers have the muted color."
+    },
+    {
+      "id": "prose/quote",
+      "level": "MUST",
+      "text": "A quote has a rule of 2 px at its start side, 14 px from the text, and the secondary text color."
+    },
+    {
+      "id": "prose/code",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "A code block has the selected fill, and its lines do not wrap. A code block that is wider than the text scrolls horizontally, and the keyboard can also scroll it. On paper, the lines wrap."
+    },
+    {
+      "id": "prose/inline-code",
+      "level": "MUST",
+      "text": "Inline code has the code font at 0.9 of the text size, on the selected fill. It takes no other text format."
+    },
+    {
+      "id": "prose/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of a code block."
+    },
+    {
+      "id": "prose/bold",
+      "level": "MUST",
+      "text": "Bold text has the weight 600, because 500 is too near to 400 in a long text. No other text of the language has this weight."
+    },
+    {
+      "id": "prose/wrap",
+      "level": "MUST",
+      "text": "A long word or a long address breaks at the end of the line. Thus the page does not scroll horizontally."
+    },
+    {
+      "id": "prose/contrast",
+      "level": "MUST",
+      "text": "In each theme, the text, the quote, and the code have a contrast of 4.5 to 1 or more on their fill."
+    },
+    {
+      "id": "prose/direction",
+      "level": "MUST",
+      "text": "Each block of a saved text has the direction of its own text. In a right-to-left text, the rule of a quote and the bullets of a list are at the right. Code goes from left to right."
+    },
+    {
+      "id": "prose/use",
+      "level": "SHOULD",
+      "text": "Use prose for a long text. A title, a caption, a name, and a comment stay plain text, and they show the marks of Markdown as text."
+    },
+    {
+      "id": "prose/tv",
+      "level": "SHOULD",
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, the text is 24 px or more, and up and down on the remote control scroll a long text."
+    },
+    {
+      "id": "prose/car",
+      "level": "SHOULD",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, a long text does not show when the car moves. The car reads the text aloud."
+    },
+    {
+      "id": "prose/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, the text is one column, and the lines of a code block wrap. The rotary input scrolls the text."
+    },
+    {
+      "id": "prose/xr",
+      "level": "SHOULD",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the text is on a glass material, never directly on the image of the cameras."
+    }
+  ]
+}

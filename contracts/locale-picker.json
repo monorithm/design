@@ -177,7 +177,7 @@
     {
       "id": "locale-picker/density",
       "level": "MUST",
-      "text": "The text is 14 px for pointer and 16 px for touch. A language is 44 px high or more."
+      "text": "The text is 14 px for pointer and 16 px for touch. A language is 44 px high or more. At a large text size, a note that does not fit next to the name goes below it."
     },
     {
       "id": "locale-picker/direction",

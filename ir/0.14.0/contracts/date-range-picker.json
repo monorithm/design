@@ -1,0 +1,411 @@
+{
+  "id": "date-range-picker",
+  "name": "Date range picker",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A date range picker is a field for a first day and a last day, for example to filter a table and its totals. The user selects a preset, or selects two days in a calendar. For one date, use a date picker.",
+  "anatomy": [
+    {
+      "part": "field",
+      "role": "The label, the trigger, and the help text or the error"
+    },
+    {
+      "part": "label",
+      "role": "The name of the range, above the trigger"
+    },
+    {
+      "part": "trigger",
+      "role": "The button that opens the picker: a calendar icon, the two dates, and a down chevron"
+    },
+    {
+      "part": "help",
+      "role": "One line of help text below the trigger",
+      "optional": true
+    },
+    {
+      "part": "error",
+      "role": "The error text with an error icon. It replaces the help text",
+      "optional": true
+    },
+    {
+      "part": "popup",
+      "role": "The raised surface with the presets, the calendar, and the footer. On a phone, a bottom sheet"
+    },
+    {
+      "part": "presets",
+      "role": "The ranges that the user selects with one press, and Custom",
+      "optional": true
+    },
+    {
+      "part": "calendar",
+      "role": "One month or two months, with the days of a date picker"
+    },
+    {
+      "part": "footer",
+      "role": "The summary, the button Clear, and the button Apply"
+    },
+    {
+      "part": "summary",
+      "role": "The two dates, the number of days, and the next step"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "selected",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "field.height": "size.control-md",
+    "field.fill": "color.role.surface",
+    "field.border": "color.role.field-line",
+    "field.border.hover": "color.role.fg-muted",
+    "field.radius": "radius.md",
+    "value.size": "font-size.body",
+    "value.color": "color.role.fg",
+    "placeholder.color": "color.role.fg-muted",
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "label.color": "color.role.fg-2",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.color": "color.role.danger-text",
+    "error.border": "color.role.danger",
+    "error.focus.ring": "color.role.danger-soft",
+    "focus.border": "color.role.ring",
+    "focus.ring": "color.role.accent-soft",
+    "focus.ring.width": "focus.field-ring-width",
+    "disabled.opacity": "opacity.disabled",
+    "disabled.fill": "color.role.bg",
+    "color.duration": "duration.fast",
+    "color.easing": "easing.standard",
+    "icon.size": "size.icon",
+    "icon.color": "color.role.fg-2",
+    "chevron.size": "size.icon",
+    "chevron.color": "color.role.fg-muted",
+    "popup.fill": "color.role.raised",
+    "popup.radius": "radius.lg",
+    "popup.shadow": "shadow.overlay",
+    "popup.layer": "layer.popover",
+    "open.duration": "duration.fast",
+    "open.easing": "easing.out",
+    "open.scale": "scale.menu-in",
+    "close.duration": "duration.press",
+    "close.easing": "easing.in",
+    "preset.height": "size.control-md",
+    "preset.radius": "radius.sm",
+    "preset.size": "font-size.small",
+    "preset.color": "color.role.fg",
+    "preset.fill.hover": "color.role.hover",
+    "preset.fill.selected": "color.role.selected",
+    "preset.color.selected": "color.role.fg-strong",
+    "preset.weight.selected": "font-weight.strong",
+    "divider.color": "color.role.line-subtle",
+    "summary.size": "font-size.caption",
+    "summary.color": "color.role.fg-2",
+    "sheet.below": "breakpoint.tablet",
+    "two-months.from": "breakpoint.desktop"
+  },
+  "geometry": {
+    "field.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "field.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "field.padding": {
+      "value": 12,
+      "unit": "px"
+    },
+    "field.icon-gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "popup.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "open.offset": {
+      "value": 4,
+      "unit": "px"
+    },
+    "presets.width": {
+      "value": 160,
+      "unit": "px"
+    },
+    "presets.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "presets.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "preset.padding-inline": {
+      "value": 10,
+      "unit": "px"
+    },
+    "divider.width": {
+      "value": 1,
+      "unit": "px"
+    },
+    "footer.padding-block": {
+      "value": 10,
+      "unit": "px"
+    },
+    "footer.padding-inline": {
+      "value": 12,
+      "unit": "px"
+    },
+    "footer.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "actions.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "sheet.gap": {
+      "value": 12,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When the picker opens. On a phone, the bottom sheet emits it"
+    },
+    {
+      "moment": "select",
+      "when": "At a press on a day or on a preset. On a phone, the chip of the preset emits it"
+    },
+    {
+      "moment": "close",
+      "when": "When the picker closes, with a change of the range or with no change. On a phone, the bottom sheet emits it"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "date-range-picker/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the trigger as a combobox, with the label as its name and the two dates as its value. The trigger tells if the picker is open. The picker is a dialog with a name. The presets are a group with a name, and the selected preset has the state pressed."
+    },
+    {
+      "id": "date-range-picker/value",
+      "level": "MUST",
+      "text": "The value is a first day and a last day in ISO 8601. The first day is never after the last day. The time zone does not change the value. The form sends each day under its own name."
+    },
+    {
+      "id": "date-range-picker/format",
+      "level": "MUST",
+      "text": "The trigger shows the range in the format of the locale, with the month as a word. It shows a month or a year that is the same only one time, for example 1–7 Oct 2026."
+    },
+    {
+      "id": "date-range-picker/presets",
+      "level": "MUST",
+      "text": "The presets come before the calendar. The default presets are Today, Yesterday, Last 7 days, Last 30 days, This month, and Last month. A preset sets the two days, and the calendar shows the last day. When the days are not from a preset, Custom is the selected preset. The selected preset is always in view."
+    },
+    {
+      "id": "date-range-picker/pick",
+      "level": "MUST",
+      "text": "The first press on a day sets the first day. The second press sets the last day. The next press starts a new range. Two presses on the same day give a range of one day."
+    },
+    {
+      "id": "date-range-picker/swap",
+      "level": "MUST",
+      "text": "If the second day is before the first day, the two days change places."
+    },
+    {
+      "id": "date-range-picker/apply",
+      "level": "MUST",
+      "text": "The range of the field changes only at a press on Apply. If the user selected only the first day, Apply gives a range of one day. With no day to apply, Apply is disabled. In a low window, the presets and the calendar scroll, and Apply stays in view."
+    },
+    {
+      "id": "date-range-picker/escape",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "Escape and a press out of the picker close it, and the range of the field does not change. A press on the label or on the trigger also closes it. The content of the picker does not change while it fades out. The focus goes back to the trigger."
+    },
+    {
+      "id": "date-range-picker/layer",
+      "level": "MUST",
+      "text": "The picker is above the page. When the date range picker is in a dialog or in a bottom sheet, the picker is above that surface. A press out of the picker then closes only the picker, and the box of the field stays available, also when it moves or its size changes."
+    },
+    {
+      "id": "date-range-picker/clear",
+      "level": "MUST",
+      "text": "Clear removes the two days from the calendar. Apply then removes the range from the field. A range that is necessary cannot be removed."
+    },
+    {
+      "id": "date-range-picker/summary",
+      "level": "MUST",
+      "text": "The footer shows the two dates and the number of days, for example 1–7 Oct 2026 and 7 days. It also tells the next step: select the first day, or select the end day. Assistive technology reads each change of this text."
+    },
+    {
+      "id": "date-range-picker/band",
+      "level": "MUST",
+      "text": "The first day and the last day have the accent fill and the strong weight. A band in the accent tint connects them. A range of one day has no band. Each day of the range has the state pressed, also a day between the two ends."
+    },
+    {
+      "id": "date-range-picker/calendar",
+      "level": "MUST",
+      "text": "The days, the keys, the locale, the first and the last permitted day, and the buttons of the months obey the rules of the date picker. A preset with no permitted day is disabled. A preset does not go past the limits."
+    },
+    {
+      "id": "date-range-picker/months",
+      "level": "MUST",
+      "text": "At a width of 1024 px or more, the picker shows two months, and the buttons move the two months together. From 768 px, it shows one month."
+    },
+    {
+      "id": "date-range-picker/sheet",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "classes": [
+        "phone"
+      ],
+      "text": "At a width of less than 768 px, the picker is a bottom sheet: the presets as chips, one month, and Apply at the bottom edge. The full month is in view when the sheet opens. A horizontal swipe shows the previous or the next month. When the phone turns, the open sheet stays with its days."
+    },
+    {
+      "id": "date-range-picker/field",
+      "level": "MUST",
+      "text": "The trigger has the look of a text field: the medium height, the surface fill, the medium radius, and a border of 1 px in the field line color. The calendar icon is at the start side, and the chevron is at the end side. At a large text size, the two dates wrap, and the trigger gets higher."
+    },
+    {
+      "id": "date-range-picker/density",
+      "level": "MUST",
+      "text": "A preset and a button have the medium height of the density: 32 px for pointer, 44 px for touch. A day is 36 px for pointer and 44 px for touch."
+    },
+    {
+      "id": "date-range-picker/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the presets are at the right, and the months go from right to left. The band starts at the right."
+    },
+    {
+      "id": "date-range-picker/motion",
+      "level": "MUST",
+      "text": "The picker fades in for 150 ms from scale 0.98 and an offset of 4 px, and fades out for 100 ms. With reduced motion, it only fades."
+    },
+    {
+      "id": "date-range-picker/moment",
+      "level": "MUST",
+      "text": "The picker emits open when it opens and close when it closes. A press on a day or on a preset emits select. The error emits the moment error one time, when it shows. A move of the focus emits no moment. One press never emits select two times."
+    },
+    {
+      "id": "date-range-picker/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The date range picker starts a haptic or a sound directly."
+    },
+    {
+      "id": "date-range-picker/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the trigger, the edge of the picker, the first day, the last day, the days between them, and the selected preset."
+    },
+    {
+      "id": "date-range-picker/disabled",
+      "level": "MUST",
+      "text": "A disabled date range picker has the disabled opacity and the background fill, and its picker does not open. The help text tells the cause, and no error shows."
+    },
+    {
+      "id": "date-range-picker/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a field becomes disabled while it has the focus, it keeps the focus. An open picker closes. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
+    },
+    {
+      "id": "date-range-picker/error",
+      "level": "MUST",
+      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the trigger has the danger color. Assistive technology reads the error with the trigger."
+    },
+    {
+      "id": "date-range-picker/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The trigger and the picker are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the trigger and the picker sends no message. When the picker starts to close, the trigger has the focus again. Thus the next key is for the field, also while the picker fades out. The message that the focus went out comes before the focus of the next field."
+    },
+    {
+      "id": "date-range-picker/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first range back. If the field had no range at the start, it is empty again. A reset emits no moment."
+    },
+    {
+      "id": "date-range-picker/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary range is necessary. The range adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
+    },
+    {
+      "id": "date-range-picker/tv",
+      "level": "SHOULD",
+      "inputs": [
+        "remote"
+      ],
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, the presets come first, as a row of buttons. The days are three columns: the day, the month, and the year."
+    },
+    {
+      "id": "date-range-picker/car",
+      "level": "SHOULD",
+      "classes": [
+        "car"
+      ],
+      "text": "A car display has no date range picker. The user selects a preset or uses the voice."
+    },
+    {
+      "id": "date-range-picker/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "A watch shows only the presets."
+    },
+    {
+      "id": "date-range-picker/xr",
+      "level": "SHOULD",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the picker opens in the window and shows two months. Each day is 60 pt or more."
+    }
+  ]
+}

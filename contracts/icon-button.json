@@ -149,6 +149,15 @@
       "text": "Each icon button has an accessible name that tells the action, for example Search. The icon is not the name."
     },
     {
+      "id": "icon-button/tooltip",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "keyboard"
+      ],
+      "text": "At hover and at keyboard focus, a tooltip shows the accessible name. A disabled icon button that has a reason shows the reason in its place. A tooltip of the app around the icon button takes the place of this tooltip, for example to add a key. An icon button that has its label next to it on the screen can have no tooltip."
+    },
+    {
       "id": "icon-button/keyboard",
       "level": "MUST",
       "inputs": [

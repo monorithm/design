@@ -376,6 +376,11 @@
       "text": "An input chip has the selected fill, the small radius, no border, and the label in the strong text color. It is 24 px high for pointer and 30 px for touch. A long label goes to a second line, and it does not truncate. In a right-to-left layout, the label keeps the order of its characters, for example \"30 cm\"."
     },
     {
+      "id": "chip/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of an input chip, and the check shows that a filter is on."
+    },
+    {
       "id": "chip/input-remove",
       "level": "MUST",
       "text": "A press on the button of an input chip removes the value. The button is at the end side of the label: 20 px for pointer and 25 px for touch, with the close icon."

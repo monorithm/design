@@ -190,6 +190,11 @@
       "text": "The popover has the raised fill, the overlay shadow, the large radius, and a padding of 16 px. The gap between the title, the content, and the actions is 12 px. It has no scrim."
     },
     {
+      "id": "popover/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of the popover."
+    },
+    {
       "id": "popover/width",
       "level": "MUST",
       "text": "The popover is 300 px wide. The large size is 400 px wide, for a list. In a small window, it becomes narrower. A high content scrolls inside the popover. A long word or an address in the title or in the description goes to a second line."

@@ -199,6 +199,11 @@
       "text": "The track is 4 px high, with the full radius and the pressed color. The fill has the accent color. It goes from the start edge to the thumb, or from one thumb to the other in a range. The thumb is a white circle with a ring of 1 px in the field line color, and a shadow. Thus its contrast with the surface is 3:1 or more in the two themes."
     },
     {
+      "id": "slider/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the track, the range, and each thumb. The range and the rest of the track have different colors."
+    },
+    {
       "id": "slider/density",
       "level": "MUST",
       "text": "The thumb has the size of the control unit: 16 px for pointer, 20 px for touch. The track is 4 px high in the two densities. The texts have the sizes of the density."
