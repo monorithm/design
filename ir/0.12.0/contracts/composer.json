@@ -1,0 +1,268 @@
+{
+  "id": "composer",
+  "name": "Composer",
+  "status": "draft",
+  "class": "M",
+  "purpose": "A composer takes a comment or a message and sends it. It is one row with a field that grows with its text, and the button Send. Examples are the footer of a sheet with comments, and a conversation.",
+  "anatomy": [
+    {
+      "part": "message",
+      "role": "The error, or the cause of the disabled state, above the row",
+      "optional": true
+    },
+    {
+      "part": "counter",
+      "role": "The count of characters and the limit, above the row at the end side. It shows only when the limit is near",
+      "optional": true
+    },
+    {
+      "part": "field",
+      "role": "The target: the fill and the text"
+    },
+    {
+      "part": "hint",
+      "role": "The label in the empty field, for example Add a comment"
+    },
+    {
+      "part": "send",
+      "role": "The round button in the primary color, at the end side of the field"
+    }
+  ],
+  "states": [
+    "default",
+    "focus",
+    "disabled",
+    "loading",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion",
+    "contrast"
+  ],
+  "tokens": {
+    "field.height": "size.control-md",
+    "field.fill": "color.role.selected",
+    "field.text.color": "color.role.fg",
+    "field.text.size": "font-size.body",
+    "field.text.line-height": "line-height.body",
+    "hint.color": "color.role.fg-2",
+    "row.gap": "space.2",
+    "message.color": "color.role.fg-muted",
+    "message.size": "font-size.small",
+    "message.error.color": "color.role.danger-text",
+    "message.fade": "duration.fast",
+    "message.easing": "easing.standard",
+    "counter.color": "color.role.fg-muted",
+    "counter.size": "font-size.small",
+    "counter.over.color": "color.role.danger-text",
+    "error.edge.color": "color.role.danger",
+    "contrast.edge.color": "color.role.field-line",
+    "focus.width": "focus.ring-width",
+    "focus.color": "color.role.ring",
+    "disabled.opacity": "opacity.disabled"
+  },
+  "geometry": {
+    "field.radius": {
+      "value": 0.5,
+      "of": "size.control-md"
+    },
+    "field.padding-inline": {
+      "value": 0.375,
+      "of": "size.control-md"
+    },
+    "field.padding-block-min": {
+      "value": 4,
+      "unit": "px"
+    },
+    "text.max-height": {
+      "value": 5,
+      "of": "line-height.body"
+    },
+    "message.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "error.edge": {
+      "value": 1,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.icon-gap": {
+      "value": 6,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "send",
+      "when": "When the text goes to the app, in the frame of the press or of the key"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which an error shows, for example when the text did not go out"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "composer/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader",
+        "voice"
+      ],
+      "text": "The accessibility tree shows a text field for more than one line, with the label as its name. Send is a button with the name of its action, for example Send the comment."
+    },
+    {
+      "id": "composer/hint",
+      "level": "MUST",
+      "text": "The label shows in the empty field as the hint, not above the field. The app can give a different hint. A long hint goes to more lines, and it is not cut."
+    },
+    {
+      "id": "composer/use",
+      "level": "SHOULD",
+      "text": "Use a composer only for a comment or a message, directly below or next to a title that tells what the user writes. For each other value use a text field, because its label shows at all times."
+    },
+    {
+      "id": "composer/grow",
+      "level": "MUST",
+      "text": "With no text and a short hint, the field has the height of one line. It grows with its text to 5 lines, and then the text scrolls in the field. The app can give a different number of lines. In a low window, for example above the keyboard of a phone, the field takes 40 % of the height in view or less."
+    },
+    {
+      "id": "composer/place",
+      "level": "MUST",
+      "text": "Send is at the bottom edge of the field. The field grows up, and a message shows above the field. Thus Send and the last line stay at the bottom edge of the composer, also in the footer of a sheet."
+    },
+    {
+      "id": "composer/enter",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "With a mouse or a trackpad, Enter sends the text, and Shift and Enter make a new line. On a touch screen, Enter makes a new line, and the button sends the text. Enter with the control key or the command key always sends."
+    },
+    {
+      "id": "composer/composition",
+      "level": "NEVER",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Enter sends the text during the composition of an input method editor. It confirms the candidate."
+    },
+    {
+      "id": "composer/empty",
+      "level": "MUST",
+      "text": "While the field has no text, or only spaces, Send is not active, and assistive technology tells the cause. Enter then sends nothing."
+    },
+    {
+      "id": "composer/text",
+      "level": "MUST",
+      "text": "The app gets the text with no spaces and no empty lines at its start and at its end. The spaces and the lines in the text stay."
+    },
+    {
+      "id": "composer/sending",
+      "level": "MUST",
+      "text": "When the app needs time to send the text, the text stays in the field, and the user cannot change it or send it a second time. Send shows the activity. When the text is out, the field is empty, and assistive technology tells it. If the app puts a different text in the field during this time, the user can change and send that text, and it stays."
+    },
+    {
+      "id": "composer/failure",
+      "level": "MUST",
+      "text": "When the text does not go out, it stays in the field, and a message tells it with the next step. Assistive technology reads the message immediately, also when the text fails a second time. The message goes away when the user sends again, and when the user or the app removes the text."
+    },
+    {
+      "id": "composer/error",
+      "level": "MUST",
+      "text": "An error has an error icon before its text, and the field gets an edge in the danger color. Color is not the only sign. The app can give its own error, for example when it refuses the text. This error takes the place of the message for a failure. It stays until the app removes it, but it does not show while the text goes out again."
+    },
+    {
+      "id": "composer/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "pointer"
+      ],
+      "text": "After the user sends the text, the focus is in the field, also after a press on Send and during the wait. Thus the user can write the next text, and the keyboard of a phone stays open. If the focus was not in the composer, it does not move."
+    },
+    {
+      "id": "composer/limit",
+      "level": "MUST",
+      "text": "With a limit, a counter shows when the text has 90 % of the limit or more. It gives the count of the characters that the reader sees, and the limit, in the number format of the locale. The composer does not cut a longer text: the user can write and paste more, and then make the text shorter. The counter and the edge then have the danger color, and Send is not active. Assistive technology tells one time how many characters are over the limit, and again when the user tries to send."
+    },
+    {
+      "id": "composer/density",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "With one line, the field and Send are 32 px high for pointer and 44 px high for touch. The gap between them is 8 px. The text is 14 px for pointer and 16 px for touch, thus the phone does not zoom the page."
+    },
+    {
+      "id": "composer/focus",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard",
+        "switch-access"
+      ],
+      "text": "When the field has the focus, a ring of 2 px in the ring color goes directly around it. Each input method shows it."
+    },
+    {
+      "id": "composer/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, an edge in a system color shows the field, and the focus ring takes its place."
+    },
+    {
+      "id": "composer/contrast",
+      "level": "MUST",
+      "text": "When the user asks the system for more contrast, the field has an edge in the color of a field line."
+    },
+    {
+      "id": "composer/disabled",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "The user cannot write in a disabled composer or send. The field and Send have the disabled opacity. A text above the field, in full opacity, tells the cause, and assistive technology reads it when the composer becomes disabled. If the field has the focus at that time, it keeps the focus."
+    },
+    {
+      "id": "composer/form",
+      "level": "MUST",
+      "text": "A form can send the text under the name of the field. A reset of the form brings the first text back and removes the message. Enter and Send do not send the form: only the app does it."
+    },
+    {
+      "id": "composer/early-text",
+      "level": "MUST",
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the app gets it."
+    },
+    {
+      "id": "composer/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, Send is at the left, and its icon points to the left. The hint has the direction of the layout. The text has its own direction, because a person writes in a language of their choice."
+    },
+    {
+      "id": "composer/motion",
+      "level": "MUST",
+      "text": "The field grows with no motion. An error fades in, and this change of opacity stays with reduced motion. Send does not scale with reduced motion."
+    },
+    {
+      "id": "composer/moment",
+      "level": "MUST",
+      "text": "The composer emits the moment send when the text goes to the app, and the moment error one time when an error shows. A disabled composer emits nothing."
+    },
+    {
+      "id": "composer/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The composer starts a haptic or a sound directly."
+    }
+  ]
+}

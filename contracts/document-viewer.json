@@ -283,7 +283,7 @@
     {
       "id": "document-viewer/forced-colors",
       "level": "MUST",
-      "text": "With forced colors, a system color shows the edge of the viewer and of each page."
+      "text": "With forced colors, a system color shows the edge of the viewer, of each page, and of the counter above the pages."
     },
     {
       "id": "document-viewer/motion",

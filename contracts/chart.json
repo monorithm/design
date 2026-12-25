@@ -464,6 +464,11 @@
       "text": "The value axis and a time axis have 4 to 6 labels, or 3 to 5 in the Mobile layout. The labels do not overlap. When the plot scrolls, its visible part has this number of labels. When the points are fewer or the space is small, a time axis has fewer labels. The unit is in the title of the axis, not in each label."
     },
     {
+      "id": "chart/names",
+      "level": "MUST",
+      "text": "Each bar with a name has its name below it. When the frame has no space for the names, the plot scrolls along the axis, and each name shows in full. At the usual text size, a long name can end with an ellipsis when its bar has little space. Thus the user sees all the bars at one time. With a larger text size, no name ends with an ellipsis. Names with a number are a sequence, as dates are: they have fewer labels in a small space."
+    },
+    {
       "id": "chart/density",
       "level": "MUST",
       "text": "The labels of the axes are 11 px for pointer and 12 px for touch, in the muted text color. The names of the series are 12 px for pointer and 13 px for touch."

@@ -196,6 +196,11 @@
       "text": "A dot badge of 8 px shows new items. It is 6 px from the top edge and from the end edge, with a ring of 2 px in the background color. The accessible name tells that there are new items."
     },
     {
+      "id": "icon-button/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the badge."
+    },
+    {
       "id": "icon-button/direction",
       "level": "MUST",
       "text": "In a right-to-left layout, the badge is at the top left corner."

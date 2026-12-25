@@ -239,7 +239,7 @@
         "touch",
         "keyboard"
       ],
-      "text": "In the viewer, a double tap, a pinch, the zoom actions, and the plus and minus keys change the zoom from 1 to 4 times. A photo with zoom follows the finger 1 : 1 and stays in view. A different photo starts with no zoom."
+      "text": "In the viewer, a double tap, a pinch, the zoom actions, and the plus and minus keys change the zoom from 1 to 4 times. A photo with zoom follows the finger 1 : 1 and stays in view, also when the window gets a different size. A different photo starts with no zoom."
     },
     {
       "id": "gallery/load",
@@ -271,7 +271,7 @@
     {
       "id": "gallery/forced-colors",
       "level": "MUST",
-      "text": "With forced colors, system colors show the edge of each thumbnail, the current thumbnail, and the dots. The controls on a photo keep their colors, because the theme of the system does not change a picture."
+      "text": "With forced colors, system colors show the edge of the photo and of each thumbnail, the current thumbnail, and the dots. The controls and the counter on a photo keep their colors, because the theme of the system does not change a picture."
     },
     {
       "id": "gallery/motion",

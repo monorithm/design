@@ -380,6 +380,11 @@
       "text": "In a right-to-left layout, the start side is the right side. The title and the text start at the right. The actions are at the left end of the footer, and the confirm action is last, at the left."
     },
     {
+      "id": "dialog/axes",
+      "level": "MUST",
+      "text": "The dialog has the theme, the density, the motion, the language, and the direction of the place that opened it. When they change while the dialog is open, the dialog changes too."
+    },
+    {
       "id": "dialog/direction-motion",
       "level": "MUST",
       "text": "The motion does not mirror. The scale starts at the center. On a phone, the sheet comes up from the bottom edge in each reading direction."

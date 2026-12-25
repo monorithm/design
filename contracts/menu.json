@@ -302,7 +302,7 @@
     {
       "id": "menu/layer",
       "level": "MUST",
-      "text": "The menu is above the page. When its trigger is in a dialog or in a bottom sheet, the menu is above that surface."
+      "text": "The menu is above the page. When its trigger is in a dialog or in a bottom sheet, the menu is above that surface. This also applies when the window becomes narrow and a side sheet becomes a modal sheet."
     },
     {
       "id": "menu/item",

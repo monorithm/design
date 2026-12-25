@@ -361,7 +361,7 @@
         "phone",
         "tablet"
       ],
-      "text": "On a phone and on a tablet, the field opens the date picker of the system. The field keeps its look, its label, its limits, and its value. The device can change while the field is in the page: the date, the text, and the focus stay. With a keyboard, only a full date gives a value, and a part of a date stops the form."
+      "text": "On a phone and on a tablet, the field opens the date picker of the system. The field keeps its look, its label, its limits, and its value. The device can change while the field is in the page: the date, the text of a full date, and the focus stay. A different text goes away, because the new input cannot show it. With a keyboard, only a full date gives a value, and a part of a date stops the form."
     },
     {
       "id": "date-picker/direction",
@@ -423,7 +423,7 @@
         "keyboard",
         "pointer"
       ],
-      "text": "The input, the open button, and the calendar are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the calendar sends no message. When the calendar starts to close, the field has the focus again. Thus the next key is for the field, also while the calendar fades out."
+      "text": "The input, the open button, and the calendar are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the calendar sends no message. When the calendar starts to close, the field has the focus again. Thus the next key is for the field, also while the calendar fades out. The message that the focus went out comes before the focus of the next field."
     },
     {
       "id": "date-picker/reset",
@@ -433,7 +433,7 @@
     {
       "id": "date-picker/early-text",
       "level": "MUST",
-      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the app gets its date."
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the app gets its date. On a device with the date picker of the system, only a full date stays."
     },
     {
       "id": "date-picker/autofill",

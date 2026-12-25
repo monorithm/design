@@ -346,7 +346,7 @@
     {
       "id": "select/layer",
       "level": "MUST",
-      "text": "The list is above the page. When the select is in a dialog or in a bottom sheet, the list is above that surface."
+      "text": "The list is above the page. When the select is in a dialog or in a bottom sheet, the list is above that surface. This also applies when the window becomes narrow and a side sheet becomes a modal sheet."
     },
     {
       "id": "select/max-height",

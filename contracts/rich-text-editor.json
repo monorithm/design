@@ -538,7 +538,7 @@
     {
       "id": "rich-text-editor/count",
       "level": "MUST",
-      "text": "The footer gives the number of characters that the reader sees, not the marks. With a limit, it also gives the limit."
+      "text": "The footer gives the number of characters that the reader sees, not the marks. With a limit, it also gives the limit. If the line has no space for the formats and the count, the count goes to the next line."
     },
     {
       "id": "rich-text-editor/limit",

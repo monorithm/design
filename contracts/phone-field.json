@@ -179,7 +179,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The button shows the region code and the country code, never only a flag. It has the full height of the box, and a line of 1 px separates it from the input. Its accessible name has the name of the country, the code, and the action. A key that types opens the list with that character in the search."
+      "text": "The button shows the region code and the country code, never only a flag. It has the full height of the box, and a line of 1 px separates it from the input. Its accessible name has the name of the country, the code, and the action. A key that types opens the list with that character in the search, and the first result is active."
     },
     {
       "id": "phone-field/list",
@@ -219,7 +219,7 @@
     {
       "id": "phone-field/incomplete",
       "level": "MUST",
-      "text": "The app can tell the difference between an empty field and a number that is not complete. A form with such a number does not send: the error shows, and the first field with an error gets the focus."
+      "text": "The app can tell the difference between an empty field and a number that is not complete. A form with such a number does not send: the error shows, and the first field with an error gets the focus. The app knows this before it gets the value."
     },
     {
       "id": "phone-field/error-text",
@@ -305,7 +305,7 @@
         "keyboard",
         "pointer"
       ],
-      "text": "The country button, the input, and the country list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. When the focus goes to a different control while the list is open, the focus stays there. When the list starts to close, the field has the focus again. Thus the next key is for the field, also while the list fades out."
+      "text": "The country button, the input, and the country list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. When the focus goes to a different control while the list is open, the focus stays there. When the list starts to close, the field has the focus again. Thus the next key is for the field, also while the list fades out. The message that the focus went out comes before the focus of the next field."
     },
     {
       "id": "phone-field/reset",

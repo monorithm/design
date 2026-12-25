@@ -406,7 +406,7 @@
       "classes": [
         "phone"
       ],
-      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search: the input at the top, then the options. A button closes it. The search stays out of the safe areas of the device. A key that types on the closed field opens the search, and the search has each character."
+      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search: the input at the top, then the options. A button closes it. The search stays out of the safe areas of the device. A key that types on the closed field opens the search, and the search has each character. When the phone turns, the open search stays with its text."
     },
     {
       "id": "combobox/density",
@@ -473,7 +473,7 @@
         "keyboard",
         "pointer"
       ],
-      "text": "The input and the list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the list sends no message. When the list starts to close, the field has the focus again. Thus the next key is for the field, also while the list fades out."
+      "text": "The input and the list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the list sends no message. When the list starts to close, the field has the focus again. Thus the next key is for the field, also while the list fades out. The message that the focus went out comes before the focus of the next field."
     },
     {
       "id": "combobox/form",

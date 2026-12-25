@@ -172,22 +172,22 @@
     {
       "id": "address-field/keep",
       "level": "MUST",
-      "text": "A different country keeps the name, the phone number, and the instructions, if it shows these fields. The other fields start empty. If the user goes back to a country, its values and its location come back."
+      "text": "A different country keeps the name, the phone number, and the instructions, if it shows these fields. The other fields start empty. If the user goes back to a country, its values and its location come back. When the app gives a different address, no value of the old address comes back."
     },
     {
       "id": "address-field/free-text",
       "level": "MUST",
-      "text": "The address line is free text and accepts a landmark. Suggestions fill a field, and the field accepts each other text."
+      "text": "The address line is free text and accepts a landmark. Suggestions fill a field, and the field accepts each other text. A saved value that the list of a field does not have stays, and the field shows it and sends it."
     },
     {
       "id": "address-field/dependent",
       "level": "MUST",
-      "text": "A new region removes the city and the area of the old region. The region sets the suggestions and the areas."
+      "text": "A new region removes the city and the area of the old region. The region sets the suggestions and the areas. A part that goes away also removes the parts that depend on it. A region that comes from a postal code does the same. A city that comes together with a new region stays, for example from an autofill."
     },
     {
       "id": "address-field/fill",
       "level": "MUST",
-      "text": "If the app can find the address of a postal code, a new and correct postal code fills the other fields. A postal code that the user did not change fills nothing. The text that the user types during the search stays. A late answer for an old postal code changes nothing. After a search that fails, the user types the values, and a later blur starts the search again."
+      "text": "If the app can find the address of a postal code, a new and correct postal code fills the other fields. A postal code that the user did not change fills nothing. The text that the user types during the search stays. A late answer for an old postal code changes nothing. After a search that fails, the user types the values, and a later blur starts the search again. An answer that comes during a press waits for the end of the press, and a form that the press sends has the answer."
     },
     {
       "id": "address-field/error-timing",
@@ -197,7 +197,7 @@
     {
       "id": "address-field/summary",
       "level": "MUST",
-      "text": "When the form sends an address with errors, an alert tells the number of the fields to correct and their names. The focus goes to the first of them. The form does not send the address. A phone number that is not complete is an error, also when it is optional. A form with its own summary shows these errors in that summary, and the address shows no alert."
+      "text": "When the form sends an address with errors, an alert tells the number of the fields to correct and their names. The focus goes to the first of them. The form does not send the address. A phone number that is not complete is an error, also when it is optional, and also when it is a saved number. A form with its own summary shows these errors in that summary, and the address shows no alert."
     },
     {
       "id": "address-field/phone",
@@ -212,7 +212,7 @@
     {
       "id": "address-field/location",
       "level": "MUST",
-      "text": "The user can give an area or a map pin. An area is approximate and needs no permission. A saved area or a saved pin that the app does not have now stays, and the field shows it. If the app has no pin and no area for a region, the address has no location."
+      "text": "The user can give an area or a map pin. An area is approximate and needs no permission. A saved area or a saved pin that the app does not have now stays, and the field shows it. If the app has no pin and no area for a region, the address has no location. The location of the device is for one address: when the app gives a different address, a late location changes nothing."
     },
     {
       "id": "address-field/permission",
@@ -222,7 +222,7 @@
     {
       "id": "address-field/refused",
       "level": "MUST",
-      "text": "When the location is refused or not available, a text tells it and gives a different way. The button stays available, and the address does not change."
+      "text": "When the location is refused or not available, a text tells it and gives a different way. The button stays available, and the address does not change. With no answer in 30 seconds, the button is available again, and a late location still sets the pin."
     },
     {
       "id": "address-field/lines",
@@ -287,7 +287,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "When a part with the focus goes away, the focus moves to the nearest part. It does not go to the start of the page."
+      "text": "When a part with the focus goes away, the focus moves to the nearest part. It does not go to the start of the page. An open list stays when its options change. In an address that becomes disabled, a suggestion with the focus stays."
     },
     {
       "id": "address-field/reset",

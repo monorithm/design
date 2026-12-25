@@ -268,7 +268,7 @@
     {
       "id": "audio-recorder/forced-colors",
       "level": "MUST",
-      "text": "With forced colors, system colors show the edge of the microphone and of the recording, and the sign that the microphone records."
+      "text": "With forced colors, system colors show the edge of the microphone, of the recording, and of a text above the row, and the sign that the microphone records."
     },
     {
       "id": "audio-recorder/motion",
