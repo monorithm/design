@@ -201,6 +201,10 @@
     {
       "moment": "close",
       "when": "When the picker closes, with a change of the range or with no change. On a phone, the bottom sheet emits it"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
     }
   ],
   "clauses": [
@@ -210,7 +214,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows the trigger as a button. Its name has the label and the two dates, and it tells if the picker is open. The picker is a dialog with a name. The presets are a group with a name, and the selected preset has the state pressed."
+      "text": "The accessibility tree shows the trigger as a combobox, with the label as its name and the two dates as its value. The trigger tells if the picker is open. The picker is a dialog with a name. The presets are a group with a name, and the selected preset has the state pressed."
     },
     {
       "id": "date-range-picker/value",
@@ -225,7 +229,7 @@
     {
       "id": "date-range-picker/presets",
       "level": "MUST",
-      "text": "The presets come before the calendar. The default presets are Today, Yesterday, Last 7 days, Last 30 days, This month, and Last month. A preset sets the two days, and the calendar shows the last day. When the days are not from a preset, Custom is the selected preset."
+      "text": "The presets come before the calendar. The default presets are Today, Yesterday, Last 7 days, Last 30 days, This month, and Last month. A preset sets the two days, and the calendar shows the last day. When the days are not from a preset, Custom is the selected preset. The selected preset is always in view."
     },
     {
       "id": "date-range-picker/pick",
@@ -250,6 +254,11 @@
         "pointer"
       ],
       "text": "Escape and a press out of the picker close it, and the range of the field does not change. The focus goes back to the trigger."
+    },
+    {
+      "id": "date-range-picker/layer",
+      "level": "MUST",
+      "text": "The picker is above the page. When the date range picker is in a dialog or in a bottom sheet, the picker is above that surface. A press out of the picker then closes only the picker, and the box of the field stays available."
     },
     {
       "id": "date-range-picker/clear",
@@ -310,7 +319,7 @@
     {
       "id": "date-range-picker/moment",
       "level": "MUST",
-      "text": "The picker emits open when it opens and close when it closes. A press on a day or on a preset emits select. A move of the focus emits no moment. One press never emits select two times."
+      "text": "The picker emits open when it opens and close when it closes. A press on a day or on a preset emits select. The error emits the moment error one time, when it shows. A move of the focus emits no moment. One press never emits select two times."
     },
     {
       "id": "date-range-picker/no-direct-feedback",
@@ -320,12 +329,44 @@
     {
       "id": "date-range-picker/disabled",
       "level": "MUST",
-      "text": "A disabled date range picker has the disabled opacity and the background fill, and its picker does not open. The help text tells the cause."
+      "text": "A disabled date range picker has the disabled opacity and the background fill, and its picker does not open. The help text tells the cause, and no error shows."
+    },
+    {
+      "id": "date-range-picker/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a field becomes disabled while it has the focus, it keeps the focus. An open picker closes. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
     },
     {
       "id": "date-range-picker/error",
       "level": "MUST",
       "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the trigger has the danger color. Assistive technology reads the error with the trigger."
+    },
+    {
+      "id": "date-range-picker/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The trigger and the picker are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the trigger and the picker sends no message."
+    },
+    {
+      "id": "date-range-picker/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first range back. If the field had no range at the start, it is empty again. A reset emits no moment."
+    },
+    {
+      "id": "date-range-picker/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary range is necessary. The range adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
     },
     {
       "id": "date-range-picker/tv",

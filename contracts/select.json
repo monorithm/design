@@ -194,6 +194,10 @@
     {
       "moment": "close",
       "when": "When the list closes, with a change of the value or with no change"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
     }
   ],
   "clauses": [
@@ -304,6 +308,15 @@
       "text": "When the trigger has the focus, its border changes to the ring color. It also gets a soft ring of 3 px in the accent tint, as on a text field."
     },
     {
+      "id": "select/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The trigger and the list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the trigger and the list sends no message."
+    },
+    {
       "id": "select/hover",
       "level": "MUST",
       "inputs": [
@@ -331,6 +344,11 @@
       "text": "The list opens 4 px below the trigger, or 4 px above it if it does not fit below. It has the raised fill, the overlay shadow, the large radius, and a padding of 4 px. It is as wide as the trigger or wider."
     },
     {
+      "id": "select/layer",
+      "level": "MUST",
+      "text": "The list is above the page. When the select is in a dialog or in a bottom sheet, the list is above that surface."
+    },
+    {
       "id": "select/max-height",
       "level": "MUST",
       "text": "The list shows a maximum of eight options, and the other options scroll. The maximum height is eight options and the padding: 264 px for pointer, 360 px for touch. When the list opens, the selected option is in view."
@@ -345,6 +363,11 @@
         "phone"
       ],
       "text": "On a phone, the select uses the select of the system. A tap on the trigger opens the picker of the system, not the list of the language. The trigger keeps its look."
+    },
+    {
+      "id": "select/picker-change",
+      "level": "MUST",
+      "text": "When the primary input of the device changes, the select can change between its list and the picker of the system. The value stays, and a select with the focus keeps the focus."
     },
     {
       "id": "select/direction",
@@ -364,7 +387,7 @@
     {
       "id": "select/moment",
       "level": "MUST",
-      "text": "The list or the picker of the system emits the moment open when it opens, and close when it closes. A change of the value emits the moment select before close. A move of the active option emits no moment. A disabled select emits no moment."
+      "text": "The list or the picker of the system emits the moment open when it opens, and close when it closes. A change of the value emits the moment select before close. A move of the active option emits no moment. A disabled select emits no moment. The error emits the moment error one time, when it shows."
     },
     {
       "id": "select/no-direct-feedback",
@@ -374,7 +397,7 @@
     {
       "id": "select/disabled",
       "level": "MUST",
-      "text": "A disabled select has the disabled opacity and the background fill, and its list does not open. It stays in the focus order. Its help text tells why the select is not available."
+      "text": "A disabled select has the disabled opacity and the background fill, and its list does not open. It stays in the focus order. Its help text tells why the select is not available. A disabled select shows no error."
     },
     {
       "id": "select/disabled-option",
@@ -400,6 +423,24 @@
       "id": "select/form",
       "level": "MUST",
       "text": "The form sends the value of the selected option with the name of the select."
+    },
+    {
+      "id": "select/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first selection back. If the select had no selection at the start, it shows the placeholder again. A reset emits no moment."
+    },
+    {
+      "id": "select/autofill",
+      "level": "MUST",
+      "text": "The app can tell which data the select contains, for example a country. An autofill of the platform then selects the option with that value or that name. An autofill never selects a disabled option."
+    },
+    {
+      "id": "select/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary select is necessary. The select adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
     },
     {
       "id": "select/surfaces",

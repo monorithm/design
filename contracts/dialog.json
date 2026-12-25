@@ -253,6 +253,15 @@
       "text": "When the dialog closes, the focus goes back to the control that opened it."
     },
     {
+      "id": "dialog/return-menu",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "If an item of a menu opened the dialog, the item is not there after the close. The focus then goes to the trigger of that menu."
+    },
+    {
       "id": "dialog/lost-origin",
       "level": "MUST",
       "inputs": [

@@ -210,7 +210,7 @@
     {
       "id": "slider/direction",
       "level": "MUST",
-      "text": "The minimum is at the start edge. In a right-to-left layout, the start edge is the right edge, and the fill starts there. The left arrow key then increases the value, and the right arrow key decreases it. The up arrow key always increases the value."
+      "text": "The minimum is at the start edge. In a right-to-left layout, the start edge is the right edge, and the fill starts there. The left arrow key then increases the value, and the right arrow key decreases it. The up arrow key always increases the value. Each value and each label of an end keeps the order of its characters, for example \"50 km\"."
     },
     {
       "id": "slider/disabled",
@@ -218,9 +218,23 @@
       "text": "A disabled slider has the disabled opacity and does not change. The label and the help text stay readable, and the help text tells why."
     },
     {
+      "id": "slider/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When the slider becomes disabled, the thumb with the focus keeps the focus, and no input changes the value. Thus the user can continue at the same thumb when the app saves the value and then enables the slider again."
+    },
+    {
       "id": "slider/form",
       "level": "MUST",
-      "text": "The form sends the value with the name of the slider. A range sends two values, first the start value. A disabled slider sends no value."
+      "text": "The form sends the value that the slider shows, with the name of the slider. The value can be between two steps, for example a maximum that is not a full step from the minimum. A range sends two values, first the start value. A disabled slider sends no value."
+    },
+    {
+      "id": "slider/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the start value back, on the screen and in the form. The app gets the new value. A reset emits no moment."
     },
     {
       "id": "slider/motion",

@@ -45,6 +45,16 @@
       "part": "detail",
       "role": "A value at the end side of a card, for example a price",
       "optional": true
+    },
+    {
+      "part": "help",
+      "role": "One line below the options, or the cause when the group is disabled. The error replaces it",
+      "optional": true
+    },
+    {
+      "part": "error",
+      "role": "How to correct the selection. It replaces the help text",
+      "optional": true
     }
   ],
   "states": [
@@ -53,7 +63,8 @@
     "hover",
     "focus",
     "pressed",
-    "disabled"
+    "disabled",
+    "error"
   ],
   "axes": [
     "theme",
@@ -85,7 +96,12 @@
     "focus.color": "color.role.ring",
     "dot.motion": "spring.control",
     "dot.motion.keyboard": "spring.quick",
-    "color.duration": "duration.fast"
+    "color.duration": "duration.fast",
+    "help.color": "color.role.fg-muted",
+    "help.size": "font-size.small",
+    "error.border": "color.role.danger",
+    "error.color": "color.role.danger-text",
+    "error.size": "font-size.small"
   },
   "geometry": {
     "ring.size": {
@@ -119,12 +135,28 @@
     "cards.gap": {
       "value": 10,
       "unit": "px"
+    },
+    "help.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.icon-gap": {
+      "value": 6,
+      "unit": "px"
     }
   },
   "moments": [
     {
       "moment": "select",
       "when": "At the change of the selection, not at the end of the dot motion"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
     }
   ],
   "clauses": [
@@ -178,6 +210,11 @@
       "text": "The selected option has an accent border on the ring and an accent dot. A selected card also has an accent border and the accent tint. Color is not the only sign of the state."
     },
     {
+      "id": "radio-group/contrast",
+      "level": "MUST",
+      "text": "Each text of an option has a contrast of 4.5 to 1 or more, also in a selected card. Thus the accent tint of a selected card is on the surface fill."
+    },
+    {
       "id": "radio-group/density",
       "level": "MUST",
       "text": "The ring follows the control unit of the density: 16 px for pointer, 20 px for touch. The dot is 0.375 of the ring."
@@ -195,7 +232,7 @@
     {
       "id": "radio-group/moment",
       "level": "MUST",
-      "text": "A change of the selection emits the moment select, at the change."
+      "text": "A change of the selection emits the moment select, at the change. The error emits the moment error one time, when it shows."
     },
     {
       "id": "radio-group/no-direct-feedback",
@@ -208,9 +245,44 @@
       "text": "A disabled option has the disabled opacity, and the user cannot select it. Its description tells why it is not available, for example Not available in your area at this time."
     },
     {
+      "id": "radio-group/help",
+      "level": "MUST",
+      "text": "The help text is below the options, and it is the description of the group. When the full group is disabled, the cause replaces the help text."
+    },
+    {
+      "id": "radio-group/optional",
+      "level": "MUST",
+      "text": "The name of an optional group ends with the word optional, in the muted text color. A necessary group has no mark."
+    },
+    {
+      "id": "radio-group/error",
+      "level": "MUST",
+      "text": "The error replaces the help text, with an error icon before the text, in the danger text color. The ring of each available option, or the border of each available card, takes the danger color. Assistive technology reads the error with the group and tells that the group is not valid. A selection does not remove the error: the app removes it. A disabled group shows no error."
+    },
+    {
+      "id": "radio-group/necessary",
+      "level": "MUST",
+      "text": "Assistive technology tells that a necessary group is necessary. The platform does not examine the group: it shows no message of its own, and it does not stop the form."
+    },
+    {
+      "id": "radio-group/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access",
+        "screen-reader"
+      ],
+      "text": "When the option with the focus goes away, the focus moves to the nearest available option."
+    },
+    {
       "id": "radio-group/form",
       "level": "MUST",
       "text": "The form sends the value of the selected option with the name of the group."
+    },
+    {
+      "id": "radio-group/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first selection back, on the screen and in the form. The first selection can be no selection. The app gets the new value. Then Tab goes to the selected option. A reset emits no moment."
     }
   ]
 }

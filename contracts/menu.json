@@ -287,6 +287,11 @@
       "text": "The menu has the raised fill, the overlay shadow, the large radius, and a padding of 4 px. It has no scrim, and the page behind it does not become darker. It is 236 px wide or more."
     },
     {
+      "id": "menu/layer",
+      "level": "MUST",
+      "text": "The menu is above the page. When its trigger is in a dialog or in a bottom sheet, the menu is above that surface."
+    },
+    {
       "id": "menu/item",
       "level": "MUST",
       "text": "An item is as wide as the menu, with a padding of 8 px at the two sides and the small radius. The icon is at the start side, 6 px from the label. The icon has the muted text color."
@@ -438,6 +443,15 @@
       "text": "Keyboard focus on the trigger shows the focus ring of a button: 2 px in the ring color, 2 px from the trigger. A pointer press shows no ring."
     },
     {
+      "id": "menu/trigger-tooltip",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "keyboard"
+      ],
+      "text": "The trigger can have a tooltip that tells its name. The tooltip shows as it does for a button, and the menu opens as before."
+    },
+    {
       "id": "menu/pointer",
       "level": "MUST",
       "inputs": [
@@ -543,6 +557,11 @@
         "tablet"
       ],
       "text": "On a tablet, the menu opens 4 px from its trigger, not as an action sheet. Its items have the touch density: 44 px high."
+    },
+    {
+      "id": "menu/container-change",
+      "level": "MUST",
+      "text": "When the width of the window changes, the container can change between the menu and the action sheet. An open menu stays open. A trigger with the focus keeps the focus."
     },
     {
       "id": "menu/direction",

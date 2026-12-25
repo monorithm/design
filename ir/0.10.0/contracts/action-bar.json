@@ -1,0 +1,196 @@
+{
+  "id": "action-bar",
+  "name": "Action bar",
+  "status": "draft",
+  "class": "S",
+  "purpose": "An action bar puts the actions of a form, a page, or a panel in the correct order and at the correct place.",
+  "anatomy": [
+    {
+      "part": "bar",
+      "role": "The row or the column of the actions"
+    },
+    {
+      "part": "primary",
+      "role": "The one primary action"
+    },
+    {
+      "part": "secondary",
+      "role": "The other actions, for example Cancel",
+      "optional": true
+    },
+    {
+      "part": "start",
+      "role": "A status text or an action that is apart from the others, at the start side",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "bar.fill": "color.role.surface",
+    "bar.line": "color.role.line-subtle",
+    "bar.margin": "space.4",
+    "bar.margin.desktop": "space.10",
+    "bar.margin.tablet": "space.6",
+    "bar.padding": "space.4",
+    "bar.tab-bar": "size.tab-bar",
+    "stack.action.height": "size.control-lg",
+    "start.color": "color.role.fg-muted",
+    "start.size": "font-size.small"
+  },
+  "geometry": {
+    "row.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "stack.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "bar.line-width": {
+      "value": 1,
+      "unit": "px"
+    },
+    "stack.below": {
+      "value": 768,
+      "unit": "px"
+    },
+    "bar.min-window-height": {
+      "value": 320,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "action-bar/order",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The order of the actions is the same on each screen: the secondary actions, then the primary action. The focus goes through the actions in this order."
+    },
+    {
+      "id": "action-bar/row",
+      "level": "MUST",
+      "text": "On the web at a width of 768 px or more, the actions are in a row at the end side. The primary action is last. The gap is 8 px."
+    },
+    {
+      "id": "action-bar/stack",
+      "level": "MUST",
+      "classes": [
+        "phone"
+      ],
+      "text": "On a phone, and at a width of less than 768 px, the actions are in one column at the full width. The primary action is first, at the top. The gap is 12 px, and each action has the large height."
+    },
+    {
+      "id": "action-bar/container",
+      "level": "MUST",
+      "text": "A panel can select the row or the column for all widths: a dialog on a tablet uses the row, and a bottom sheet uses the column."
+    },
+    {
+      "id": "action-bar/one-primary",
+      "level": "NEVER",
+      "text": "An action bar has two primary actions."
+    },
+    {
+      "id": "action-bar/start",
+      "level": "MUST",
+      "text": "A status text or a separate action stays at the start side of the row, for example Delete or Saved. In the column, it is last, below the other actions."
+    },
+    {
+      "id": "action-bar/wrap",
+      "level": "MUST",
+      "text": "If the actions do not fit in the row, they go to a second row at the end side. An action does not go out of the bar, and its label does not truncate."
+    },
+    {
+      "id": "action-bar/bottom",
+      "level": "MUST",
+      "text": "The bar can stay at the bottom edge of the screen while the content scrolls. It then has the surface fill, a line of 1 px in the subtle line color at its top edge, and a padding of 16 px. In a window that is less than 320 px high, for example at a zoom of 400%, the bar stays at the end of the content."
+    },
+    {
+      "id": "action-bar/flush",
+      "level": "MUST",
+      "text": "In a page with the margin of the app shell, the bar at the bottom edge can have no padding at its sides. Then the actions align with the content of the page, and the fill and the line go over the margin. The page does not become wider."
+    },
+    {
+      "id": "action-bar/keyboard-inset",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "text": "A bar at the bottom edge stays above the screen keyboard and above the bottom safe area."
+    },
+    {
+      "id": "action-bar/tab-bar",
+      "level": "MUST",
+      "text": "On a phone, a bar at the bottom edge of a page stays above the tab bar. The tab bar then has the bottom safe area."
+    },
+    {
+      "id": "action-bar/focus-hidden",
+      "level": "NEVER",
+      "text": "The bar covers the control that gets the focus. The content scrolls until the control is above the bar. The scroll waits for the end of a press, thus the press operates the correct control."
+    },
+    {
+      "id": "action-bar/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "A bar with a name is a group with this name in the accessibility tree. A bar with no name adds nothing to the accessibility tree."
+    },
+    {
+      "id": "action-bar/density",
+      "level": "MUST",
+      "text": "The actions have the sizes of the density. In the column, an action is 40 px high for pointer and 52 px for touch."
+    },
+    {
+      "id": "action-bar/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the end side is the left side: the primary action is the leftmost action of the row."
+    },
+    {
+      "id": "action-bar/no-moment",
+      "level": "NEVER",
+      "text": "The action bar emits a moment, or starts a haptic or a sound. Each action emits its own moment."
+    },
+    {
+      "id": "action-bar/tv",
+      "level": "MUST",
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, the actions are in a row with the large size, and the directional pad moves the focus."
+    },
+    {
+      "id": "action-bar/car",
+      "level": "MUST",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, the actions are the actions of a template of the platform."
+    },
+    {
+      "id": "action-bar/watch",
+      "level": "MUST",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, the actions are in one column at the full width."
+    },
+    {
+      "id": "action-bar/xr",
+      "level": "MUST",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the centers of the actions are 60 pt or more apart."
+    }
+  ]
+}

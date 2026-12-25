@@ -82,7 +82,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows the tip as a tooltip. While the tip shows, its text is the description of the trigger."
+      "text": "The accessibility tree shows the tip as a tooltip. While the tip shows, its text is the description of the trigger. If the text is already the reason of a disabled trigger, assistive technology reads it only one time."
     },
     {
       "id": "tooltip/name",
@@ -166,6 +166,11 @@
       "id": "tooltip/position",
       "level": "MUST",
       "text": "The tip is above the trigger, at its center, with a gap of 6 px. If there is no space above, it goes below. It stays inside the window."
+    },
+    {
+      "id": "tooltip/layer",
+      "level": "MUST",
+      "text": "The tip is above the page. When its trigger is in a dialog or in a bottom sheet, the tip is above that surface."
     },
     {
       "id": "tooltip/wrap",

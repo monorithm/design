@@ -26,6 +26,11 @@
       "part": "description",
       "role": "Help text, the count of a parent checkbox, or the cause when the checkbox is disabled",
       "optional": true
+    },
+    {
+      "part": "error",
+      "role": "How to correct the choice. It replaces the description",
+      "optional": true
     }
   ],
   "states": [
@@ -35,7 +40,8 @@
     "hover",
     "focus",
     "pressed",
-    "disabled"
+    "disabled",
+    "error"
   ],
   "axes": [
     "theme",
@@ -60,7 +66,10 @@
     "focus.offset": "focus.ring-offset",
     "focus.color": "color.role.ring",
     "mark.motion": "spring.control",
-    "color.duration": "duration.fast"
+    "color.duration": "duration.fast",
+    "error.border": "color.role.danger",
+    "error.color": "color.role.danger-text",
+    "error.size": "font-size.small"
   },
   "geometry": {
     "box.size": {
@@ -82,6 +91,14 @@
     "row.gap": {
       "value": 10,
       "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.icon-gap": {
+      "value": 6,
+      "unit": "px"
     }
   },
   "moments": [
@@ -92,6 +109,10 @@
         "off"
       ],
       "when": "At the change of the state, not at the end of the mark motion"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
     }
   ],
   "clauses": [
@@ -162,7 +183,7 @@
     {
       "id": "checkbox/moment",
       "level": "MUST",
-      "text": "A change emits the moment toggle with the variant on or off, at the change of the state."
+      "text": "A change emits the moment toggle with the variant on or off, at the change of the state. The error emits the moment error one time, when it shows."
     },
     {
       "id": "checkbox/no-direct-feedback",
@@ -175,9 +196,24 @@
       "text": "A disabled checkbox has the disabled opacity and does not change. Its description tells why the option is not available."
     },
     {
+      "id": "checkbox/error",
+      "level": "MUST",
+      "text": "The error replaces the description, with an error icon before the text, in the danger text color. The border of the box takes the danger color. Assistive technology reads the error with the checkbox and tells that the checkbox is not valid. A change does not remove the error: the app removes it. A disabled checkbox shows no error."
+    },
+    {
+      "id": "checkbox/necessary",
+      "level": "MUST",
+      "text": "Assistive technology tells that a necessary checkbox is necessary. The platform does not examine the checkbox: it shows no message of its own, and it does not stop the form."
+    },
+    {
       "id": "checkbox/form",
       "level": "MUST",
       "text": "When the checkbox is on, the form sends its value with its name."
+    },
+    {
+      "id": "checkbox/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the checkbox back to its first state, on the screen and in the form. The app gets the new state. A reset emits no moment. A parent checkbox follows its options, not the reset."
     }
   ]
 }

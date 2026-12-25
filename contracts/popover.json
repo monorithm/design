@@ -146,7 +146,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Enter and Space on the trigger open the popover. The focus goes to the first control of the content."
+      "text": "Enter and Space on the trigger open the popover. The focus goes to the first control of the content. In a bottom sheet, the focus goes to the title."
     },
     {
       "id": "popover/tab",
@@ -175,6 +175,11 @@
       "text": "The popover opens 4 px below the trigger, and its start edge aligns with the start edge of the trigger. If there is no space below, it opens 4 px above. It stays inside the window."
     },
     {
+      "id": "popover/layer",
+      "level": "MUST",
+      "text": "The popover is above the page. When its trigger is in a dialog or in a bottom sheet, the popover is above that surface."
+    },
+    {
       "id": "popover/look",
       "level": "MUST",
       "text": "The popover has the raised fill, the overlay shadow, the large radius, and a padding of 16 px. The gap between the title, the content, and the actions is 12 px. It has no scrim."
@@ -200,7 +205,7 @@
       "classes": [
         "phone"
       ],
-      "text": "On a phone, and at a width of less than 768 px, the task opens in a bottom sheet with the same title and the same content."
+      "text": "On a phone, and at a width of less than 768 px, the task opens in a bottom sheet with the same title and the same content. If the width changes while the popover is open, the container stays. Thus the typed text and the focus also stay."
     },
     {
       "id": "popover/direction",

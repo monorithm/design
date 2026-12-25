@@ -104,7 +104,10 @@
     "tv.focus.scale": "scale.tv-focus",
     "tv.focus.motion": "spring.quick",
     "title.line-height": "line-height.title-3",
-    "stat.value.line-height": "line-height.title-2"
+    "stat.value.line-height": "line-height.title-2",
+    "stat.gap": "space.stat-gap",
+    "stat.change.size": "font-size.caption",
+    "stat.change.line-height": "line-height.caption"
   },
   "geometry": {
     "ring": {
@@ -258,7 +261,7 @@
     {
       "id": "card/title",
       "level": "MUST",
-      "text": "The title uses title-3 in the strong text color, with weight 500 and tracking −0.01em. The size and the line height are 16 / 20 px for pointer and 17 / 22 px for touch."
+      "text": "The title uses title-3 in the strong text color, with weight 500 and tracking \u22120.01em. The size and the line height are 16 / 20 px for pointer and 17 / 22 px for touch."
     },
     {
       "id": "card/hover",
@@ -285,6 +288,15 @@
         "switch-access"
       ],
       "text": "Keyboard focus shows the focus ring of the language on the full card. The ring is 2 px in the ring color, 2 px from the edge of the card. It follows the radius of the card. A pointer press shows no ring."
+    },
+    {
+      "id": "card/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "If the link or the button of a card changes while it has the focus, for example because the card becomes disabled, the focus stays on the card."
     },
     {
       "id": "card/state-sign",
@@ -329,7 +341,7 @@
     {
       "id": "card/stat",
       "level": "MUST",
-      "text": "A stat card puts the label above the value. The label has the small size and the secondary text color."
+      "text": "A stat card puts the label above the value, with a gap of 10 px for pointer and 8 px for touch between its lines. The label has the small size and the secondary text color."
     },
     {
       "id": "card/stat-value",
@@ -339,7 +351,7 @@
     {
       "id": "card/stat-change",
       "level": "MUST",
-      "text": "A stat card shows a change only with its period, for example compared to the last 30 days."
+      "text": "A stat card shows a change only with its period, for example compared to the last 30 days. The two have the caption size, below the value."
     },
     {
       "id": "card/chart",
@@ -389,7 +401,7 @@
       "classes": [
         "tv"
       ],
-      "text": "On a TV, a press changes the scale of the focused card to 1.03 in 100 ms. This value is 1.06 × 0.97."
+      "text": "On a TV, a press changes the scale of the focused card to 1.03 in 100 ms. This value is 1.06 \u00d7 0.97."
     },
     {
       "id": "card/tv-title",

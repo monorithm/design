@@ -71,6 +71,16 @@
       "optional": true
     },
     {
+      "part": "goal",
+      "role": "The horizontal line of a goal or a limit, with its name and its value",
+      "optional": true
+    },
+    {
+      "part": "share",
+      "role": "One bar with the parts of one total, and the list of the parts",
+      "optional": true
+    },
+    {
       "part": "guide",
       "role": "A vertical dashed line at the active point"
     },
@@ -133,6 +143,12 @@
     "legend.color": "color.role.fg-2",
     "legend.size": "font-size.caption",
     "guide.color": "color.role.fg-muted",
+    "goal.color": "color.role.fg-2",
+    "goal.text": "color.role.fg",
+    "share.radius": "radius.xs",
+    "share.name": "color.role.fg",
+    "share.value": "color.role.fg-strong",
+    "share.percent": "color.role.fg-muted",
     "selected.ring": "color.role.fg-strong",
     "value-label.fill": "color.role.raised",
     "value-label.shadow": "shadow.overlay",
@@ -215,6 +231,10 @@
       "value": 2,
       "unit": "px"
     },
+    "bar.min-width": {
+      "value": 2,
+      "unit": "px"
+    },
     "bar.max-width": {
       "value": 36,
       "unit": "px"
@@ -286,6 +306,34 @@
     "table.cell-gap": {
       "value": 12,
       "unit": "px"
+    },
+    "share.height": {
+      "value": 6,
+      "unit": "px"
+    },
+    "share.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "share.list-gap": {
+      "value": 16,
+      "unit": "px"
+    },
+    "share.row-height": {
+      "value": 32,
+      "unit": "px"
+    },
+    "share.row-gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "share.key-gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "share.percent-width": {
+      "value": 36,
+      "unit": "px"
     }
   },
   "moments": [
@@ -305,7 +353,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows the chart as a group. Its name is the title, and its description is the summary. Assistive technology does not read the grid, the axes, and the marks: it reads the points."
+      "text": "The accessibility tree shows the chart as a group. Its name is the title, and its description is the summary. Assistive technology does not read the grid, the axes, and the marks: it reads the points and the goal."
     },
     {
       "id": "chart/summary",
@@ -315,7 +363,7 @@
     {
       "id": "chart/table",
       "level": "MUST",
-      "text": "The user can change between the chart and a table. The table has the same data in the same order, and each value of the chart is in it. The choice stays when the data changes."
+      "text": "The user can change between the chart and a table. The table has the same data in the same order, and each value of the chart is in it. When the app gives no number of digits, a value has two digits more than its axis needs. Thus a small value does not read as zero. The choice stays when the data changes."
     },
     {
       "id": "chart/point-name",
@@ -343,6 +391,15 @@
       "text": "The point with the focus has the focus ring of the language: 2 px in the ring color, 2 px from the mark. Its marker also becomes larger, from 10 px to 14 px. A bar becomes 2 px larger at each side."
     },
     {
+      "id": "chart/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When the element with the focus goes away, the focus stays in the chart. It goes to the busy frame during a load, and to the message after an error. When the data shows again, it goes to the last point. When a point loses its value, it goes to the nearest point of the series. These moves emit no moment."
+    },
+    {
       "id": "chart/selected",
       "level": "MUST",
       "text": "The selected point has a larger marker and a ring in the strong text color, not only a different color. Its row in the table has the soft accent fill."
@@ -364,22 +421,32 @@
         "pointer",
         "touch"
       ],
-      "text": "The pointer selects the nearest point. On a line, the target of a point is 24 px or more for pointer and 44 px or more for touch. The marker can be smaller. The target of a bar has the full height of the plot."
+      "text": "The pointer selects the nearest point. On a line, the target of a point is 24 px or more for pointer and 44 px or more for touch. The marker can be smaller. The target of a bar has the full height of the plot. In a small space, the gaps between the bars become smaller. Each bar is 2 px wide or more: when the frame has no space for all the bars, the plot scrolls along the axis, and the value axis stays."
     },
     {
       "id": "chart/series-limit",
       "level": "MUST",
-      "text": "A chart has five colored series or less, in the order of the data. The sixth and later series go into one last series with the name Other, in the color of the remaining items. The table also shows each of these series."
+      "text": "A chart has five colored series or less, in the order of the data. The sixth and later series go into one last series with the name Other, in the color of the remaining items. A series that the app calls Other then goes into it too. The table also shows each of these series."
+    },
+    {
+      "id": "chart/bar-count",
+      "level": "SHOULD",
+      "text": "For hundreds of categories, the app uses a line or an area. So many bars are too thin to see and to select."
     },
     {
       "id": "chart/not-color",
       "level": "MUST",
-      "text": "Color is not the only sign of a series. On a line, the marker has a shape: circle, square, triangle, diamond, or cross. A bar has a fill: solid, hatch, dots, opposite hatch, or cross hatch. Other has a circle with a hole, or a solid fill."
+      "text": "Color is not the only sign of a series. On a line, the marker has a shape: circle, square, triangle, diamond, or cross. With more than eight categories, only the last actual point, the end of a line, and the active or selected point show their markers. A bar has a fill: solid, hatch, dots, opposite hatch, or cross hatch. Other has a circle with a hole, or a solid fill."
     },
     {
       "id": "chart/projected",
       "level": "MUST",
-      "text": "Actual values have a solid line. Projected values have a dashed line after the last actual value, with the label Projected. The bar of a projected value has a dashed outline and no fill."
+      "text": "Actual values have a solid line. Projected values have a dashed line after the last actual value, with the label Projected. With one series, the last actual point of a line is a ring, and it shows its value and its category until a different point is active. The bar of a projected value has a dashed outline and no fill."
+    },
+    {
+      "id": "chart/goal",
+      "level": "MUST",
+      "text": "A goal is one horizontal line across the plot, with its name and its value. The value axis includes the goal. The table and the default summary also tell it."
     },
     {
       "id": "chart/labels",
@@ -402,6 +469,11 @@
       "text": "The labels of the axes are 11 px for pointer and 12 px for touch, in the muted text color. The names of the series are 12 px for pointer and 13 px for touch."
     },
     {
+      "id": "chart/height",
+      "level": "MUST",
+      "text": "The plot is 300 px high or more. When the chart has more height, for example next to a higher chart, the plot uses it. Thus two charts in one row have the same height."
+    },
+    {
       "id": "chart/locale",
       "level": "MUST",
       "text": "The locale of the user gives the digits, the separators, the signs, and the dates. The figures in the table are tabular."
@@ -415,6 +487,11 @@
       "id": "chart/area-fill",
       "level": "MUST",
       "text": "An area has a fill below its first line only. More series show as lines with no fill. Below projected values, there is no fill."
+    },
+    {
+      "id": "chart/share",
+      "level": "MUST",
+      "text": "The parts of one total show as one bar of 6 px with a list below it, not as a circle. Each row of the list has the marker of its part, the name, the value, and the percentage. The list is the table of this chart. The sixth and later parts go into Other."
     },
     {
       "id": "chart/direction",

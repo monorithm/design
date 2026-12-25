@@ -1,0 +1,298 @@
+{
+  "id": "document-viewer",
+  "name": "Document viewer",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A document viewer shows the pages of one file, for example a statement, a contract, or a receipt. The user reads the pages, changes the zoom, and gets the file.",
+  "anatomy": [
+    {
+      "part": "scrim",
+      "role": "The shade on the content behind the dialog",
+      "optional": true
+    },
+    {
+      "part": "header",
+      "role": "The file name, the counter, and the actions"
+    },
+    {
+      "part": "name",
+      "role": "The file name. A long name is cut in the middle"
+    },
+    {
+      "part": "counter",
+      "role": "The position and the number of pages, for example 1 / 3"
+    },
+    {
+      "part": "zoom",
+      "role": "The action Zoom out, the zoom in percent, and the action Zoom in"
+    },
+    {
+      "part": "download",
+      "role": "The action that gets the file",
+      "optional": true
+    },
+    {
+      "part": "share",
+      "role": "The action that shares the file",
+      "optional": true
+    },
+    {
+      "part": "close",
+      "role": "The action that closes the viewer"
+    },
+    {
+      "part": "pages",
+      "role": "The area that scrolls, with the pages below each other"
+    },
+    {
+      "part": "page",
+      "role": "One page: an image, or a rendered element of the app"
+    },
+    {
+      "part": "message",
+      "role": "The spinner of a document or a page that loads, or the text and the action Try again when it cannot load",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "loading",
+    "error",
+    "disabled"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "viewer.fill": "color.role.raised",
+    "viewer.radius": "radius.lg",
+    "viewer.shadow": "shadow.overlay",
+    "viewer.layer": "layer.dialog",
+    "viewer.in": "duration.base",
+    "viewer.out": "duration.fast",
+    "viewer.scale": "scale.dialog-in",
+    "narrow.fill": "color.role.bg",
+    "scrim.fill": "color.role.scrim",
+    "header.line": "color.role.line-subtle",
+    "name.color": "color.role.fg-strong",
+    "name.size": "font-size.body",
+    "counter.color": "color.role.fg-muted",
+    "counter.size": "font-size.caption",
+    "zoom.color": "color.role.fg-2",
+    "zoom.motion": "spring.sheet",
+    "pages.fill": "color.role.selected",
+    "page.fill": "color.role.surface",
+    "page.ratio": "ratio.portrait",
+    "page.fade": "duration.fast",
+    "message.color": "color.role.fg-2",
+    "narrow.counter.fill": "color.media.scrim",
+    "narrow.counter.text": "color.media.fg"
+  },
+  "geometry": {
+    "dialog.width": {
+      "value": 960,
+      "unit": "px"
+    },
+    "dialog.inset": {
+      "value": 24,
+      "unit": "px"
+    },
+    "header.height": {
+      "value": 48,
+      "unit": "px"
+    },
+    "header.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "header.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "header.padding-start": {
+      "value": 16,
+      "unit": "px"
+    },
+    "header.padding-end": {
+      "value": 8,
+      "unit": "px"
+    },
+    "pages.padding": {
+      "value": 16,
+      "unit": "px"
+    },
+    "pages.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "page.max-width": {
+      "value": 720,
+      "unit": "px"
+    },
+    "page.radius": {
+      "value": 4,
+      "unit": "px"
+    },
+    "message.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "message.sign": {
+      "value": 24,
+      "unit": "px"
+    },
+    "focus.offset": {
+      "of": "focus.ring-width",
+      "value": -1
+    },
+    "narrow.below-width": {
+      "of": "breakpoint.tablet",
+      "value": 1
+    },
+    "narrow.header-height": {
+      "value": 52,
+      "unit": "px"
+    },
+    "narrow.header-gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "narrow.header-padding": {
+      "value": 4,
+      "unit": "px"
+    },
+    "narrow.pages-padding": {
+      "value": 14,
+      "unit": "px"
+    },
+    "narrow.counter-inset": {
+      "value": 14,
+      "unit": "px"
+    },
+    "narrow.counter-height": {
+      "value": 22,
+      "unit": "px"
+    },
+    "narrow.counter-padding": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When the viewer opens"
+    },
+    {
+      "moment": "close",
+      "when": "When the viewer closes"
+    },
+    {
+      "moment": "press",
+      "when": "At a press on an action of the header"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "document-viewer/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The viewer is a modal dialog, and the file name is its title. A long file name is cut in the middle, thus the extension stays. Assistive technology reads the full name."
+    },
+    {
+      "id": "document-viewer/pages",
+      "level": "MUST",
+      "text": "The app gives each page as an image or as a rendered element. The pages are the items of a list, below each other in one area that scrolls. A rendered page with much content is higher than the others: the viewer does not cut it. The name of a page is its position, for example Page 2 of 3, and then the text of the app."
+    },
+    {
+      "id": "document-viewer/counter",
+      "level": "MUST",
+      "text": "The counter gives the page at the middle of the area and the number of pages. It follows the scroll. In a window 768 px wide or more, it is in the header. In a narrower window, it is at the bottom center of the area."
+    },
+    {
+      "id": "document-viewer/zoom",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard"
+      ],
+      "text": "At 100 %, a page has the width of the area, and at most 720 px. A pinch, a double tap, the zoom actions, and the plus and minus keys change the zoom from 100 % to 400 %, and the 0 key gives 100 %. The part of the page at the pointer, or at the center of the area, stays in its place."
+    },
+    {
+      "id": "document-viewer/zoom-actions",
+      "level": "MUST",
+      "text": "The zoom in percent is between the two zoom actions. At a limit, one action is disabled. In a window less than 768 px wide, the actions show only when they have the focus. Assistive technology tells the new zoom."
+    },
+    {
+      "id": "document-viewer/keys",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The area of the pages has the focus after the open, thus the arrow keys scroll it immediately. Page Down and Page Up go to the start of the next and of the previous page, and assistive technology tells the position."
+    },
+    {
+      "id": "document-viewer/save",
+      "level": "MUST",
+      "text": "The header has the action Download in a window 768 px wide or more, and the action Share in a narrower window. If the app gives only one of the two, it shows in each window. The app does the task: the viewer only tells about the press."
+    },
+    {
+      "id": "document-viewer/form",
+      "level": "MUST",
+      "text": "In a window 768 px wide or more, the viewer is a dialog of at most 960 px with a scrim. In a narrower window, it fills the screen, and the action Close is first in the header. The size of the viewer does not change with its content. When the user turns the phone, the same part of the page stays at the top."
+    },
+    {
+      "id": "document-viewer/close",
+      "level": "MUST",
+      "text": "Escape, Back, the action Close, and a press on the scrim close the viewer. The focus goes back to the control that opened it."
+    },
+    {
+      "id": "document-viewer/loading",
+      "level": "MUST",
+      "text": "While the app has no pages, the area shows a spinner, and the file name and the other actions of the header stay. A page that loads shows a spinner too. If the app gives the size of a page, the page has its place before it loads."
+    },
+    {
+      "id": "document-viewer/failed",
+      "level": "MUST",
+      "text": "When the document or a page cannot load, a text and the action Try again show. The other pages and the actions of the header stay. After a press on Try again, the focus stays in the viewer."
+    },
+    {
+      "id": "document-viewer/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "An action of the header is 32 px for pointer and 44 px for touch."
+    },
+    {
+      "id": "document-viewer/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the header has a mirror. A page and a file name have no mirror: their own text gives the direction."
+    },
+    {
+      "id": "document-viewer/motion",
+      "level": "MUST",
+      "text": "The dialog opens with a scale from 0.96 and a fade, and the full screen with a fade. A new zoom of an action uses spring-sheet. With reduced motion, the viewer only fades, and a new zoom and a new page show immediately. The page still follows the fingers."
+    },
+    {
+      "id": "document-viewer/moment",
+      "level": "MUST",
+      "text": "The component emits open and close for the viewer. An action of the header emits press."
+    },
+    {
+      "id": "document-viewer/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The component starts a haptic or a sound directly."
+    }
+  ]
+}

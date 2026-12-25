@@ -15,6 +15,10 @@
       "use": "A primary screen in the phone layout: a large title and one or two actions"
     },
     {
+      "name": "account",
+      "use": "The first screen of an account in the phone layout: the switcher of the account, and one or two actions. The title is in the content"
+    },
+    {
       "name": "detail",
       "use": "A detail screen in the phone layout: Back, a title at the center, and the actions"
     }
@@ -35,6 +39,11 @@
       "optional": true
     },
     {
+      "part": "switcher",
+      "role": "The switcher in the phone layout: the avatar and the name of the current account, and a chevron",
+      "optional": true
+    },
+    {
       "part": "title",
       "role": "The name of the screen, in the phone layout",
       "optional": true
@@ -51,7 +60,10 @@
     }
   ],
   "states": [
-    "default"
+    "default",
+    "hover",
+    "focus",
+    "pressed"
   ],
   "axes": [
     "theme",
@@ -67,6 +79,15 @@
     "title.weight": "font-weight.strong",
     "primary.title.size": "font-size.title-2",
     "detail.title.size": "font-size.title-3",
+    "switcher.avatar": "size.avatar-sm",
+    "switcher.name.size": "font-size.body",
+    "switcher.name.color": "color.role.fg",
+    "switcher.name.weight": "font-weight.strong",
+    "switcher.chevron.color": "color.role.fg-muted",
+    "switcher.fill.hover": "color.role.hover",
+    "switcher.fill.pressed": "color.role.pressed",
+    "switcher.radius": "radius.md",
+    "switcher.target": "size.target-min",
     "phone.icon": "size.icon-nav"
   },
   "geometry": {
@@ -106,12 +127,29 @@
       "value": 4,
       "unit": "px"
     },
+    "switcher.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "switcher.chevron.size": {
+      "value": 16,
+      "unit": "px"
+    },
+    "switcher.fill.outset": {
+      "value": 6,
+      "unit": "px"
+    },
     "line": {
       "value": 1,
       "unit": "px"
     }
   },
-  "moments": [],
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At the release on the switcher of the account"
+    }
+  ],
   "clauses": [
     {
       "id": "app-bar/role",
@@ -119,7 +157,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows the app bar as the banner of the screen. In the phone layout, the title is the main heading of the screen."
+      "text": "The accessibility tree shows the app bar as the banner of the screen. In the phone layout, the title is the main heading of the screen. With the switcher of the account, the main heading is in the content."
     },
     {
       "id": "app-bar/header",
@@ -142,6 +180,16 @@
       "text": "On a detail screen, the bar is 52 px high with a line of 1 px at its bottom edge. Back is at the start. The title is at the center, in the title-3 size with the strong weight."
     },
     {
+      "id": "app-bar/switcher",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "The switcher is at the start of a bar of 52 px with no line: the avatar of 32 px, the name of the current account, and a chevron. It is one button that opens the list of the accounts. Its name tells the action and the current account."
+    },
+    {
       "id": "app-bar/back",
       "level": "MUST",
       "text": "The name of Back tells where it goes, for example Back to Orders. Its icon mirrors in a right-to-left layout."
@@ -149,7 +197,7 @@
     {
       "id": "app-bar/long-title",
       "level": "MUST",
-      "text": "A long title stays on one line and ends with an ellipsis. It never covers an action. Assistive technology reads the full title."
+      "text": "A long title or a long account name stays on one line and ends with an ellipsis. It never covers an action. In the header, a long name next to the mark does the same, and the breadcrumb keeps one quarter of the bar or more. Assistive technology reads the full text."
     },
     {
       "id": "app-bar/target",
@@ -172,12 +220,12 @@
     {
       "id": "app-bar/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the start is at the right and the end is at the left."
+      "text": "In a right-to-left layout, the start is at the right and the end is at the left. The title keeps the direction of its script, thus an ellipsis is at the end of the title."
     },
     {
       "id": "app-bar/moment",
       "level": "MUST",
-      "text": "The bar emits no moment. Back and the actions emit the moment press of their button."
+      "text": "The switcher of the account emits the moment press at the release. The bar emits no other moment: Back and the actions emit the moment press of their button."
     },
     {
       "id": "app-bar/no-direct-feedback",

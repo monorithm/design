@@ -63,6 +63,7 @@
     "play.error.color": "color.role.danger-text",
     "waveform.played": "color.role.fg-strong",
     "waveform.remaining": "color.role.fg-faint",
+    "waveform.loading": "color.role.selected",
     "waveform.radius": "radius.full",
     "time.color": "color.role.fg-muted",
     "time.size": "font-size.caption",
@@ -207,7 +208,7 @@
     {
       "id": "audio-player/end",
       "level": "MUST",
-      "text": "At the end of the item, the player stops and goes back to the start."
+      "text": "At the end of the item, the player stops and goes back to the start. When the user moves an item that does not play to its end, the item stays there."
     },
     {
       "id": "audio-player/speed",
@@ -217,7 +218,7 @@
     {
       "id": "audio-player/loading",
       "level": "MUST",
-      "text": "While the player waits for data, the spinner is in the round control. The user can still press the control to stop the wait."
+      "text": "While the player waits for data, the spinner is in the round control. Before the first play, the line of an item with no waveform data then has the quiet color. The user can still press the control to stop the wait."
     },
     {
       "id": "audio-player/failed",

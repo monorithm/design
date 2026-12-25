@@ -1,0 +1,344 @@
+{
+  "id": "form",
+  "name": "Form",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A form gets data from the user in one column of fields, helps the user to correct the errors, and gives the data to the app one time.",
+  "anatomy": [
+    {
+      "part": "column",
+      "role": "The fields and the sections, in one column"
+    },
+    {
+      "part": "section",
+      "role": "A group of fields with a title",
+      "optional": true
+    },
+    {
+      "part": "title",
+      "role": "The name of a section",
+      "optional": true
+    },
+    {
+      "part": "text",
+      "role": "One line below the title that tells why the app needs the data",
+      "optional": true
+    },
+    {
+      "part": "summary",
+      "role": "The list of the errors above the first field. It shows only after the user sends a form with errors",
+      "optional": true
+    },
+    {
+      "part": "error",
+      "role": "One error in the summary: the label of the field and the text of the error",
+      "optional": true
+    },
+    {
+      "part": "actions",
+      "role": "The action bar with the primary action that sends the form"
+    }
+  ],
+  "states": [
+    "default",
+    "loading",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "column.width": "size.form-max-width",
+    "column.gap": "space.field-gap",
+    "section.gap": "space.8",
+    "title.size": "font-size.title-3",
+    "title.line-height": "line-height.title-3",
+    "title.weight": "font-weight.strong",
+    "title.color": "color.role.fg-strong",
+    "text.size": "font-size.small",
+    "text.color": "color.role.fg-muted",
+    "summary.fill": "color.role.danger-soft",
+    "summary.radius": "radius.lg",
+    "summary.icon": "color.role.danger-text",
+    "summary.icon.size": "size.icon",
+    "summary.title.size": "font-size.body",
+    "summary.title.weight": "font-weight.strong",
+    "summary.title.color": "color.role.fg-strong",
+    "summary.duration": "duration.fast",
+    "summary.easing": "easing.standard",
+    "error.size": "font-size.small",
+    "error.label.color": "color.role.fg-strong",
+    "error.label.weight": "font-weight.strong",
+    "error.text.color": "color.role.fg-2",
+    "error.target": "size.target-min",
+    "actions.line": "color.role.line-subtle",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "text.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "actions.line-width": {
+      "value": 1,
+      "unit": "px"
+    },
+    "actions.padding": {
+      "value": 18,
+      "unit": "px"
+    },
+    "summary.padding-block": {
+      "value": 12,
+      "unit": "px"
+    },
+    "summary.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "summary.icon-gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "summary.scroll-margin": {
+      "value": 72,
+      "unit": "px"
+    },
+    "actions.bottom-below": {
+      "value": 768,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "success",
+      "when": "When the app completes the send, at the first frame after the loading state"
+    },
+    {
+      "moment": "error",
+      "when": "When a send does not complete: a field has an error, the app gives an error, or the send fails. At the first frame of the error summary"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "form/column",
+      "level": "MUST",
+      "text": "The fields are in one column, 560 px wide or less. The gap between two fields is 16 px for pointer and 20 px for touch."
+    },
+    {
+      "id": "form/section",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "A section is a group. Its title is the name of the group, and its line of text is the description. The title is a heading, and the screen sets its level. The default is level 2."
+    },
+    {
+      "id": "form/section-look",
+      "level": "MUST",
+      "text": "The title of a section has the title-3 size, the strong weight, and the strong text color. The line of text is 6 px below it, in the small size and the muted text color. Two sections are 32 px apart."
+    },
+    {
+      "id": "form/error-time",
+      "level": "MUST",
+      "text": "An error shows only after the user moves the focus out of its field, or after the user sends the form. No new error shows while the user types. A field with an open list or an open calendar keeps the focus: its error waits."
+    },
+    {
+      "id": "form/correct",
+      "level": "MUST",
+      "text": "When the user corrects a value, its error goes away immediately: at the field and in the summary. When no error stays, the summary goes away."
+    },
+    {
+      "id": "form/summary",
+      "level": "MUST",
+      "text": "When the user sends a form with errors, a summary shows above the first field and gets the focus. It tells the number of the fields to correct. It lists each error one time, in the sequence of the fields, with the label of the field."
+    },
+    {
+      "id": "form/summary-field",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "Each error in the summary is a button that moves the focus to its field and brings the field into view. This applies to each field of the language, for example an input, a select, a checkbox, a slider, and a date. In a radio group, the selected option gets the focus, or the first option. In an editor, the text gets the focus, not the toolbar."
+    },
+    {
+      "id": "form/summary-stable",
+      "level": "MUST",
+      "text": "The summary gets no new error while the user corrects the form. A new error shows only at its field, until the user sends the form again."
+    },
+    {
+      "id": "form/summary-look",
+      "level": "MUST",
+      "text": "The summary has the soft danger fill, the large radius, and the error icon before the title. The label of each field has the strong weight and an underline, and the text of the error comes after it."
+    },
+    {
+      "id": "form/summary-target",
+      "level": "MUST",
+      "text": "Each error in the summary has a height of 24 px or more for pointer, and 44 px or more for touch."
+    },
+    {
+      "id": "form/server-errors",
+      "level": "MUST",
+      "text": "The app can give errors for the fields by name after the send, for example from its server. They show at the fields and in the summary. An error of the server goes away when the value of its field changes. The user can also send the same value again. An error for no field is a text in the summary."
+    },
+    {
+      "id": "form/failure",
+      "level": "MUST",
+      "text": "If a send fails with no answer, the form keeps its data, and the summary tells the user to try again."
+    },
+    {
+      "id": "form/send",
+      "level": "MUST",
+      "text": "A form with no error gives its data to the app one time: the name and the value of each field."
+    },
+    {
+      "id": "form/enter",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Enter in a field with one line sends the form, the same as a press on the primary action."
+    },
+    {
+      "id": "form/press",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "One press on an action operates, also when a field with an error has the focus. An error that the form finds at the blur of a field waits for the end of the press. Thus it does not move a control away from the pointer."
+    },
+    {
+      "id": "form/loading",
+      "level": "MUST",
+      "text": "While the app sends the data, the primary action is in its loading state, and a second send does nothing. The fields keep their values."
+    },
+    {
+      "id": "form/primary-enabled",
+      "level": "NEVER",
+      "text": "The primary action is disabled because the form is not complete or has errors."
+    },
+    {
+      "id": "form/browser-errors",
+      "level": "NEVER",
+      "text": "The browser examines a field and shows its own error message. The app finds the errors, and the form shows them in the look of the language."
+    },
+    {
+      "id": "form/reset",
+      "level": "MUST",
+      "text": "A reset of the form removes each error and the summary, and each field goes back to its first value. If the app stops the reset, nothing changes."
+    },
+    {
+      "id": "form/actions",
+      "level": "MUST",
+      "text": "The form has one primary action, in an action bar below the fields: at the end side, with the primary action last. A line of 1 px in the subtle line color is 18 px above the actions."
+    },
+    {
+      "id": "form/actions-phone",
+      "level": "MUST",
+      "classes": [
+        "phone"
+      ],
+      "text": "At a width of less than 768 px, the actions are in one column with the primary action first. They have the width of the fields. They stay at the bottom edge while the fields scroll, above the screen keyboard."
+    },
+    {
+      "id": "form/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "A form with a name is a landmark with this name in the accessibility tree."
+    },
+    {
+      "id": "form/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Keyboard focus shows the focus ring of the language on the summary and on each error in it: 2 px in the ring color."
+    },
+    {
+      "id": "form/focus-kept",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "The focus never goes to the body. If an error in the summary goes away while it has the focus, the summary gets the focus. If the summary goes away, the first field gets the focus."
+    },
+    {
+      "id": "form/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the icon of the summary is at the right, and the actions are at the left with the primary action as the leftmost."
+    },
+    {
+      "id": "form/motion",
+      "level": "MUST",
+      "text": "The summary fades in 150 ms. It does not move and does not shake, and the page goes to it with no scroll animation."
+    },
+    {
+      "id": "form/motion-reduced",
+      "level": "MUST",
+      "text": "With reduced motion, the summary shows with no animation."
+    },
+    {
+      "id": "form/moment-success",
+      "level": "MUST",
+      "text": "When the app completes a send, the form emits one moment success."
+    },
+    {
+      "id": "form/moment-error",
+      "level": "MUST",
+      "text": "When a send does not complete, the form emits one moment error, for one error or for more errors."
+    },
+    {
+      "id": "form/moment-fields",
+      "level": "NEVER",
+      "text": "A field emits error, warning, or success because the user sends the form."
+    },
+    {
+      "id": "form/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The form starts a haptic or a sound directly."
+    },
+    {
+      "id": "form/tv",
+      "level": "MUST",
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, a form has few fields. For a long form, the TV shows a code, and the user continues on a phone."
+    },
+    {
+      "id": "form/car",
+      "level": "MUST",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, no form shows when the car moves."
+    },
+    {
+      "id": "form/watch",
+      "level": "MUST",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, each screen has one field. A long form continues on the phone."
+    },
+    {
+      "id": "form/xr",
+      "level": "MUST",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the form is one column in a window, 560 px wide or less. If the platform uses points, each target is 60 pt or more."
+    }
+  ]
+}

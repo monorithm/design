@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import { CompileError, compile, contexts, flatten, resolve } from './compile.ts'
 import { type FeedbackSource, feedbackErrors } from './feedback.ts'
 import { bounds, type IconSource, iconErrors, segments } from './icons.ts'
+import { type ScriptSource, scaled, scriptErrors } from './scripts.ts'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const tokenMap = (tree: Parameters<typeof flatten>[0]) => new Map(flatten(tree, 'test.json').map((t) => [t.path, t]))
@@ -178,4 +179,129 @@ test('the feedback with an error stops the compiler', () => {
   assert.match(errors((s) => { s.ring.accentsMs = [0, 500, 3000, 3400] }), /not on the accents/)
   assert.match(errors((s) => { (s.sounds.sounds.send as { cycleMs?: number }).cycleMs = 1000 }), /a tail or a cycle/)
   assert.match(errors((s) => { s.ring.limitMs = 60000 }), /does not end at the limit/)
+})
+
+test('each font size has a letter spacing, a multiple of the font size that does not change with the density', () => {
+  const canonical = JSON.parse(compile().get('canonical.json') as string)
+  const styles = (group: string) => Object.keys(canonical).filter((p) => p.startsWith(`${group}.`)).map((p) => p.slice(group.length + 1))
+  assert.deepEqual(styles('letter-spacing'), styles('font-size'))
+  const values = Object.fromEntries(styles('letter-spacing').map((s) => [s, canonical[`letter-spacing.${s}`].value])) as Record<string, number>
+  for (const s of styles('letter-spacing')) {
+    assert.equal(canonical[`letter-spacing.${s}`].type, 'number')
+    assert.match(canonical[`letter-spacing.${s}`].description, /a multiple of the font size/)
+    // A text of 12 px or less has no letter spacing.
+    const sizes = Object.values(canonical[`font-size.${s}`].values ?? { all: canonical[`font-size.${s}`].value }) as { value: number }[]
+    if (sizes.some((size) => size.value <= 12)) assert.equal(values[s], 0, s)
+  }
+  assert.deepEqual(values, {
+    'accordion-title': -0.02, body: -0.02, 'body-strong': -0.01, caption: 0, code: 0, 'command-input': -0.02, display: -0.03,
+    micro: 0, prose: -0.02, small: -0.01, 'tab-label': 0, 'title-1': -0.01, 'title-2': -0.02, 'title-3': -0.01,
+  })
+})
+
+const scripts = (): ScriptSource => JSON.parse(compile().get('scripts.json') as string)
+/** The script of a language tag, from the source: the subtag of the script, then the region, then the language. */
+const scriptOf = (tag: string, { scripts: list, other } = scripts()): string => {
+  const [language = '', second = ''] = tag.split('-')
+  const groups = [...list.map((s) => ({ ...s, codes: [s.code] })), { ...other, id: 'other' }]
+  const found = groups.find((s) => s.codes.includes(second)) ?? groups.find((s) => s.tags?.includes(tag)) ?? groups.find((s) => s.languages.includes(language))
+  return found?.id ?? 'latin'
+}
+
+test('the IR has the scripts: only Latin has the letter spacing, and each script has its font and its line heights', () => {
+  const rows = scripts().scripts.map((s) => [s.code, s.font, s.letterSpacing, s.lineHeight.pointer, s.lineHeight.touch, scaled(28, s.lineHeight.scale, 2)])
+  assert.deepEqual(rows, [
+    ['Latn', 'Inter', true, 20, 22, 28],
+    ['Cyrl', 'Inter', false, 20, 22, 28],
+    ['Grek', 'Inter', false, 20, 22, 28],
+    ['Arab', 'Noto Sans Arabic', false, 24, 28, 34],
+    ['Hebr', 'Noto Sans Hebrew', false, 22, 24, 30],
+    ['Deva', 'Noto Sans Devanagari', false, 24, 28, 34],
+    ['Beng', 'Noto Sans Bengali', false, 24, 28, 34],
+    ['Thai', 'Noto Sans Thai', false, 24, 28, 34],
+    ['Hans', 'Noto Sans SC', false, 22, 26, 32],
+    ['Hant', 'Noto Sans TC', false, 22, 26, 32],
+    ['Jpan', 'Noto Sans JP', false, 22, 26, 32],
+    ['Kore', 'Noto Sans KR', false, 22, 26, 32],
+  ])
+})
+
+test('a scale goes up to the next multiple, and the scale 1 changes nothing', () => {
+  assert.deepEqual([scaled(17, 1, 2), scaled(17, 1.19, 2), scaled(20, 1.1, 2), scaled(20, 1.19, 2)], [17, 22, 22, 24])
+})
+
+test('the script of a tag: the script subtag, then the region, then the language', () => {
+  const tags = { sr: 'cyrillic', 'sr-Latn': 'latin', 'sr-ME': 'latin', 'uz-Cyrl': 'cyrillic', 'uz-AF': 'arabic', 'zh-Hans': 'chinese-simplified', 'zh-TW': 'chinese-traditional', ta: 'other', 'ff-Adlm': 'other', de: 'latin', qaa: 'latin' }
+  for (const [tag, id] of Object.entries(tags)) assert.equal(scriptOf(tag), id, tag)
+})
+
+test('no language gets the letter spacing of Latin if the Unicode CLDR gives it a different script', () => {
+  const letters = 'abcdefghijklmnopqrstuvwxyz'
+  const language = new Intl.DisplayNames('en', { type: 'language', fallback: 'none' })
+  const source = scripts()
+  const isLatin = (tag: string) => scriptOf(tag, source) === 'latin'
+  // The Gaelic letters are a form of Latin, and a sign language has no letters.
+  const skip = ['mga', 'ase']
+  const subtags = [...letters].flatMap((a) => [...letters].flatMap((b) => ['', ...letters].map((c) => a + b + c)))
+  // The lists do not have the small languages with no name in the CLDR. The next test examines the large ones.
+  const known = subtags.filter((s) => language.of(s) !== undefined && Intl.getCanonicalLocales(s)[0] === s && !skip.includes(s))
+  assert.ok(known.length > 400)
+  const usual = (tag: string) => new Intl.Locale(tag).maximize().script
+  const wrong = known.filter((s) => usual(s) !== undefined && (usual(s) === 'Latn') !== isLatin(s))
+  assert.deepEqual(wrong, [])
+  // The regions of the languages of two letters that usually use Latin, for example uz-AF in the Arabic script.
+  const regions = [...letters].flatMap((a) => [...letters].map((b) => (a + b).toUpperCase()))
+  const latin = known.filter((s) => s.length === 2 && isLatin(s))
+  const inRegion = latin.flatMap((s) => regions.map((r) => `${s}-${r}`)).filter((t) => Intl.getCanonicalLocales(t)[0] === t && usual(t) !== 'Latn')
+  assert.ok(inRegion.includes('uz-AF'))
+  assert.deepEqual(inRegion.filter(isLatin), [])
+})
+
+test('the languages with many speakers and no name in the CLDR, and the old codes, are in the list of their script', () => {
+  const source = scripts()
+  const tags = {
+    arabic: ['pnb', 'pnb-PK', 'skr', 'azb', 'prs', 'pes', 'arb', 'apc', 'apd', 'acm', 'acq', 'aec', 'afb', 'ayl', 'haz', 'pbt', 'uzs'],
+    hebrew: ['iw', 'iw-IL', 'ji'],
+    devanagari: ['hne', 'bns', 'gom', 'mtr', 'npi'],
+    bengali: ['ctg', 'rkt', 'syl'],
+    thai: ['sou', 'tts'],
+    'chinese-simplified': ['cdo', 'cjy', 'cmn', 'cmn-CN', 'cmn-Hans'],
+    'chinese-traditional': ['cmn-Hant', 'cmn-TW'],
+    cyrillic: ['khk', 'kjh'],
+    other: ['hyw', 'ksw', 'mvf', 'nod', 'rki', 'spv'],
+  }
+  for (const [id, list] of Object.entries(tags)) for (const tag of list) assert.equal(scriptOf(tag, source), id, tag)
+})
+
+test('each language is in the list of the script that the Unicode CLDR gives it', () => {
+  const { scripts: list, other } = scripts()
+  const codes = new Map([...list.map((s) => [s.code, s.id] as const), ...other.codes.map((c) => [c, 'other'] as const)])
+  // Each version of Node has its version of the CLDR. The CLDR 49 changed the script of these two small languages.
+  const changed = new Set(['cpx', 'mnp'])
+  // A script with no entry, for example an ancient one, is in the part other. The CLDR has no script for some languages.
+  const isWrong = (id: string, language: string) => {
+    const code = new Intl.Locale(language).maximize().script
+    return code !== undefined && (codes.get(code) ?? 'other') !== id && !changed.has(language)
+  }
+  assert.deepEqual([...list, { ...other, id: 'other' }].flatMap(({ id, languages }) => languages.filter((l) => isWrong(id, l)).map((l) => `${l}: ${id}`)), [])
+})
+
+test('a script source with an error stops the compiler', () => {
+  const errors = (change: (s: ScriptSource) => void) => {
+    const s = scripts()
+    change(s)
+    return scriptErrors(s, { font: 'Inter', pointer: 20, touch: 22 }).join('; ')
+  }
+  const at = (s: ScriptSource, id: string) => s.scripts.find((e) => e.id === id) as ScriptSource['scripts'][number]
+  assert.equal(errors(() => {}), '')
+  assert.match(errors((s) => { at(s, 'arabic').languages.push('ru') }), /the language ru is in cyrillic and in arabic/)
+  assert.match(errors((s) => { s.other.languages.push('ar') }), /the language ar is in arabic and in other/)
+  assert.match(errors((s) => { at(s, 'thai').languages.push('qqq') }), /the language qqq is not known/)
+  assert.match(errors((s) => { at(s, 'thai').code = 'Thaj' }), /the script code Thaj is not known/)
+  assert.match(errors((s) => { s.other.codes.push('Arab') }), /the code Arab is in arabic and in other/)
+  assert.match(errors((s) => { at(s, 'arabic').tags = ['uz-QQ'] }), /the tag uz-QQ is not known/)
+  assert.match(errors((s) => { at(s, 'arabic').tags = ['ar-EG'] }), /ar-EG is not necessary/)
+  assert.match(errors((s) => { at(s, 'greek').letterSpacing = true }), /only Latin has the letter spacing/)
+  assert.match(errors((s) => { at(s, 'arabic').lineHeight.touch = 26 }), /gives a line height of 28 px for touch, not 26 px/)
+  assert.match(errors((s) => { at(s, 'latin').font = 'Arial' }), /the font Inter of the tokens/)
 })

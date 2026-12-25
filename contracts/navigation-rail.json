@@ -70,7 +70,9 @@
     "motion.press": "duration.press",
     "focus.width": "focus.ring-width",
     "focus.color": "color.role.ring",
-    "breakpoint": "breakpoint.tablet"
+    "breakpoint": "breakpoint.tablet",
+    "destination.label.line-height": "line-height.tab-label",
+    "focus.offset": "focus.ring-offset"
   },
   "geometry": {
     "line": {
@@ -157,6 +159,16 @@
       "text": "The current destination tells assistive technology that it is the current page. Its icon is on the selected fill, in a round shape of 44 by 28 px. Its label has the strong weight and the strong text color. Color is not the only sign."
     },
     {
+      "id": "navigation-rail/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the current destination, the dot, and the focus ring."
+    },
+    {
+      "id": "navigation-rail/reselect",
+      "level": "MUST",
+      "text": "A press on the current destination shows its first level, for example the list of the orders from the page of one order."
+    },
+    {
       "id": "navigation-rail/icon",
       "level": "MUST",
       "text": "The icon is 24 px, in the color of the label. Assistive technology does not read it."
@@ -169,7 +181,7 @@
     {
       "id": "navigation-rail/count",
       "level": "MUST",
-      "text": "A count shows at the top of the icon, on the end side, with a ring of 2 px in the background color. The name has the label and the full count, for example Orders, 12 new. When no count applies, a dot of 8 px shows, and the name tells that new items wait."
+      "text": "A count shows at the top of the icon, on the end side, with a ring of 2 px in the background color. A count larger than the maximum shows the maximum and a plus sign, for example 99+. A long count goes to the start side, and the rail does not cut it. The name has the label and the full count, for example Orders, 12 new. When no count applies, a dot of 8 px shows, and the name tells that new items wait."
     },
     {
       "id": "navigation-rail/target",
@@ -179,6 +191,11 @@
         "touch"
       ],
       "text": "Each destination is one target of 60 px wide and 44 px high or more, in each density."
+    },
+    {
+      "id": "navigation-rail/scroll",
+      "level": "MUST",
+      "text": "When the destinations are higher than the window, the rail scrolls, and the page does not scroll with it. No scroll bar takes space from the destinations. When the rail has nothing to scroll, a scroll on it moves the page."
     },
     {
       "id": "navigation-rail/hover",
@@ -202,6 +219,14 @@
       "text": "Tab moves the focus to each destination, in the visual sequence. Enter opens the focused destination. The focus ring of the language shows on the destination, and the rail does not cut it."
     },
     {
+      "id": "navigation-rail/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When the destination with the focus goes away or becomes disabled, the focus goes to the same destination, or to the current one if there is no such destination. The focus is not lost."
+    },
+    {
       "id": "navigation-rail/direction",
       "level": "MUST",
       "text": "In a right-to-left layout, the rail is at the right of the content, and the count is at the top left of the icon."
@@ -209,7 +234,7 @@
     {
       "id": "navigation-rail/disabled",
       "level": "MUST",
-      "text": "A disabled destination has the disabled opacity, and a press on it opens no screen. It stays in the focus order, and its description tells why it is not available."
+      "text": "A disabled destination has the disabled opacity, and a press on it opens no screen. It stays in the focus order with the full focus ring, and its description tells why it is not available."
     },
     {
       "id": "navigation-rail/moment",

@@ -151,7 +151,7 @@
     {
       "id": "badge/contrast",
       "level": "MUST",
-      "text": "In each theme, the label of each variant has a contrast of 4.5 to 1 or more on its fill."
+      "text": "In each theme, the label of each variant has a contrast of 4.5 to 1 or more on its fill. On an area with a tint, for example a selected row, the fill of the badge is above the surface color. Thus the contrast stays."
     },
     {
       "id": "badge/size",
@@ -194,7 +194,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "Assistive technology reads the full number and its meaning, for example 12 new, also when the screen shows 9+."
+      "text": "Assistive technology reads the full number and its meaning, for example 12 new, also when the screen shows 9+. A quiet count never tells that its items are new."
     },
     {
       "id": "badge/count-zero",
@@ -204,7 +204,7 @@
     {
       "id": "badge/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the dot is at the right of the label. The number and its plus sign keep their left-to-right sequence."
+      "text": "In a right-to-left layout, the dot is at the right of the label. The number and its plus sign keep their left-to-right sequence. The label keeps the direction of its script."
     }
   ]
 }

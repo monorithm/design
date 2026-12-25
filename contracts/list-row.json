@@ -1,0 +1,255 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "list-row",
+  "name": "List row",
+  "status": "draft",
+  "class": "S",
+  "purpose": "A list row shows one item that opens something: a page, a sheet, or a menu. It has a start part, a title, a second line, and an end part with a value, a badge, or a chevron.",
+  "variants": [
+    {
+      "name": "plain",
+      "use": "The rows of a list, for example the orders on a phone. The row goes from edge to edge of its list"
+    },
+    {
+      "name": "outline",
+      "use": "One row that stands alone, for example the delivery of an order. It has a border and a chevron"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "list",
+      "role": "The rows, with the name of the list",
+      "optional": true
+    },
+    {
+      "part": "row",
+      "role": "The target: a link or a button"
+    },
+    {
+      "part": "start",
+      "role": "An avatar, an image, or an icon. Assistive technology does not read it",
+      "optional": true
+    },
+    {
+      "part": "title",
+      "role": "The name of the item"
+    },
+    {
+      "part": "text",
+      "role": "The second line, for example the number of the order",
+      "optional": true
+    },
+    {
+      "part": "value",
+      "role": "The most important value of the item, for example the total",
+      "optional": true
+    },
+    {
+      "part": "badge",
+      "role": "The status of the item",
+      "optional": true
+    },
+    {
+      "part": "chevron",
+      "role": "The sign that the row opens something",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "disabled"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "row.fill.hover": "color.role.hover",
+    "row.fill.pressed": "color.role.pressed",
+    "row.motion": "duration.fast",
+    "row.easing": "easing.standard",
+    "target": "size.target-min",
+    "icon.size": "size.icon-nav",
+    "icon.color": "color.role.fg-2",
+    "title.color": "color.role.fg",
+    "title.size": "font-size.body",
+    "text.color": "color.role.fg-muted",
+    "text.color.pressed": "color.role.fg-2",
+    "text.size": "font-size.caption",
+    "text.font.code": "font-family.code",
+    "value.color": "color.role.fg-strong",
+    "value.size": "font-size.body",
+    "value.weight": "font-weight.strong",
+    "chevron.color": "color.role.fg-muted",
+    "outline.fill": "color.role.surface",
+    "outline.border": "color.role.line",
+    "outline.radius": "radius.lg",
+    "disabled.opacity": "opacity.disabled",
+    "focus.width": "focus.ring-width",
+    "focus.offset.outline": "focus.ring-offset",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "min-height": {
+      "value": 72,
+      "unit": "px"
+    },
+    "padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "padding-block": {
+      "value": 10,
+      "unit": "px"
+    },
+    "outline.min-height": {
+      "value": 56,
+      "unit": "px"
+    },
+    "outline.padding-inline": {
+      "value": 14,
+      "unit": "px"
+    },
+    "outline.padding-block": {
+      "value": 8,
+      "unit": "px"
+    },
+    "outline.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "text.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "end.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "chevron.size": {
+      "value": 18,
+      "unit": "px"
+    },
+    "list.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "focus.offset": {
+      "value": -1,
+      "of": "focus.ring-width"
+    }
+  },
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At the release on the row"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "list-row/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader",
+        "voice"
+      ],
+      "text": "A row that opens a page is a link. A row that opens a surface of the same screen, or that starts an action, is a button."
+    },
+    {
+      "id": "list-row/one-target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "The full row is one target, 44 px high or more in each density. The row holds no other control."
+    },
+    {
+      "id": "list-row/name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessible name has the title, the second line, the value, and the badge, in this sequence, with a space between two of them. The start part and the chevron are decorative."
+    },
+    {
+      "id": "list-row/list",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Two rows or more are the items of a list with a name. Two plain rows have no line and no gap between them, because their height and their start part separate them. A gap of 8 px separates two outline rows."
+    },
+    {
+      "id": "list-row/layout",
+      "level": "MUST",
+      "text": "The start part, the texts, and the end part have gaps of 12 px. The badge is below the value. A plain row is 72 px high or more, and an outline row is 56 px high or more."
+    },
+    {
+      "id": "list-row/style",
+      "level": "MUST",
+      "text": "The title has the body size and the text color. The second line has the caption size and the muted text color. The value has the strong weight, the strong text color, and tabular figures."
+    },
+    {
+      "id": "list-row/code",
+      "level": "SHOULD",
+      "text": "A second line that is an identifier, for example the number of an order, has the code font."
+    },
+    {
+      "id": "list-row/long",
+      "level": "MUST",
+      "text": "A long title or a long second line goes to more lines, and the row becomes higher. The value and the badge stay on one line. When they leave less than one third of the space for the texts, they go below the texts, at the end side. No text is cut."
+    },
+    {
+      "id": "list-row/outline",
+      "level": "MUST",
+      "text": "An outline row has the surface fill, a border of 1 px, the large radius, and a chevron at the end side."
+    },
+    {
+      "id": "list-row/fill",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "The hover fill shows only for a device with hover. The pressed fill shows for each device. On each fill, each text has a contrast of 4.5 to 1 or more, also the text of the badge."
+    },
+    {
+      "id": "list-row/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Keyboard focus shows the focus ring of the language: 2 px in the ring color. On a plain row, the ring is on the inner side of the edge, thus the edge of the screen does not cut it."
+    },
+    {
+      "id": "list-row/disabled",
+      "level": "MUST",
+      "text": "A disabled row opens nothing and emits no moment. It stays in the focus order, and it tells its cause to assistive technology."
+    },
+    {
+      "id": "list-row/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the start part is at the right, and the chevron points to the left. Each text keeps the direction of its script."
+    },
+    {
+      "id": "list-row/moment",
+      "level": "MUST",
+      "text": "A row emits the moment press at the release, before the app gets the press."
+    },
+    {
+      "id": "list-row/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The row starts a haptic or a sound directly."
+    }
+  ]
+}

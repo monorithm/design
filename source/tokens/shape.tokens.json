@@ -376,6 +376,66 @@
       "$description": "The label of a destination in the tab bar, and the count on its icon. It does not change with the density."
     }
   },
+  "letter-spacing": {
+    "$type": "number",
+    "$description": "The letter spacing of each text style, as a multiple of the font size. It does not change with the density. Only the Latin script has it: source/scripts.json has the rule for each script.",
+    "display": {
+      "$value": -0.03,
+      "$description": "The letter spacing of display, a multiple of the font size"
+    },
+    "title-1": {
+      "$value": -0.01,
+      "$description": "The letter spacing of title-1, a multiple of the font size"
+    },
+    "title-2": {
+      "$value": -0.02,
+      "$description": "The letter spacing of title-2, a multiple of the font size"
+    },
+    "title-3": {
+      "$value": -0.01,
+      "$description": "The letter spacing of title-3, a multiple of the font size"
+    },
+    "body-strong": {
+      "$value": -0.01,
+      "$description": "The letter spacing of body-strong, a multiple of the font size"
+    },
+    "body": {
+      "$value": -0.02,
+      "$description": "The letter spacing of the body text, a multiple of the font size"
+    },
+    "small": {
+      "$value": -0.01,
+      "$description": "The letter spacing of the small text, a multiple of the font size"
+    },
+    "caption": {
+      "$value": 0,
+      "$description": "The letter spacing of the caption text, a multiple of the font size"
+    },
+    "micro": {
+      "$value": 0,
+      "$description": "The letter spacing of micro, a multiple of the font size"
+    },
+    "prose": {
+      "$value": -0.02,
+      "$description": "The letter spacing of long text, a multiple of the font size"
+    },
+    "code": {
+      "$value": 0,
+      "$description": "The letter spacing of a block of code, and of each text in the code font, a multiple of the font size"
+    },
+    "accordion-title": {
+      "$value": -0.02,
+      "$description": "The letter spacing of the title of an accordion section, a multiple of the font size"
+    },
+    "command-input": {
+      "$value": -0.02,
+      "$description": "The letter spacing of the input of the command menu, a multiple of the font size"
+    },
+    "tab-label": {
+      "$value": 0,
+      "$description": "The letter spacing of the label of a destination in the tab bar, a multiple of the font size"
+    }
+  },
   "layer": {
     "$type": "number",
     "popover": {
@@ -426,6 +486,16 @@
         "monospace"
       ],
       "$description": "Code, codes, and reference numbers."
+    }
+  },
+  "line-height": {
+    "$type": "dimension",
+    "tab-label": {
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "$description": "The line of a label in the tab bar and in the navigation rail. It does not change with the density."
     }
   }
 }

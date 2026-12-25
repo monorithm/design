@@ -35,6 +35,11 @@
     {
       "part": "content",
       "role": "The content of the screen"
+    },
+    {
+      "part": "page-head",
+      "role": "The head of a page in the content: the title, one line of text, and the actions of the page",
+      "optional": true
     }
   ],
   "states": [
@@ -52,19 +57,25 @@
     "desktop": "breakpoint.desktop",
     "header.height": "size.header",
     "content.max-width": "size.content-max-width",
-    "content.margin": "space.page-margin",
+    "content.margin": "space.4",
+    "content.margin.tablet": "space.6",
+    "content.margin.desktop": "space.10",
+    "content.padding-start.phone": "space.4",
     "skip.fill": "color.role.primary",
     "skip.color": "color.role.primary-fg",
     "skip.height": "size.control-md",
-    "skip.radius": "radius.md"
+    "skip.radius": "radius.md",
+    "page-head.line.color": "color.role.line-subtle",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset"
   },
   "geometry": {
-    "content.padding-block": {
-      "value": 24,
+    "content.padding-start": {
+      "value": 28,
       "unit": "px"
     },
-    "content.narrow-margin": {
-      "value": 16,
+    "content.padding-end": {
+      "value": 48,
       "unit": "px"
     },
     "skip.offset": {
@@ -73,6 +84,26 @@
     },
     "skip.padding": {
       "value": 12,
+      "unit": "px"
+    },
+    "page-head.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "page-head.actions-gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "page-head.column-gap": {
+      "value": 16,
+      "unit": "px"
+    },
+    "page-head.padding-end": {
+      "value": 20,
+      "unit": "px"
+    },
+    "page-head.line": {
+      "value": 1,
       "unit": "px"
     }
   },
@@ -94,7 +125,7 @@
     {
       "id": "app-shell/destinations",
       "level": "MUST",
-      "text": "One list of destinations feeds the three containers. A destination has the same label, icon, count, and sequence in each of them."
+      "text": "One list of destinations feeds the three containers. A destination has the same label, icon, count, and sequence in each of them. A count has the same maximum in each of them."
     },
     {
       "id": "app-shell/tab-bar-list",
@@ -107,9 +138,17 @@
       "text": "When the width of the window changes, the current destination, the content, and the scroll position stay."
     },
     {
+      "id": "app-shell/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When a bar goes away, or when the layout changes, the focus is not lost. A destination with the focus keeps it in the bar that shows. When no bar takes its place, the focus goes to the content. An overlay that a bar opened gives the focus back to a control that shows."
+    },
+    {
       "id": "app-shell/detail",
       "level": "MUST",
-      "text": "Below 768 px, a detail screen shows no tab bar. In a wider window, the sidebar or the rail stays."
+      "text": "Below 768 px, a detail screen shows no tab bar. In a wider window, the sidebar or the rail stays, and a press on the current destination opens its first level."
     },
     {
       "id": "app-shell/collapse",
@@ -127,7 +166,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "The first focus stop is a link that skips to the content. It shows only when it has the focus. It moves the focus to the content."
+      "text": "The first focus stop is a link that skips to the content. It shows only when it has the focus. It moves the focus to the content. A press on an empty place of the content does not move the focus to the start of the content."
     },
     {
       "id": "app-shell/sticky",
@@ -143,9 +182,22 @@
       "text": "The app bar or the tab bar covers the element that gets the focus."
     },
     {
+      "id": "app-shell/scroll-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When the focus moves in a bar, or when the user types in a bar, the page does not scroll. A link in a bar can still show a place of the content, and the app bar does not cover it."
+    },
+    {
       "id": "app-shell/content",
       "level": "MUST",
-      "text": "The content is not wider than 1200 px, and it is at the center of the space next to the navigation. It has the page margin at each side, and 16 px below 768 px. A screen can also use the full space."
+      "text": "The content is not wider than 1200 px, and it is at the center of the space next to the navigation. Its margin at each side is 16 px below 768 px, 24 px from 768 to 1023 px, and 40 px from 1024 px, in each density. There are 28 px above it and 48 px below it. Below the app bar of a phone, there are 16 px above it. A screen can also use the full space."
+    },
+    {
+      "id": "app-shell/page-head",
+      "level": "MUST",
+      "text": "The head of a page has the title as a heading, one line of text below it, and the actions of the page at the end side. The title is the main heading of the screen. In the phone layout, the title does not show when the app bar has the main heading, and the text and the actions stay. A line of 1 px separates the head from the content. Below 768 px, the actions are below the text. They are also below it when they leave less than one third of the width for the title."
     },
     {
       "id": "app-shell/narrow",

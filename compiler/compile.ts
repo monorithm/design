@@ -1,4 +1,4 @@
-// The compiler of the language source. It reads source/ (the tokens, the icons, and the feedback) and contracts/, examines them, and writes the intermediate
+// The compiler of the language source. It reads source/ (the tokens, the icons, the feedback, and the scripts) and contracts/, examines them, and writes the intermediate
 // form (IR) of the language version to ir/<version>/.
 //
 //   node compiler/compile.ts           write ir/<version>/
@@ -6,16 +6,18 @@
 //
 // The checks: each contract matches schemas/contract.schema.json; each token reference of a contract exists; each alias
 // resolves, with no cycle; each token has a known type; the icons match schemas/icons.schema.json, and each path is
-// valid and stays in the live area; the feedback matches schemas/feedback.schema.json, and its references exist. The IR has no alias: each value is in its plain form.
+// valid and stays in the live area; the feedback matches schemas/feedback.schema.json, and its references exist; the scripts
+// match schemas/scripts.schema.json, no language is in two scripts, and each code is valid. The IR has no alias: each value is in its plain form.
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import Ajv2020Module from 'ajv/dist/2020.js'
 import { type FeedbackSource, feedbackErrors } from './feedback.ts'
 import { iconErrors, type IconSource } from './icons.ts'
+import { type ScriptSource, scriptErrors } from './scripts.ts'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
-const COMPILER_VERSION = '0.4.0'
+const COMPILER_VERSION = '0.5.0'
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json }
 interface Token {
@@ -194,6 +196,15 @@ export function compile(): Map<string, string> {
   const faults = feedbackErrors(feedback as unknown as FeedbackSource, contractSchema.properties.moments.items.properties.moment.enum)
   if (faults.length) throw new CompileError(`source/feedback/: ${faults.join('; ')}`)
 
+  // The scripts: the schema, then the checks of scripts.ts against the tokens of the body text.
+  const { $schema: _scriptSchema, $description: _scriptText, ...scripts } = read('source/scripts.json') as Record<string, Json>
+  const validateScripts = ajv.compile(read('schemas/scripts.schema.json'))
+  if (!validateScripts(scripts)) throw new CompileError(`source/scripts.json: ${JSON.stringify(validateScripts.errors)}`)
+  const body = (density: string): number => ((canonical['line-height.body'] as { values: Record<string, { value: number }> }).values[`density=${density}`] as { value: number }).value
+  const family = (canonical['font-family.text'] as { value: string[] }).value
+  const mistakes = scriptErrors(scripts as unknown as ScriptSource, { font: family[0] as string, pointer: body('pointer'), touch: body('touch') })
+  if (mistakes.length) throw new CompileError(`source/scripts.json: ${mistakes.join('; ')}`)
+
   const axesOut: Json = Object.fromEntries(
     axisNames.map((a) => {
       const names = Object.keys(axes.axes[a]?.contexts ?? {})
@@ -206,9 +217,10 @@ export function compile(): Map<string, string> {
   files.set('canonical.json', text(canonical))
   files.set('feedback.json', text(feedback))
   files.set('icons.json', text({ grid: icons.grid as number, live: icons.live as number, stroke: icons.stroke as number, icons: icons.icons as Json }))
+  files.set('scripts.json', text(scripts))
   for (const [name, c] of Object.entries(contracts)) files.set(name, text(c))
   const sums = Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)).map(([n, t]) => [n, crypto.createHash('sha256').update(t).digest('hex')]))
-  files.set('manifest.json', text({ language: pkg.version, compiler: COMPILER_VERSION, schemas: ['contract.schema.json', 'feedback.schema.json', 'icons.schema.json'], files: sums }))
+  files.set('manifest.json', text({ language: pkg.version, compiler: COMPILER_VERSION, schemas: ['contract.schema.json', 'feedback.schema.json', 'icons.schema.json', 'scripts.schema.json'], files: sums }))
   return files
 }
 

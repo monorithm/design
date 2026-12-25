@@ -36,7 +36,11 @@
   "tokens": {
     "bar.fill": "color.role.surface",
     "bar.line": "color.role.line-subtle",
+    "bar.margin": "space.4",
+    "bar.margin.desktop": "space.10",
+    "bar.margin.tablet": "space.6",
     "bar.padding": "space.4",
+    "bar.tab-bar": "size.tab-bar",
     "stack.action.height": "size.control-lg",
     "start.color": "color.role.fg-muted",
     "start.size": "font-size.small"
@@ -56,6 +60,10 @@
     },
     "stack.below": {
       "value": 768,
+      "unit": "px"
+    },
+    "bar.min-window-height": {
+      "value": 320,
       "unit": "px"
     }
   },
@@ -105,7 +113,12 @@
     {
       "id": "action-bar/bottom",
       "level": "MUST",
-      "text": "The bar can stay at the bottom edge of the screen while the content scrolls. It then has the surface fill, a line of 1 px in the subtle line color at its top edge, and a padding of 16 px."
+      "text": "The bar can stay at the bottom edge of the screen while the content scrolls. It then has the surface fill, a line of 1 px in the subtle line color at its top edge, and a padding of 16 px. In a window that is less than 320 px high, for example at a zoom of 400%, the bar stays at the end of the content."
+    },
+    {
+      "id": "action-bar/flush",
+      "level": "MUST",
+      "text": "In a page with the margin of the app shell, the bar at the bottom edge can have no padding at its sides. Then the actions align with the content of the page, and the fill and the line go over the margin. The page does not become wider."
     },
     {
       "id": "action-bar/keyboard-inset",
@@ -114,6 +127,16 @@
         "touch"
       ],
       "text": "A bar at the bottom edge stays above the screen keyboard and above the bottom safe area."
+    },
+    {
+      "id": "action-bar/tab-bar",
+      "level": "MUST",
+      "text": "On a phone, a bar at the bottom edge of a page stays above the tab bar. The tab bar then has the bottom safe area."
+    },
+    {
+      "id": "action-bar/focus-hidden",
+      "level": "NEVER",
+      "text": "The bar covers the control that gets the focus. The content scrolls until the control is above the bar. The scroll waits for the end of a press, thus the press operates the correct control."
     },
     {
       "id": "action-bar/role",

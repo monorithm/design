@@ -61,6 +61,7 @@
     "page.radius": "radius.md",
     "page.text.size": "font-size.small",
     "page.color": "color.role.fg-2",
+    "arrow.color": "color.role.fg",
     "page.hover.fill": "color.role.hover",
     "page.pressed.fill": "color.role.pressed",
     "current.fill": "color.role.selected",
@@ -117,12 +118,12 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows the pages as a navigation landmark with its name. Each page is a link or a button with the name Page and its number."
+      "text": "The accessibility tree shows the pages as a navigation landmark with its name. Each page is a link or a button with the name Page and the number that shows."
     },
     {
       "id": "pagination/current",
       "level": "MUST",
-      "text": "One page is the current page, and it tells assistive technology this. It has the selected fill, a border of 1 px, and the strong weight. Color is not the only sign."
+      "text": "One page is the current page, and it tells assistive technology this. It has the selected fill, a border of 1 px, and the strong weight. Color is not the only sign. When a list becomes shorter than the current page, the last page is the current page."
     },
     {
       "id": "pagination/layouts",
@@ -156,7 +157,7 @@
         "pointer",
         "touch"
       ],
-      "text": "Each control of the pages is 32 px for pointer and 44 px for touch, or wider for a long number. The gap between two controls is 4 px."
+      "text": "Each control of the pages is 32 px for pointer and 44 px for touch, or wider for a long number. The gap between two controls is 4 px. The controls start at the start edge, and the arrows have the text color."
     },
     {
       "id": "pagination/count",
@@ -187,7 +188,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Tab moves the focus to each control, in the visual sequence. The focus ring of the language shows on it. After a change of the page, the focus stays on the control."
+      "text": "Tab moves the focus to each control, in the visual sequence. The focus ring of the language shows on it. After a change of the page, the focus stays on the control. When that control goes away, the focus moves to the current page."
     },
     {
       "id": "pagination/direction",

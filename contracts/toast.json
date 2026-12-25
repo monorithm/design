@@ -414,6 +414,11 @@
       "text": "A press on the close button closes the toast. On a loading toast, it does not stop the task."
     },
     {
+      "id": "toast/dismiss",
+      "level": "MUST",
+      "text": "The app gets one message when the user closes a toast with its close button, or with Escape while the focus is in the toast. The end of the timer, the action, and a close by the app do not send this message."
+    },
+    {
       "id": "toast/close-name",
       "level": "MUST",
       "inputs": [
@@ -458,7 +463,7 @@
         "screen-reader",
         "switch-access"
       ],
-      "text": "When a toast closes while it has the focus, the focus goes back to its cause: the control that started the action. If that control is not on the screen, the focus goes to the start of the page content."
+      "text": "When a toast closes while it has the focus, the focus goes back to its cause: the control that started the action. If that control is not on the screen, the focus goes to the start of the page content. If the page has no such place, it goes to the first control of the page."
     },
     {
       "id": "toast/target",

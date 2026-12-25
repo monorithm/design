@@ -68,6 +68,10 @@
       "value": 300,
       "unit": "px"
     },
+    "text.line-height": {
+      "value": 1.46,
+      "of": "font-size.small"
+    },
     "mark.size": {
       "value": 48,
       "unit": "px"
@@ -115,7 +119,7 @@
     {
       "id": "empty-state/style",
       "level": "MUST",
-      "text": "The title has the title-3 size, the strong weight, and the strong text color. The text has the small size and the secondary text color."
+      "text": "The title has the title-3 size, the strong weight, and the strong text color. The text has the small size, the secondary text color, and a line height of 19 px for pointer."
     },
     {
       "id": "empty-state/not-loading",

@@ -152,12 +152,12 @@
     {
       "id": "document-row/name-cut",
       "level": "MUST",
-      "text": "A long file name is cut in the middle, thus the extension stays. Assistive technology reads the full name."
+      "text": "A long file name is cut in the middle, and three dots show the place of the cut. The extension stays at each width. Assistive technology reads the full name, and a copy of the name gives the full name."
     },
     {
       "id": "document-row/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the page is at the right and the actions are at the left. The file name keeps the direction of its own text."
+      "text": "In a right-to-left layout, the page is at the right and the actions are at the left. The file name, each fact, the amount, and the message keep the direction of their own text."
     },
     {
       "id": "document-row/view",
@@ -207,9 +207,17 @@
       "text": "Assistive technology tells each change of the state with the file name. It does not tell each change of the amount."
     },
     {
+      "id": "document-row/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When an action that has the focus goes away with a new state, the focus goes to the first action of the row, or to the row. When a row goes away, the focus goes to the next row, or to the previous row. The focus does not go to the start of the page."
+    },
+    {
       "id": "document-row/size",
       "level": "MUST",
-      "text": "The state does not change the height of the row. Only a long message that needs one more line makes the row higher. A message is never cut."
+      "text": "The state does not change the height of the row. The details stay on one line, and a narrow row cuts their end. Only a long message that needs one more line makes the row higher. A message is never cut."
     },
     {
       "id": "document-row/density",

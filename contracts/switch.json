@@ -26,6 +26,11 @@
       "part": "description",
       "role": "Help text, or the cause when the switch is disabled",
       "optional": true
+    },
+    {
+      "part": "error",
+      "role": "Why the change did not apply. It replaces the description",
+      "optional": true
     }
   ],
   "states": [
@@ -34,7 +39,8 @@
     "hover",
     "focus",
     "pressed",
-    "disabled"
+    "disabled",
+    "error"
   ],
   "axes": [
     "theme",
@@ -59,7 +65,10 @@
     "knob.motion": "spring.control",
     "knob.motion.reduced": "duration.slide",
     "label.color": "color.role.fg-strong",
-    "description.color": "color.role.fg"
+    "description.color": "color.role.fg",
+    "error.border": "color.role.danger",
+    "error.color": "color.role.danger-text",
+    "error.size": "font-size.small"
   },
   "geometry": {
     "track.width": {
@@ -81,6 +90,14 @@
     "knob.travel": {
       "value": 1,
       "of": "size.control-unit"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.icon-gap": {
+      "value": 6,
+      "unit": "px"
     }
   },
   "moments": [
@@ -91,6 +108,10 @@
         "off"
       ],
       "when": "At the change of the state, not at the end of the knob motion"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows, one time. A different text of the same error emits nothing"
     }
   ],
   "clauses": [
@@ -156,7 +177,7 @@
     {
       "id": "switch/moment",
       "level": "MUST",
-      "text": "A change emits the moment toggle with the variant on or off, at the change of the state."
+      "text": "A change emits the moment toggle with the variant on or off, at the change of the state. The error emits the moment error one time, when it shows."
     },
     {
       "id": "switch/no-direct-feedback",
@@ -167,6 +188,21 @@
       "id": "switch/disabled",
       "level": "MUST",
       "text": "A disabled switch has the disabled opacity and does not change. Its description tells why the change is not possible."
+    },
+    {
+      "id": "switch/error",
+      "level": "MUST",
+      "text": "The error replaces the description, with an error icon before the text, in the danger text color. The ring of the track takes the danger color. Assistive technology reads the error with the switch and tells that the switch is not valid. A disabled switch shows no error."
+    },
+    {
+      "id": "switch/form",
+      "level": "MUST",
+      "text": "When the switch is on, the form sends its value with its name."
+    },
+    {
+      "id": "switch/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the switch back to its first state, on the screen and in the form. The app gets the new state. A reset emits no moment."
     },
     {
       "id": "switch/density",

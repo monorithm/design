@@ -70,7 +70,8 @@
     "motion": "duration.fast",
     "focus.width": "focus.ring-width",
     "focus.color": "color.role.ring",
-    "breakpoint": "breakpoint.desktop"
+    "breakpoint": "breakpoint.desktop",
+    "focus.offset": "focus.ring-offset"
   },
   "geometry": {
     "line": {
@@ -131,6 +132,16 @@
       "text": "The current destination tells assistive technology that it is the current page. It has the selected fill, the text color, and the strong weight. Color is not the only sign."
     },
     {
+      "id": "sidebar/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the current destination, the dot, and the focus ring."
+    },
+    {
+      "id": "sidebar/reselect",
+      "level": "MUST",
+      "text": "A press on the current destination shows its first level, for example the list of the orders from the page of one order."
+    },
+    {
       "id": "sidebar/bar",
       "level": "MUST",
       "text": "The sidebar is 240 px wide, on the background fill. Only a line of 1 px in the subtle line color separates it from the content."
@@ -162,12 +173,12 @@
     {
       "id": "sidebar/label-long",
       "level": "MUST",
-      "text": "A long label wraps, and the row becomes higher. The sidebar never cuts a label."
+      "text": "A long label wraps, and the row becomes higher. The sidebar never cuts the label of a destination or of a group."
     },
     {
       "id": "sidebar/count",
       "level": "MUST",
-      "text": "A count shows at the end side of the row. The name of the destination has the label and the full count, for example Orders, 12 new. When no count applies, a dot of 8 px in the accent color shows, and the name tells that new items wait."
+      "text": "A count shows at the end side of the row. A count larger than the maximum shows the maximum and a plus sign, for example 99+. The name of the destination has the label and the full count, for example Orders, 12 new. When no count applies, a dot of 8 px in the accent color shows, and the name tells that new items wait."
     },
     {
       "id": "sidebar/hover",
@@ -186,9 +197,17 @@
       "text": "Tab moves the focus to each destination, in the visual sequence. Enter opens the focused destination. The focus ring of the language shows on the row, and the sidebar does not cut it."
     },
     {
+      "id": "sidebar/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When the destination with the focus goes away or becomes disabled, the focus goes to the same destination, or to the current one if there is no such destination. The focus is not lost."
+    },
+    {
       "id": "sidebar/scroll",
       "level": "MUST",
-      "text": "When the destinations are higher than the window, the sidebar scrolls. The content of the page does not scroll with it."
+      "text": "When the destinations are higher than the window, the sidebar scrolls, and the page does not scroll with it. When the sidebar has nothing to scroll, a scroll on it moves the page."
     },
     {
       "id": "sidebar/direction",
@@ -198,7 +217,7 @@
     {
       "id": "sidebar/disabled",
       "level": "MUST",
-      "text": "A disabled destination has the disabled opacity, and a press on it opens no screen. It stays in the focus order, and its description tells why it is not available."
+      "text": "A disabled destination has the disabled opacity, and a press on it opens no screen. It stays in the focus order with the full focus ring, and its description tells why it is not available."
     },
     {
       "id": "sidebar/moment",

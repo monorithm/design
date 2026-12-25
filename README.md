@@ -4,7 +4,7 @@ This repository holds the source of the Monorithm Experience Language. The sourc
 
 | Repository | Contents |
 | --- | --- |
-| `monorithm/design` (this one, `@monorithm/design`) | The source: tokens, icons, moments, motion, haptics, sound, and the contracts of the components. Its schemas, the compiler, and the intermediate form of each language version |
+| `monorithm/design` (this one, `@monorithm/design`) | The source: tokens, icons, moments, motion, haptics, sound, scripts, and the contracts of the components. Its schemas, the compiler, and the intermediate form of each language version |
 | `monorithm/ux` | The site of the language, `ux.monorithm.dev` |
 | `monorithm/react` (`@monorithm/react`), `monorithm/react-native` (`@monorithm/react-native`), and one repository for each next stack | The package of each stack. Each package pins one version of the intermediate form of this repository |
 
@@ -12,13 +12,13 @@ This repository holds the source of the Monorithm Experience Language. The sourc
 
 | Folder | Contents |
 | --- | --- |
-| `source/` | The values of the language. Tokens in the DTCG format, the icons, the moments, the motion, the haptic patterns, and the sounds |
+| `source/` | The values of the language. Tokens in the DTCG format, the icons, the moments, the motion, the haptic patterns, the sounds, and the scripts |
 | `contracts/` | One contract for each component. A contract tells the anatomy, the states, the keyboard model, and the moments, with no code of a stack |
 | `schemas/` | One JSON Schema for each kind of data in `source/` and `contracts/` |
 | `compiler/` | The compiler. It examines the source against the schemas and writes the intermediate form |
 | `ir/<version>/` | The intermediate form of each released language version |
 
-The layout grows in the order of the plan. At this time it has the list of the components of version 1 and the contracts of the 20 components. It also has the tokens that these components use. Read the build order in `contracts/v1-components.md`.
+The layout grows in the order of the plan. At this time it has the contracts of the 20 components of version 1, and the contracts of the components that the web package has after them. It also has the tokens that these components use. Read the build order in `contracts/v1-components.md`.
 
 ## Build and check
 

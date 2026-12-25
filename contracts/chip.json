@@ -166,6 +166,17 @@
       "text": "The accessibility tree shows a menu chip as a button that opens a menu, with the label as its name. Its expanded state tells if the menu is open. When a value applies, its state is pressed."
     },
     {
+      "id": "chip/trigger",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "A chip can be the trigger of a tooltip, a popover, or a menu. The attributes, the handlers, and the ref that the overlay adds arrive at the chip. As the trigger of a popover, the chip tells the type and the state of the popover. A disabled chip gets the hover and the focus, but not the press."
+    },
+    {
       "id": "chip/name",
       "level": "MUST",
       "inputs": [
@@ -195,7 +206,12 @@
     {
       "id": "chip/density",
       "level": "MUST",
-      "text": "The density sets the height, the text size, and the icon size. Pointer: 32 px, 13 px, and 16 px. Touch: 44 px, 14 px, and 20 px."
+      "text": "The density sets the minimum height, the text size, and the icon size. Pointer: 32 px, 13 px, and 16 px. Touch: 44 px, 14 px, and 20 px."
+    },
+    {
+      "id": "chip/long-label",
+      "level": "MUST",
+      "text": "A chip is not wider than its container. A long label goes to a second line, and the chip becomes higher. The label does not truncate, and the window does not scroll to the side."
     },
     {
       "id": "chip/shape",
@@ -300,12 +316,21 @@
     {
       "id": "chip/gap",
       "level": "SHOULD",
-      "text": "Put a gap of 8 px between the chips of a set."
+      "text": "Put a gap of 8 px between the chips of a set. Between two rows of input chips, the gap is larger when the target needs it: the height of an input chip and the gap together are the minimum target of the density or more. Thus the gap between the rows is 8 px for pointer and 14 px for touch."
     },
     {
       "id": "chip/clear",
       "level": "SHOULD",
-      "text": "Give a set of chips a Clear filters action. It removes all the filters: each filter chip goes off, and each menu chip goes off with no value."
+      "text": "Give a set of chips a Clear filters action: a small link button at the end of the set. It removes all the filters: each filter chip goes off, and each menu chip goes off with no value."
+    },
+    {
+      "id": "chip/set-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When the chip or the Clear filters action with the focus goes away, the focus goes to the set. It does not go to the top of the page. For an input chip, see chip/input-focus."
     },
     {
       "id": "chip/tv",
@@ -343,12 +368,12 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows an input chip as its text and a button. The name of the button is the word Remove and the label, for example Remove Blue. The chip has no pressed state."
+      "text": "The accessibility tree shows an input chip as its text and a button. The name of the button is the word Remove and the label, for example Remove Blue. The app can give the full name, thus a language can put the words in its own sequence. The chip has no pressed state."
     },
     {
       "id": "chip/input-look",
       "level": "MUST",
-      "text": "An input chip has the selected fill, the small radius, no border, and the label in the strong text color. It is 24 px high for pointer and 30 px for touch. A long label goes to a second line, and it does not truncate."
+      "text": "An input chip has the selected fill, the small radius, no border, and the label in the strong text color. It is 24 px high for pointer and 30 px for touch. A long label goes to a second line, and it does not truncate. In a right-to-left layout, the label keeps the order of its characters, for example \"30 cm\"."
     },
     {
       "id": "chip/input-remove",
@@ -379,7 +404,7 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "When the chip with the focus goes away, the focus goes to the button of the next chip. With no next chip, it goes to the previous chip. With no chip, it goes to the set."
+      "text": "When the chip with the focus goes away, the focus goes to the button of the next chip. With no next chip, it goes to the previous chip. With no chip, it goes to the set. If the chip is not in a set, the focus goes to the nearest control of the page."
     },
     {
       "id": "chip/input-disabled",

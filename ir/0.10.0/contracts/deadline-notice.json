@@ -1,0 +1,172 @@
+{
+  "id": "deadline-notice",
+  "name": "Deadline notice",
+  "status": "draft",
+  "class": "M",
+  "purpose": "A deadline notice shows the time limit of an action: the end date and the time that remains.",
+  "variants": [
+    {
+      "name": "neutral",
+      "use": "More than 2 days remain"
+    },
+    {
+      "name": "warning",
+      "use": "2 days or less remain"
+    },
+    {
+      "name": "danger",
+      "use": "The time ended, and the action is not available"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "container",
+      "role": "The fill of the variant"
+    },
+    {
+      "part": "icon",
+      "role": "A clock in the color of the variant"
+    },
+    {
+      "part": "title",
+      "role": "The action and its end date"
+    },
+    {
+      "part": "remaining",
+      "role": "The time that remains"
+    },
+    {
+      "part": "reference",
+      "role": "The record of the time limit, for example the number of an order",
+      "optional": true
+    },
+    {
+      "part": "action",
+      "role": "The action that has the time limit",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "disabled"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "neutral.fill": "color.role.surface",
+    "neutral.border": "color.role.line",
+    "neutral.icon": "color.role.fg-2",
+    "neutral.remaining": "color.role.fg-muted",
+    "warning.fill": "color.role.warning-soft",
+    "warning.text": "color.role.warning-text",
+    "danger.fill": "color.role.danger-soft",
+    "danger.text": "color.role.danger-text",
+    "title.color": "color.role.fg-strong",
+    "title.size": "font-size.small",
+    "remaining.size": "font-size.caption"
+  },
+  "geometry": {
+    "radius": {
+      "value": 10,
+      "unit": "px"
+    },
+    "border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "padding-block": {
+      "value": 12,
+      "unit": "px"
+    },
+    "padding-inline": {
+      "value": 14,
+      "unit": "px"
+    },
+    "gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "text.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "icon.size": {
+      "value": 18,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "deadline-notice/content",
+      "level": "MUST",
+      "text": "The notice shows the end date and the time that remains. The text tells the state. Color is not the only sign of it."
+    },
+    {
+      "id": "deadline-notice/neutral",
+      "level": "MUST",
+      "text": "When more than 2 days remain, the notice is neutral: the surface fill and a border of 1 px in the line color."
+    },
+    {
+      "id": "deadline-notice/warning",
+      "level": "MUST",
+      "text": "When 2 days or less remain, the notice has the soft warning fill. The icon and the time that remains have the warning text color."
+    },
+    {
+      "id": "deadline-notice/danger",
+      "level": "MUST",
+      "text": "After the end, the notice has the soft danger fill, and its text tells that the time ended, with the end date."
+    },
+    {
+      "id": "deadline-notice/action",
+      "level": "MUST",
+      "text": "After the end, the action is not available. It stays in the focus order, and its description tells that the time ended. When the action goes away while it has the focus, the notice gets the focus."
+    },
+    {
+      "id": "deadline-notice/remaining",
+      "level": "MUST",
+      "text": "The time that remains shows in days. In the last 24 hours it shows in hours, and in the last hour in minutes. It is never larger than the true time."
+    },
+    {
+      "id": "deadline-notice/update",
+      "level": "MUST",
+      "text": "The notice updates itself while the screen is open. It changes to the ended state at the end of the time, with no action of the user."
+    },
+    {
+      "id": "deadline-notice/announce",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "When the state changes while the screen is open, assistive technology tells the new text one time, and it does not interrupt the user. It does not tell each minute."
+    },
+    {
+      "id": "deadline-notice/time-zone",
+      "level": "MUST",
+      "text": "The date and the time are in the time zone of the user. If the limit uses a different time zone, the notice shows its name."
+    },
+    {
+      "id": "deadline-notice/locale",
+      "level": "MUST",
+      "text": "The formatter of the platform writes the date, with the locale of the user. A date in a different year shows its year."
+    },
+    {
+      "id": "deadline-notice/layout",
+      "level": "MUST",
+      "text": "The clock is 18 px, at the start side of the text. The time that remains is below the title. A long text wraps and is never cut."
+    },
+    {
+      "id": "deadline-notice/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the clock is at the right and the action is at the left. The clock does not mirror."
+    },
+    {
+      "id": "deadline-notice/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The notice emits a moment, a haptic, or a sound because of the time. Only its action emits the moment press of the button."
+    }
+  ]
+}

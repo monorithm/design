@@ -137,7 +137,7 @@
     {
       "id": "steps/narrow",
       "level": "MUST",
-      "text": "In a narrow container, only the current step shows its label. Assistive technology reads all the labels. No step goes out of the container."
+      "text": "In a narrow container, only the current step shows its label. Four or five steps need a wider container than two or three. A long label wraps between two words, and a word that is too long ends with an ellipsis. Assistive technology reads all the labels. No step goes out of the container."
     },
     {
       "id": "steps/direction",

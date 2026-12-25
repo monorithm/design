@@ -1,0 +1,144 @@
+{
+  "id": "empty-state",
+  "name": "Empty state",
+  "status": "draft",
+  "class": "S",
+  "purpose": "An empty state tells why there is no content, and gives the next step.",
+  "anatomy": [
+    {
+      "part": "container",
+      "role": "The area of the content that is not there"
+    },
+    {
+      "part": "icon",
+      "role": "An icon of the content, on a round fill",
+      "optional": true
+    },
+    {
+      "part": "title",
+      "role": "What is not there, for example No orders at this time"
+    },
+    {
+      "part": "text",
+      "role": "One line of text: when the content comes, or what the user can do"
+    },
+    {
+      "part": "action",
+      "role": "One primary action: the next step",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "icon.fill": "color.role.selected",
+    "icon.color": "color.role.fg-2",
+    "icon.radius": "radius.full",
+    "title.color": "color.role.fg-strong",
+    "title.size": "font-size.title-3",
+    "title.weight": "font-weight.strong",
+    "text.color": "color.role.fg-2",
+    "text.size": "font-size.small"
+  },
+  "geometry": {
+    "padding-block": {
+      "value": 40,
+      "unit": "px"
+    },
+    "padding-inline": {
+      "value": 32,
+      "unit": "px"
+    },
+    "gap": {
+      "value": 14,
+      "unit": "px"
+    },
+    "text.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "text.max-width": {
+      "value": 300,
+      "unit": "px"
+    },
+    "text.line-height": {
+      "value": 1.46,
+      "of": "font-size.small"
+    },
+    "mark.size": {
+      "value": 48,
+      "unit": "px"
+    },
+    "icon.size": {
+      "value": 22,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "empty-state/content",
+      "level": "MUST",
+      "text": "An empty state has a title and one line of text. The title tells what is not there. The text tells why, or when the content comes."
+    },
+    {
+      "id": "empty-state/heading",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The title is a heading, at the level that the page needs. Assistive technology reads the title, the text, and the action, in this sequence."
+    },
+    {
+      "id": "empty-state/action",
+      "level": "MUST",
+      "text": "An empty state has one primary action or no action. It never has two."
+    },
+    {
+      "id": "empty-state/action-label",
+      "level": "SHOULD",
+      "text": "The label of the action is the next step, as a verb. Example: Add a product."
+    },
+    {
+      "id": "empty-state/icon",
+      "level": "MUST",
+      "text": "The icon is 22 px, on a round fill of 48 px in the selected color. Assistive technology does not read it."
+    },
+    {
+      "id": "empty-state/layout",
+      "level": "MUST",
+      "text": "The parts are at the center in one column. The title and the text have a maximum width of 300 px, and a long text wraps. The empty state is never cut."
+    },
+    {
+      "id": "empty-state/style",
+      "level": "MUST",
+      "text": "The title has the title-3 size, the strong weight, and the strong text color. The text has the small size, the secondary text color, and a line height of 19 px for pointer."
+    },
+    {
+      "id": "empty-state/not-loading",
+      "level": "NEVER",
+      "text": "An empty state shows while the content loads. Use the skeleton of the content until the result is known."
+    },
+    {
+      "id": "empty-state/not-error",
+      "level": "SHOULD",
+      "text": "If the content does not load because of a failure, use an alert with a retry action."
+    },
+    {
+      "id": "empty-state/moment",
+      "level": "MUST",
+      "text": "The empty state emits no moment. Its action emits the moment press of the button."
+    },
+    {
+      "id": "empty-state/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The empty state starts a haptic or a sound directly."
+    }
+  ]
+}

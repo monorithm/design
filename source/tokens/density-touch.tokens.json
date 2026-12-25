@@ -201,6 +201,13 @@
         "unit": "px"
       },
       "$description": "The margin at the two sides of a page. A tablet layout uses space-6"
+    },
+    "stat-gap": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "The gap between the label, the value, and the change of a statistic"
     }
   },
   "line-height": {

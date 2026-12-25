@@ -124,7 +124,7 @@
     {
       "id": "deadline-notice/action",
       "level": "MUST",
-      "text": "After the end, the action is not available. It stays in the focus order, and its description tells that the time ended."
+      "text": "After the end, the action is not available. It stays in the focus order, and its description tells that the time ended. When the action goes away while it has the focus, the notice gets the focus."
     },
     {
       "id": "deadline-notice/remaining",
