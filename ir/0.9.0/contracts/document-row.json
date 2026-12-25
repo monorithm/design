@@ -1,0 +1,228 @@
+{
+  "id": "document-row",
+  "name": "Document row",
+  "status": "draft",
+  "class": "S",
+  "purpose": "A document row shows one file in a list, for example a statement, an export, or a report. It gives the type, the size, and the actions before the user opens the file.",
+  "anatomy": [
+    {
+      "part": "row",
+      "role": "One item of a list of files"
+    },
+    {
+      "part": "page",
+      "role": "A small page with the type of the file, for example PDF"
+    },
+    {
+      "part": "name",
+      "role": "The file name with its extension"
+    },
+    {
+      "part": "details",
+      "role": "The type, the size, and one more fact, for example 3 pages"
+    },
+    {
+      "part": "bar",
+      "role": "The amount of an upload",
+      "optional": true
+    },
+    {
+      "part": "message",
+      "role": "The problem of a refused or a failed file, and what to do",
+      "optional": true
+    },
+    {
+      "part": "actions",
+      "role": "View and download, or cancel, try again, and remove",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "loading",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "row.line": "color.role.line-subtle",
+    "page.fill": "color.role.selected",
+    "page.fold": "color.role.line-strong",
+    "page.radius": "radius.sm",
+    "page.text": "color.role.fg-2",
+    "page.text.error": "color.role.danger-text",
+    "page.font": "font-family.code",
+    "name.color": "color.role.fg-strong",
+    "name.size": "font-size.body",
+    "name.weight": "font-weight.strong",
+    "details.color": "color.role.fg-muted",
+    "details.size": "font-size.caption",
+    "message.color": "color.role.danger-text",
+    "bar.track": "color.role.selected",
+    "bar.fill": "color.role.accent",
+    "bar.radius": "radius.full",
+    "bar.motion": "spring.control"
+  },
+  "geometry": {
+    "row.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "row.padding-block": {
+      "value": 12,
+      "unit": "px"
+    },
+    "row.padding-inline": {
+      "value": 14,
+      "unit": "px"
+    },
+    "row.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "page.width": {
+      "value": 36,
+      "unit": "px"
+    },
+    "page.height": {
+      "value": 44,
+      "unit": "px"
+    },
+    "page.fold": {
+      "value": 10,
+      "unit": "px"
+    },
+    "page.fold-radius": {
+      "value": 4,
+      "unit": "px"
+    },
+    "page.text-size": {
+      "value": 9,
+      "unit": "px"
+    },
+    "page.text-bottom": {
+      "value": 6,
+      "unit": "px"
+    },
+    "text.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "bar.width": {
+      "value": 160,
+      "unit": "px"
+    },
+    "bar.height": {
+      "value": 4,
+      "unit": "px"
+    },
+    "bar.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "spinner.size": {
+      "value": 12,
+      "unit": "px"
+    },
+    "spinner.gap": {
+      "value": 6,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "document-row/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The rows are the items of a list with a name. Each row is a group with the file name as its name."
+    },
+    {
+      "id": "document-row/details",
+      "level": "MUST",
+      "text": "The row gives the type and the size before the user opens the file. One more fact can follow, for example 3 pages or 214 rows."
+    },
+    {
+      "id": "document-row/name-cut",
+      "level": "MUST",
+      "text": "A long file name is cut in the middle, thus the extension stays. Assistive technology reads the full name."
+    },
+    {
+      "id": "document-row/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the page is at the right and the actions are at the left. The file name keeps the direction of its own text."
+    },
+    {
+      "id": "document-row/view",
+      "level": "MUST",
+      "text": "PDF files and images open in the viewer. Each other type has only the download action."
+    },
+    {
+      "id": "document-row/action-name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader",
+        "voice"
+      ],
+      "text": "The name of each action has the verb and the file name, for example Download report.pdf."
+    },
+    {
+      "id": "document-row/uploading",
+      "level": "MUST",
+      "text": "During an upload, the row shows a bar, the percentage, the amount, for example 96 of 240 KB, and the action to cancel."
+    },
+    {
+      "id": "document-row/not-done",
+      "level": "NEVER",
+      "text": "The bar or the percentage shows 100 % before the system confirms the end of the upload."
+    },
+    {
+      "id": "document-row/examining",
+      "level": "MUST",
+      "text": "The system examines each file before the app shows it. During this time, the row shows a spinner and a text, and the user cannot open the file."
+    },
+    {
+      "id": "document-row/refused",
+      "level": "MUST",
+      "text": "A refused file shows the problem and the types that the user can use, and the action Remove. Color is not the only sign of the problem."
+    },
+    {
+      "id": "document-row/failed",
+      "level": "MUST",
+      "text": "A failed upload stays in the list. It shows the problem and the actions Try again and Remove."
+    },
+    {
+      "id": "document-row/announce",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells each change of the state with the file name. It does not tell each change of the amount."
+    },
+    {
+      "id": "document-row/size",
+      "level": "MUST",
+      "text": "The state does not change the height of the row. Only a long message that needs one more line makes the row higher. A message is never cut."
+    },
+    {
+      "id": "document-row/density",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "An action is 32 px for pointer and 44 px for touch. The text follows the density."
+    },
+    {
+      "id": "document-row/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The row starts a haptic or a sound directly. The buttons of the row emit their own moments."
+    }
+  ]
+}

@@ -113,6 +113,13 @@
         "unit": "ms"
       },
       "$description": "The shortest sound recording that a component sends. A shorter hold is a press by mistake."
+    },
+    "controls": {
+      "$value": {
+        "value": 3000,
+        "unit": "ms"
+      },
+      "$description": "During play, the controls on a video go away after this time with no pointer movement."
     }
   },
   "easing": {
