@@ -1,0 +1,195 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "image-frame",
+  "name": "Image frame",
+  "status": "draft",
+  "class": "S",
+  "purpose": "An image frame shows one image at a fixed ratio. It keeps its place while the image loads, when the image cannot load, and while the media processing prepares the image.",
+  "variants": [
+    {
+      "name": "square",
+      "use": "1 : 1. Grids of items, thumbnails, and avatars."
+    },
+    {
+      "name": "portrait",
+      "use": "4 : 5. Posts and detail pages. The default crop of an upload."
+    },
+    {
+      "name": "story",
+      "use": "9 : 16. The full-screen feed and vertical video."
+    },
+    {
+      "name": "wide",
+      "use": "16 : 9. Covers of profiles and channels, and horizontal video."
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "frame",
+      "role": "The box with the ratio, the radius, and the ring"
+    },
+    {
+      "part": "shape",
+      "role": "The placeholder with the shimmer, until an image shows",
+      "optional": true
+    },
+    {
+      "part": "thumbnail",
+      "role": "The small image that shows while the sharp image loads",
+      "optional": true
+    },
+    {
+      "part": "image",
+      "role": "The sharp image. It fills the frame"
+    },
+    {
+      "part": "message",
+      "role": "The sign, the text, and the Try again action of a failed image, or the text of the processing",
+      "optional": true
+    },
+    {
+      "part": "overlay",
+      "role": "Content on the image, for example a counter",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "loading",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "frame.fill": "color.role.raised",
+    "frame.ring": "color.role.line-subtle",
+    "frame.radius.card": "radius.lg",
+    "frame.radius.thumbnail": "radius.md",
+    "ratio.square": "ratio.square",
+    "ratio.portrait": "ratio.portrait",
+    "ratio.story": "ratio.story",
+    "ratio.wide": "ratio.wide",
+    "shape.fill": "color.role.selected",
+    "shape.shimmer": "color.skeleton.shimmer",
+    "image.fade": "duration.fast",
+    "image.easing": "easing.standard",
+    "message.color": "color.role.fg-muted",
+    "message.size": "font-size.caption"
+  },
+  "geometry": {
+    "ring": {
+      "value": 1,
+      "unit": "px"
+    },
+    "sign.size": {
+      "value": 24,
+      "unit": "px"
+    },
+    "spinner.size": {
+      "value": 20,
+      "unit": "px"
+    },
+    "message.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "message.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "compact.below-width": {
+      "value": 144,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "image-frame/ratio",
+      "level": "MUST",
+      "text": "The frame has one of four ratios: square is 1 : 1, portrait is 4 : 5, story is 9 : 16, and wide is 16 : 9."
+    },
+    {
+      "id": "image-frame/no-shift",
+      "level": "MUST",
+      "text": "The frame has its full size before the image loads. No state changes the size of the frame, thus the layout does not move."
+    },
+    {
+      "id": "image-frame/fill",
+      "level": "MUST",
+      "text": "The image fills the frame and keeps its own proportions. The frame cuts the part that is outside. An image is never stretched, and a right-to-left layout does not mirror it."
+    },
+    {
+      "id": "image-frame/radius",
+      "level": "MUST",
+      "text": "The frame has the large radius on a card, the medium radius for a thumbnail, and no radius in the full-screen feed."
+    },
+    {
+      "id": "image-frame/loading",
+      "level": "MUST",
+      "text": "While the image loads, the frame has the raised color and a ring of 1 px. With no thumbnail, the shape of a skeleton with its shimmer fills the frame."
+    },
+    {
+      "id": "image-frame/thumbnail",
+      "level": "MUST",
+      "text": "The thumbnail shows first. The sharp image replaces it in a fade of 150 ms."
+    },
+    {
+      "id": "image-frame/lazy",
+      "level": "MUST",
+      "text": "The first image of a page loads immediately. Each other image loads when it comes near the screen."
+    },
+    {
+      "id": "image-frame/source",
+      "level": "SHOULD",
+      "text": "When an image has more than one size, the frame loads the smallest size that fills it."
+    },
+    {
+      "id": "image-frame/failed",
+      "level": "MUST",
+      "text": "When the image cannot load, the frame shows a sign, a text, and the action Try again. The page continues. In a frame less than 144 px wide, only the action shows, with its name for assistive technology."
+    },
+    {
+      "id": "image-frame/retry",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard"
+      ],
+      "text": "Try again loads the image again. The focus stays in the frame. If the image fails again, the action has the focus again."
+    },
+    {
+      "id": "image-frame/processing",
+      "level": "MUST",
+      "text": "After an upload, the frame shows a spinner and the text Processing until the image is ready."
+    },
+    {
+      "id": "image-frame/name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The alternative text is the name of the image in each state. Assistive technology does not read the thumbnail, the shape, or a decorative image."
+    },
+    {
+      "id": "image-frame/motion",
+      "level": "MUST",
+      "text": "With reduced motion, the shimmer does not show, and the sharp image shows with no fade."
+    },
+    {
+      "id": "image-frame/density",
+      "level": "MUST",
+      "text": "The text and the action follow the density: 12 px text for pointer, 13 px text for touch. The target of the action is 24 px or more for pointer, 44 px or more for touch."
+    },
+    {
+      "id": "image-frame/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The frame starts a haptic or a sound directly."
+    }
+  ]
+}

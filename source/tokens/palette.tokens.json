@@ -354,6 +354,32 @@
           "hex": "#8a5a00"
         },
         "$description": "The warning text of the light theme"
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.898,
+            0.6392,
+            0.2314
+          ],
+          "alpha": 1,
+          "hex": "#e5a33b"
+        },
+        "$description": "The warning fill of the light theme"
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7529,
+            0.4784,
+            0.0
+          ],
+          "alpha": 1,
+          "hex": "#c07a00"
+        },
+        "$description": "The second chart color of the light theme"
       }
     },
     "green": {
@@ -382,6 +408,221 @@
           "hex": "#087658"
         },
         "$description": "The success text of the light theme"
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0118,
+            0.6627,
+            0.4941
+          ],
+          "alpha": 1,
+          "hex": "#03a97e"
+        },
+        "$description": "The success fill, and the fourth chart color of the dark theme"
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0078,
+            0.5412,
+            0.4039
+          ],
+          "alpha": 1,
+          "hex": "#028a67"
+        },
+        "$description": "The fourth chart color of the light theme"
+      }
+    },
+    "violet": {
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6902,
+            0.5569,
+            1.0
+          ],
+          "alpha": 1,
+          "hex": "#b08eff"
+        },
+        "$description": "The violet of the dark theme"
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4863,
+            0.3216,
+            0.9098
+          ],
+          "alpha": 1,
+          "hex": "#7c52e8"
+        },
+        "$description": "The violet of the light theme"
+      },
+      "650": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4314,
+            0.2745,
+            0.851
+          ],
+          "alpha": 1,
+          "hex": "#6e46d9"
+        },
+        "$description": "The violet text of the light theme"
+      }
+    },
+    "rose": {
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9451,
+            0.4941,
+            0.7216
+          ],
+          "alpha": 1,
+          "hex": "#f17eb8"
+        },
+        "$description": "The fifth chart color of the dark theme"
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7608,
+            0.2275,
+            0.5098
+          ],
+          "alpha": 1,
+          "hex": "#c23a82"
+        },
+        "$description": "The fifth chart color of the light theme"
+      }
+    },
+    "media": {
+      "$type": "color",
+      "fg": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#ffffff"
+        },
+        "$description": "Text and icons on a photo or a video. White in the two themes"
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.55,
+          "hex": "#000000"
+        },
+        "$description": "The fill behind a control or a label on media. White on it has a contrast of 4.7:1 on a white frame"
+      },
+      "shade": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.7,
+          "hex": "#000000"
+        },
+        "$description": "The shade behind the text and the controls at an edge of a video. White on it has a contrast of 8.6:1 on a white frame"
+      },
+      "caption": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.75,
+          "hex": "#000000"
+        },
+        "$description": "The panel behind the captions of a video"
+      },
+      "track": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.25,
+          "hex": "#ffffff"
+        },
+        "$description": "The remaining part of a timeline or a progress line on media"
+      },
+      "buffered": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.45,
+          "hex": "#ffffff"
+        },
+        "$description": "The part of a timeline that the player has loaded"
+      },
+      "hover": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.14,
+          "hex": "#ffffff"
+        },
+        "$description": "The hover fill of a control on the shade"
+      },
+      "selected": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.2,
+          "hex": "#ffffff"
+        },
+        "$description": "The fill of a control on the shade that is on, for example the captions"
+      },
+      "ground": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.1098,
+            0.1098
+          ],
+          "alpha": 1,
+          "hex": "#1c1c1c"
+        },
+        "$description": "The ground of a video before its first frame, and around a photo in the full-screen viewer"
       }
     }
   }

@@ -1,0 +1,173 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "timeline",
+  "name": "Timeline",
+  "status": "draft",
+  "class": "M",
+  "purpose": "A timeline shows a status with steps, and the date of each step. Examples are an order, a booking, or a request.",
+  "anatomy": [
+    {
+      "part": "list",
+      "role": "The steps, from the first to the last"
+    },
+    {
+      "part": "step",
+      "role": "One step of the status"
+    },
+    {
+      "part": "mark",
+      "role": "The sign of the state: a check, a dot, or an empty ring"
+    },
+    {
+      "part": "line",
+      "role": "Connects the mark with the mark of the next step"
+    },
+    {
+      "part": "label",
+      "role": "The name of the step, for example Shipped"
+    },
+    {
+      "part": "date",
+      "role": "The date of the step, or the expected date"
+    },
+    {
+      "part": "note",
+      "role": "A short text after the date, for example with the courier",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "mark.radius": "radius.full",
+    "mark.done.fill": "color.role.accent",
+    "mark.done.icon": "color.role.accent-fg",
+    "mark.current.ring": "color.role.accent",
+    "mark.upcoming.fill": "color.role.surface",
+    "mark.upcoming.ring": "color.role.line-strong",
+    "line.done": "color.role.accent",
+    "line.upcoming": "color.role.line",
+    "label.size": "font-size.small",
+    "label.done.color": "color.role.fg",
+    "label.current.color": "color.role.fg-strong",
+    "label.current.weight": "font-weight.strong",
+    "label.upcoming.color": "color.role.fg-2",
+    "date.size": "font-size.caption",
+    "date.color": "color.role.fg-muted",
+    "motion": "duration.fast"
+  },
+  "geometry": {
+    "mark.size": {
+      "value": 20,
+      "unit": "px"
+    },
+    "check.size": {
+      "value": 12,
+      "unit": "px"
+    },
+    "dot.size": {
+      "value": 6,
+      "unit": "px"
+    },
+    "current.ring": {
+      "value": 2,
+      "unit": "px"
+    },
+    "upcoming.ring": {
+      "value": 1,
+      "unit": "px"
+    },
+    "line.width": {
+      "value": 1,
+      "unit": "px"
+    },
+    "gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "step.gap": {
+      "value": 16,
+      "unit": "px"
+    },
+    "text.gap": {
+      "value": 2,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "timeline/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the timeline as a list with its name, and each step as an item of the list, in the sequence of time."
+    },
+    {
+      "id": "timeline/state-text",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology reads the state of each step: completed, current, or not completed. The current step is the current step of the list."
+    },
+    {
+      "id": "timeline/state-sign",
+      "level": "MUST",
+      "text": "Color is not the only sign of the state. A completed step has a check, the current step has a dot in a ring of 2 px, and a step that is not completed has an empty ring of 1 px."
+    },
+    {
+      "id": "timeline/one-current",
+      "level": "MUST",
+      "text": "One step or no step is the current step. Each step before it is completed, and each step after it is not completed. When all the steps are completed, no step is the current step."
+    },
+    {
+      "id": "timeline/date",
+      "level": "MUST",
+      "text": "Each step shows its date. A step that is not completed shows the expected date, or a text that tells that the date is not known."
+    },
+    {
+      "id": "timeline/line",
+      "level": "MUST",
+      "text": "A line of 1 px connects each mark with the next mark. The line after a completed step has the accent color. There is no line after the last step."
+    },
+    {
+      "id": "timeline/layout",
+      "level": "MUST",
+      "text": "The mark is 20 px at the start side of the text, with a gap of 12 px. The date is below the label. A long text wraps, and the line becomes longer with it."
+    },
+    {
+      "id": "timeline/style",
+      "level": "MUST",
+      "text": "The label has the small size. The current label has the strong weight and the strong text color. The date has the caption size and the muted text color."
+    },
+    {
+      "id": "timeline/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the marks and the line are at the right of the text. The check does not mirror."
+    },
+    {
+      "id": "timeline/motion",
+      "level": "MUST",
+      "text": "When the current step changes, the colors change in 150 ms. Nothing moves. Thus reduced motion keeps this change."
+    },
+    {
+      "id": "timeline/confirmed",
+      "level": "NEVER",
+      "text": "The timeline shows a step as completed before the system confirms it."
+    },
+    {
+      "id": "timeline/control",
+      "level": "NEVER",
+      "text": "A step is a control. The timeline gets no focus and emits no moment."
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { CompileError, compile, contexts, flatten, resolve } from './compile.ts'
+import { bounds, type IconSource, iconErrors, segments } from './icons.ts'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const tokenMap = (tree: Parameters<typeof flatten>[0]) => new Map(flatten(tree, 'test.json').map((t) => [t.path, t]))
@@ -106,4 +107,47 @@ test('a shadow with many layers keeps each layer, with the plain form of its col
   assert.ok(Array.isArray(overlay) && overlay.length === 3)
   assert.deepEqual(Object.keys(overlay[0].color).sort(), ['alpha', 'hex', 'srgb'])
   assert.equal(canonical['shadow.knob'].value.color.hex, '#000000')
+})
+
+test('the foundation tokens: the chart colors change with the theme, and the type sizes change with the density', () => {
+  const canonical = JSON.parse(compile().get('canonical.json') as string)
+  assert.equal(canonical['color.chart.c1'].values['theme=dark'].hex, '#5ca3ff')
+  assert.equal(canonical['color.chart.c2'].values['theme=light'].hex, '#c07a00')
+  assert.equal(canonical['font-size.title-1'].values['density=pointer'].value, 24)
+  assert.equal(canonical['font-size.prose'].values['density=touch'].value, 16)
+  assert.equal(canonical['line-height.prose'].values['density=touch'].value, 24)
+  assert.deepEqual(['0-5', '1', '1-5', '2', '2-5', '3', '4', '5', '6', '8', '10', '16'].map((s) => canonical[`space.${s}`].value.value), [2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 64])
+})
+
+test('a font family is a list of names in the IR', () => {
+  const canonical = JSON.parse(compile().get('canonical.json') as string)
+  assert.deepEqual(canonical['font-family.code'].value, ['JetBrains Mono', 'ui-monospace', 'Menlo', 'monospace'])
+})
+
+test('the IR has the icons with the grid and the stroke, and no name occurs two times', () => {
+  const ir = JSON.parse(compile().get('icons.json') as string)
+  assert.deepEqual([ir.grid, ir.live, ir.stroke], [24, 20, 1.75])
+  assert.equal(new Set(ir.icons.map((i: IconSource) => i.name)).size, ir.icons.length)
+  assert.ok(ir.icons.length >= 142)
+  assert.equal(ir.icons.find((i: IconSource) => i.name === 'list-number').mirror, 'redraw')
+})
+
+test('the path data: a relative command, the compressed flags of an arc, and the lines after a move', () => {
+  assert.deepEqual(bounds('M4 4h8v8h-8z'), [4, 4, 12, 12])
+  assert.deepEqual(segments('M3 12a9 9 0 1018 0').at(-1), { command: 'a', args: [9, 9, 0, 1, 0, 18, 0] })
+  assert.deepEqual(segments('M3 4 5 6').map((s) => s.command), ['M', 'L'])
+  assert.throws(() => segments('M3'), /has 1 numbers, not 2/)
+  assert.throws(() => segments('M3 3X4'), /the command X is not known/)
+  assert.throws(() => segments('L3 3'), /the first command is not M/)
+})
+
+test('an icon with an error stops the compiler: a name two times, a path out of the live area, a redraw with no drawing', () => {
+  const icon: IconSource = { name: 'a', group: 'actions', mirror: 'no', meaning: 'A sample.', path: 'M4 4h8' }
+  const errors = (icons: IconSource[]) => iconErrors(icons, 24, 20)
+  assert.deepEqual(errors([icon]), [])
+  assert.match(errors([icon, icon])[0] as string, /occurs two times/)
+  assert.match(errors([{ ...icon, path: 'M4 4h20' }])[0] as string, /out of the live area/)
+  assert.match(errors([{ ...icon, mirror: 'redraw' }])[0] as string, /redraw/)
+  assert.match(errors([{ ...icon, fill: true }])[0] as string, /-filled/)
+  assert.match(errors([{ ...icon, cut: 'M4 4h2' }])[0] as string, /only a filled icon/)
 })

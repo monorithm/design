@@ -1,18 +1,20 @@
-// The compiler of the language source. It reads source/ and contracts/, examines them, and writes the intermediate
+// The compiler of the language source. It reads source/ (the tokens and the icons) and contracts/, examines them, and writes the intermediate
 // form (IR) of the language version to ir/<version>/.
 //
 //   node compiler/compile.ts           write ir/<version>/
 //   node compiler/compile.ts --check   compile into memory and fail if ir/<version>/ differs (the drift check of CI)
 //
 // The checks: each contract matches schemas/contract.schema.json; each token reference of a contract exists; each alias
-// resolves, with no cycle; each token has a known type. The IR has no alias: each value is in its plain form.
+// resolves, with no cycle; each token has a known type; the icons match schemas/icons.schema.json, and each path is
+// valid and stays in the live area. The IR has no alias: each value is in its plain form.
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import Ajv2020Module from 'ajv/dist/2020.js'
+import { iconErrors, type IconSource } from './icons.ts'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
-const COMPILER_VERSION = '0.3.0'
+const COMPILER_VERSION = '0.4.0'
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json }
 interface Token {
@@ -91,6 +93,9 @@ export function plain(type: string, value: Json): Json {
     case 'fontWeight':
     case 'cubicBezier':
       return value
+    case 'fontFamily':
+      // A family is a name or a list of names. The IR always has the list.
+      return Array.isArray(value) ? value : [value]
     case 'shadow': {
       // A shadow is one layer or a list of layers (DTCG 2025.10).
       const layer = (s: Record<string, Json>): Json => ({ ...s, color: plain('color', s.color as Json) })
@@ -168,6 +173,13 @@ export function compile(): Map<string, string> {
     contracts[`contracts/${f}`] = body
   }
 
+  // The icons: the schema, then the checks of icons.ts. The IR has them in the order of the source.
+  const icons = read('source/icons/icons.json') as Record<string, Json>
+  const validateIcons = ajv.compile(read('schemas/icons.schema.json'))
+  if (!validateIcons(icons)) throw new CompileError(`source/icons/icons.json: ${JSON.stringify(validateIcons.errors)}`)
+  const wrong = iconErrors(icons.icons as unknown as IconSource[], icons.grid as number, icons.live as number)
+  if (wrong.length) throw new CompileError(`source/icons/icons.json: ${wrong.join('; ')}`)
+
   const axesOut: Json = Object.fromEntries(
     axisNames.map((a) => {
       const names = Object.keys(axes.axes[a]?.contexts ?? {})
@@ -178,9 +190,10 @@ export function compile(): Map<string, string> {
   const text = (d: Json): string => `${JSON.stringify(d, null, 2)}\n`
   files.set('axes.json', text(axesOut))
   files.set('canonical.json', text(canonical))
+  files.set('icons.json', text({ grid: icons.grid as number, live: icons.live as number, stroke: icons.stroke as number, icons: icons.icons as Json }))
   for (const [name, c] of Object.entries(contracts)) files.set(name, text(c))
   const sums = Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)).map(([n, t]) => [n, crypto.createHash('sha256').update(t).digest('hex')]))
-  files.set('manifest.json', text({ language: pkg.version, compiler: COMPILER_VERSION, schemas: ['contract.schema.json'], files: sums }))
+  files.set('manifest.json', text({ language: pkg.version, compiler: COMPILER_VERSION, schemas: ['contract.schema.json', 'icons.schema.json'], files: sums }))
   return files
 }
 

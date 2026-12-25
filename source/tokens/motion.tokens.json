@@ -78,6 +78,34 @@
         "unit": "ms"
       },
       "$description": "The time that a toast with no action stays on the screen. The timer stops at hover and at focus."
+    },
+    "tooltip-delay": {
+      "$value": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "$description": "A tooltip shows after this time at hover. At focus, it shows immediately."
+    },
+    "page": {
+      "$value": {
+        "value": 360,
+        "unit": "ms"
+      },
+      "$description": "dur-page: a push of a full page, and a shared element."
+    },
+    "search-wait": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "A search on a server starts this time after the last key. The number of results is then announced."
+    },
+    "search-loading": {
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "$description": "The loading row of a search shows only after a wait of this time."
     }
   },
   "easing": {
@@ -126,6 +154,15 @@
         1
       ],
       "$description": "linear: progress that follows time, the turn of the spinner, and the loops of the shimmer."
+    },
+    "pop": {
+      "$value": [
+        0.34,
+        1.56,
+        0.64,
+        1
+      ],
+      "$description": "ease-pop: the save action on the web, 280 ms. No other use."
     }
   },
   "spring": {
@@ -213,6 +250,117 @@
           }
         }
       }
+    },
+    "pop": {
+      "$value": {
+        "duration": {
+          "value": 411,
+          "unit": "ms"
+        },
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": [
+          0.3,
+          0.7,
+          0.2,
+          1
+        ]
+      },
+      "$description": "spring-pop: small items in the expressive mode: save, like, a new badge. The transition value is the fallback: the settle time and ease-out.",
+      "$extensions": {
+        "dev.monorithm": {
+          "spring": {
+            "stiffness": 500,
+            "damping": 26,
+            "mass": 1
+          }
+        }
+      }
+    },
+    "expressive": {
+      "$value": {
+        "duration": {
+          "value": 386,
+          "unit": "ms"
+        },
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": [
+          0.3,
+          0.7,
+          0.2,
+          1
+        ]
+      },
+      "$description": "spring-expressive: large items in the expressive mode: a success card, a first-run step. The transition value is the fallback: the settle time and ease-out.",
+      "$extensions": {
+        "dev.monorithm": {
+          "spring": {
+            "stiffness": 350,
+            "damping": 30,
+            "mass": 1
+          }
+        }
+      }
+    }
+  },
+  "timing": {
+    "$description": "The timing rule T(D) = base + step x log2(1 + D / unit). D is the travel: the largest movement of one edge of the element.",
+    "base": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "The time of a change in place, with no travel"
+    },
+    "step": {
+      "$type": "duration",
+      "$value": {
+        "value": 38,
+        "unit": "ms"
+      },
+      "$description": "The time that each doubling of the travel adds"
+    },
+    "unit": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "The unit of the travel"
+    },
+    "max": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "The maximum time of a productive transition"
+    },
+    "expressive-factor": {
+      "$type": "number",
+      "$value": 1.35,
+      "$description": "An expressive transition is longer than a productive transition by this factor"
+    },
+    "expressive-max": {
+      "$type": "duration",
+      "$value": {
+        "value": 540,
+        "unit": "ms"
+      },
+      "$description": "The maximum time of an expressive transition"
+    },
+    "reduced-in": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "Reduced motion: the fade in, with no movement"
+    },
+    "reduced-out": {
+      "$type": "duration",
+      "$value": "{duration.press}",
+      "$description": "Reduced motion: the fade out, with no movement"
     }
   }
 }
