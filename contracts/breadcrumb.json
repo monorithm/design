@@ -1,0 +1,171 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "breadcrumb",
+  "name": "Breadcrumb",
+  "status": "draft",
+  "class": "S",
+  "purpose": "A breadcrumb shows the area and the page in the header of the web shell, and opens the levels above the page.",
+  "anatomy": [
+    {
+      "part": "list",
+      "role": "The levels, from the area to the page"
+    },
+    {
+      "part": "level",
+      "role": "A link to a level above the page"
+    },
+    {
+      "part": "icon",
+      "role": "An icon before the label of a level",
+      "optional": true
+    },
+    {
+      "part": "separator",
+      "role": "A slash between two levels"
+    },
+    {
+      "part": "page",
+      "role": "The current page. It is not a link"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "text.size": "font-size.body",
+    "level.color": "color.role.fg-muted",
+    "level.hover.fill": "color.role.hover",
+    "level.hover.color": "color.role.fg",
+    "level.pressed.fill": "color.role.pressed",
+    "level.radius": "radius.sm",
+    "level.target": "size.target-min",
+    "page.color": "color.role.fg",
+    "separator.color": "color.role.fg-faint",
+    "icon.size": "size.icon",
+    "motion": "duration.fast",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "padding-block": {
+      "value": 6,
+      "unit": "px"
+    },
+    "padding-inline": {
+      "value": 8,
+      "unit": "px"
+    },
+    "icon.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "separator.width": {
+      "value": 20,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At the release on a link of a level"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "breadcrumb/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the breadcrumb as a navigation landmark with its name, and the levels as a list."
+    },
+    {
+      "id": "breadcrumb/current",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The last item is the current page. It is not a link, and it tells assistive technology that it is the current page."
+    },
+    {
+      "id": "breadcrumb/levels",
+      "level": "SHOULD",
+      "text": "Show the area and the page. The first item is the area."
+    },
+    {
+      "id": "breadcrumb/separator",
+      "level": "MUST",
+      "text": "A slash in the faint text color is between two levels, in a space of 20 px. Assistive technology does not read it."
+    },
+    {
+      "id": "breadcrumb/style",
+      "level": "MUST",
+      "text": "A level has the body size and the muted text color. The current page has the text color."
+    },
+    {
+      "id": "breadcrumb/hover",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "At hover, a link has the hover fill and the text color, in 150 ms. The current page has no hover state."
+    },
+    {
+      "id": "breadcrumb/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "Each link is the minimum target of the density or more: 24 px for pointer, 44 px for touch."
+    },
+    {
+      "id": "breadcrumb/long",
+      "level": "MUST",
+      "text": "The breadcrumb stays on one line. In a narrow header, a long label ends with an ellipsis. The levels become shorter before the current page. Assistive technology reads the full label."
+    },
+    {
+      "id": "breadcrumb/icon",
+      "level": "MUST",
+      "text": "The icon of a level has the icon size of the density and the color of its label. Assistive technology does not read it."
+    },
+    {
+      "id": "breadcrumb/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus to each link, in the visual sequence. The focus ring of the language shows on the link."
+    },
+    {
+      "id": "breadcrumb/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the area is at the right and the page is at the left."
+    },
+    {
+      "id": "breadcrumb/moment",
+      "level": "MUST",
+      "text": "A link emits the moment press at the release. The current page emits no moment."
+    },
+    {
+      "id": "breadcrumb/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The breadcrumb starts a haptic or a sound directly."
+    },
+    {
+      "id": "breadcrumb/phone",
+      "level": "SHOULD",
+      "text": "In the phone layout, the app bar with Back replaces the breadcrumb."
+    }
+  ]
+}

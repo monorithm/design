@@ -1,4 +1,4 @@
-// The compiler of the language source. It reads source/ (the tokens and the icons) and contracts/, examines them, and writes the intermediate
+// The compiler of the language source. It reads source/ (the tokens, the icons, and the feedback) and contracts/, examines them, and writes the intermediate
 // form (IR) of the language version to ir/<version>/.
 //
 //   node compiler/compile.ts           write ir/<version>/
@@ -6,11 +6,12 @@
 //
 // The checks: each contract matches schemas/contract.schema.json; each token reference of a contract exists; each alias
 // resolves, with no cycle; each token has a known type; the icons match schemas/icons.schema.json, and each path is
-// valid and stays in the live area. The IR has no alias: each value is in its plain form.
+// valid and stays in the live area; the feedback matches schemas/feedback.schema.json, and its references exist. The IR has no alias: each value is in its plain form.
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import Ajv2020Module from 'ajv/dist/2020.js'
+import { type FeedbackSource, feedbackErrors } from './feedback.ts'
 import { iconErrors, type IconSource } from './icons.ts'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
@@ -180,6 +181,19 @@ export function compile(): Map<string, string> {
   const wrong = iconErrors(icons.icons as unknown as IconSource[], icons.grid as number, icons.live as number)
   if (wrong.length) throw new CompileError(`source/icons/icons.json: ${wrong.join('; ')}`)
 
+  // The feedback: the moments, the haptic patterns, and the sounds, in one file of the IR.
+  const contractSchema = read('schemas/contract.schema.json') as { properties: { moments: { items: { properties: { moment: { enum: string[] } } } } } }
+  const { $description: _text, ...table } = read('source/feedback/moments.json') as Record<string, Json>
+  const bare = (file: string): Json => {
+    const { $description: _, ...body } = read(file) as Record<string, Json>
+    return body
+  }
+  const feedback = { ...table, haptics: bare('source/feedback/haptics.json'), sounds: bare('source/feedback/sounds.json') } as Record<string, Json>
+  const validateFeedback = ajv.compile(read('schemas/feedback.schema.json'))
+  if (!validateFeedback(feedback)) throw new CompileError(`source/feedback/: ${JSON.stringify(validateFeedback.errors)}`)
+  const faults = feedbackErrors(feedback as unknown as FeedbackSource, contractSchema.properties.moments.items.properties.moment.enum)
+  if (faults.length) throw new CompileError(`source/feedback/: ${faults.join('; ')}`)
+
   const axesOut: Json = Object.fromEntries(
     axisNames.map((a) => {
       const names = Object.keys(axes.axes[a]?.contexts ?? {})
@@ -190,10 +204,11 @@ export function compile(): Map<string, string> {
   const text = (d: Json): string => `${JSON.stringify(d, null, 2)}\n`
   files.set('axes.json', text(axesOut))
   files.set('canonical.json', text(canonical))
+  files.set('feedback.json', text(feedback))
   files.set('icons.json', text({ grid: icons.grid as number, live: icons.live as number, stroke: icons.stroke as number, icons: icons.icons as Json }))
   for (const [name, c] of Object.entries(contracts)) files.set(name, text(c))
   const sums = Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)).map(([n, t]) => [n, crypto.createHash('sha256').update(t).digest('hex')]))
-  files.set('manifest.json', text({ language: pkg.version, compiler: COMPILER_VERSION, schemas: ['contract.schema.json', 'icons.schema.json'], files: sums }))
+  files.set('manifest.json', text({ language: pkg.version, compiler: COMPILER_VERSION, schemas: ['contract.schema.json', 'feedback.schema.json', 'icons.schema.json'], files: sums }))
   return files
 }
 

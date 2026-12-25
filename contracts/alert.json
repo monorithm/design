@@ -46,6 +46,16 @@
       "part": "close",
       "role": "A small icon button that closes a banner",
       "optional": true
+    },
+    {
+      "part": "stack",
+      "role": "The place of the banners of a page: two at most, in the sequence of their tones",
+      "optional": true
+    },
+    {
+      "part": "closed-message",
+      "role": "One line that tells that the user closed the banners, with the action to show them again",
+      "optional": true
     }
   ],
   "states": [
@@ -142,6 +152,10 @@
     },
     "actions.gap": {
       "value": 4,
+      "unit": "px"
+    },
+    "stack.gap": {
+      "value": 10,
       "unit": "px"
     }
   },
@@ -432,6 +446,58 @@
         "xr"
       ],
       "text": "On an XR headset, a banner is at the top of the window, inside the window. It does not move with the head."
+    },
+    {
+      "id": "alert/stack-max",
+      "level": "MUST",
+      "text": "A stack shows a maximum of two banners. The other banners wait. When a banner goes away, the next banner shows."
+    },
+    {
+      "id": "alert/stack-order",
+      "level": "MUST",
+      "text": "The banners of a stack have this sequence: danger, warning, info, neutral, and success. Banners with the same tone keep the sequence of the app."
+    },
+    {
+      "id": "alert/stack-arrival",
+      "level": "MUST",
+      "text": "When a more important banner comes, it takes its place in the sequence. The last banner then waits, and it shows again later."
+    },
+    {
+      "id": "alert/stack-role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the stack as a region with a name, for example Messages. A stack with no banner is not in the accessibility tree."
+    },
+    {
+      "id": "alert/stack-close",
+      "level": "MUST",
+      "text": "When the user closes a banner, the stack removes it and tells the app. The banner does not come back while the app gives the same message."
+    },
+    {
+      "id": "alert/stack-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When the banner with the focus goes away, the focus goes to the first button of the next banner, or of the previous banner. With no button, the focus goes to the stack."
+    },
+    {
+      "id": "alert/stack-again",
+      "level": "MUST",
+      "text": "When the user closed all the banners that have a close button, a stack with a closed message shows it, with the action to show the banners again. The banners about blocking problems stay."
+    },
+    {
+      "id": "alert/stack-gap",
+      "level": "MUST",
+      "text": "The gap between two banners is 10 px. A stack with no banner has no height."
+    },
+    {
+      "id": "alert/stack-moment",
+      "level": "MUST",
+      "text": "A banner that waits emits no moment. It emits the moment of its tone when it shows."
     }
   ]
 }

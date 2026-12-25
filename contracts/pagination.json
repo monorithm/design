@@ -1,0 +1,208 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "pagination",
+  "name": "Pagination",
+  "status": "draft",
+  "class": "M",
+  "purpose": "Pagination moves through a long list: with pages from a width of 768 px, and with a Load more button below it.",
+  "variants": [
+    {
+      "name": "pages",
+      "use": "From the tablet layout, in a window of 768 px or more"
+    },
+    {
+      "name": "load-more",
+      "use": "In the phone layout, in a window of 320 to 767 px"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "previous",
+      "role": "Opens the page before the current page"
+    },
+    {
+      "part": "page",
+      "role": "Opens one page. It shows the number of the page"
+    },
+    {
+      "part": "gap",
+      "role": "The sign for the pages that do not show"
+    },
+    {
+      "part": "next",
+      "role": "Opens the page after the current page"
+    },
+    {
+      "part": "count",
+      "role": "The number of the items that show, and of all the items. Example: 20 of 86"
+    },
+    {
+      "part": "load-more",
+      "role": "A button that adds more items to the end of the list"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "selected",
+    "disabled",
+    "loading"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "page.size": "size.control-md",
+    "page.radius": "radius.md",
+    "page.text.size": "font-size.small",
+    "page.color": "color.role.fg-2",
+    "page.hover.fill": "color.role.hover",
+    "page.pressed.fill": "color.role.pressed",
+    "current.fill": "color.role.selected",
+    "current.color": "color.role.fg-strong",
+    "current.weight": "font-weight.strong",
+    "current.ring": "color.role.line",
+    "icon.size": "size.icon",
+    "gap.color": "color.role.fg-muted",
+    "count.size": "font-size.caption",
+    "count.color": "color.role.fg-muted",
+    "disabled.opacity": "opacity.disabled",
+    "motion": "duration.fast",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring",
+    "breakpoint": "breakpoint.tablet"
+  },
+  "geometry": {
+    "page.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "page.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "current.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "gap.padding": {
+      "value": 6,
+      "unit": "px"
+    },
+    "more.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "more.padding": {
+      "value": 12,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "select",
+      "when": "At the start of a change of the page"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "pagination/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the pages as a navigation landmark with its name. Each page is a link or a button with the name Page and its number."
+    },
+    {
+      "id": "pagination/current",
+      "level": "MUST",
+      "text": "One page is the current page, and it tells assistive technology this. It has the selected fill, a border of 1 px, and the strong weight. Color is not the only sign."
+    },
+    {
+      "id": "pagination/layouts",
+      "level": "MUST",
+      "text": "In a window of 768 px or more, the pages show. Below 768 px, the count and the Load more button show. The two never show at the same time."
+    },
+    {
+      "id": "pagination/window",
+      "level": "MUST",
+      "text": "The first page, the last page, the current page, and the pages next to it always show. A gap sign replaces two or more pages that do not show. A gap of one page shows the page."
+    },
+    {
+      "id": "pagination/ends",
+      "level": "MUST",
+      "text": "On the first page, Previous is disabled. On the last page, Next is disabled. The disabled control stays in the focus order, and thus the focus does not move."
+    },
+    {
+      "id": "pagination/one-page",
+      "level": "MUST",
+      "text": "When all the items fit on one page, the pages do not show."
+    },
+    {
+      "id": "pagination/url",
+      "level": "SHOULD",
+      "text": "On the web, the number of the page goes into the URL. Then the pages are links, and Back opens the page before."
+    },
+    {
+      "id": "pagination/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "Each control of the pages is 32 px for pointer and 44 px for touch, or wider for a long number. The gap between two controls is 4 px."
+    },
+    {
+      "id": "pagination/count",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The count shows the number of the items that show and the number of all the items. When more items load, assistive technology tells the new count, and it does not interrupt the user."
+    },
+    {
+      "id": "pagination/load-more",
+      "level": "MUST",
+      "text": "Load more adds the items at the end of the list. The items that show stay, and the focus stays on the button. While the items load, the button shows its activity and does not start again."
+    },
+    {
+      "id": "pagination/end-of-list",
+      "level": "MUST",
+      "text": "When all the items show, the button goes away and the count stays. If the button had the focus, the focus moves to the count."
+    },
+    {
+      "id": "pagination/automatic",
+      "level": "NEVER",
+      "text": "More items load with no action of the user. Then the footer stays reachable."
+    },
+    {
+      "id": "pagination/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus to each control, in the visual sequence. The focus ring of the language shows on it. After a change of the page, the focus stays on the control."
+    },
+    {
+      "id": "pagination/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the first page is at the right, and the two arrows mirror."
+    },
+    {
+      "id": "pagination/moment",
+      "level": "MUST",
+      "text": "A change of the page emits the moment select. A press on the current page or on a disabled control emits no moment. Load more emits the moment press of the button."
+    },
+    {
+      "id": "pagination/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The pagination starts a haptic or a sound directly."
+    }
+  ]
+}

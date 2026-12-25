@@ -1,0 +1,48 @@
+{
+  "$description": "The moments of the language, and the haptic pattern and the sound of each moment. A null has a cause. A pattern or a sound has one moment only.",
+  "moments": {
+    "press": {
+      "haptic": null,
+      "hapticCause": "The press scale gives feedback in 100 ms. A haptic on each press tires the user and removes the meaning of the other patterns.",
+      "sound": null,
+      "soundCause": "The most frequent moment. The pressed state is sufficient."
+    },
+    "toggle": {
+      "haptic": { "on": "toggle-on", "off": "toggle-off" },
+      "sound": "toggle"
+    },
+    "select": { "haptic": "tick", "sound": "select" },
+    "drag-start": { "haptic": "lift", "sound": null, "soundCause": "The item follows the finger or the pointer." },
+    "threshold": {
+      "haptic": { "on": "arm", "off": "disarm" },
+      "sound": null,
+      "soundCause": "A gesture can cross the point many times. The haptic tells it."
+    },
+    "snap": {
+      "haptic": null,
+      "hapticCause": "The spring shows the settle. Carousels, sheets, and lists snap frequently.",
+      "sound": null,
+      "soundCause": "The motion shows the settle."
+    },
+    "open": {
+      "haptic": null,
+      "hapticCause": "An overlay opens after a press or a gesture that has its own feedback.",
+      "sound": null,
+      "soundCause": "Overlays open frequently. The motion shows it."
+    },
+    "close": { "haptic": null, "hapticCause": "The same cause as open. A close by a drag has the threshold.", "sound": null, "soundCause": "The same cause as open." },
+    "success": { "haptic": "success", "sound": "success" },
+    "warning": { "haptic": "warning", "sound": "warning" },
+    "error": { "haptic": "error", "sound": "error" },
+    "notify": { "haptic": null, "hapticCause": "The user did not cause the event. The operating system owns the vibration of the notifications.", "sound": "notify" },
+    "send": { "haptic": null, "hapticCause": "The press gives the feedback, and the sound gives the send signal.", "sound": "send" },
+    "ring": { "haptic": "ring", "sound": "ring" },
+    "launch": { "haptic": null, "hapticCause": "The motion and the sound show the start of the product.", "sound": "signature" }
+  },
+  "ring": {
+    "cycleMs": 6000,
+    "accentsMs": [0, 400, 3000, 3400],
+    "leadMs": 100,
+    "limitMs": 30000
+  }
+}

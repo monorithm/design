@@ -4,7 +4,7 @@
   "name": "Chip",
   "status": "draft",
   "class": "S",
-  "purpose": "A chip is a filter. The user can select more than one chip at the same time. A filter chip is a toggle button. A menu chip opens a menu of values for one filter.",
+  "purpose": "A chip is a filter or a value. The user can select more than one filter chip at the same time. A filter chip is a toggle button. A menu chip opens a menu of values for one filter. An input chip shows one value of a field, and the user can remove it.",
   "variants": [
     {
       "name": "filter",
@@ -13,6 +13,10 @@
     {
       "name": "menu",
       "use": "A chip that opens a menu of values for one filter, for example a category. Its label shows the value that applies."
+    },
+    {
+      "name": "input",
+      "use": "A value that the user added to a field, for example a tag. Its button removes the value."
     }
   ],
   "anatomy": [
@@ -32,6 +36,11 @@
     {
       "part": "chevron",
       "role": "The sign of a menu chip, at the end side of the label",
+      "optional": true
+    },
+    {
+      "part": "remove",
+      "role": "The button of an input chip that removes the value, at the end side of the label",
       "optional": true
     }
   ],
@@ -71,7 +80,13 @@
     "press.easing": "easing.standard",
     "color.duration": "duration.fast",
     "color.easing": "easing.standard",
-    "tv.focus.motion": "spring.quick"
+    "tv.focus.motion": "spring.quick",
+    "input.fill": "color.role.selected",
+    "input.label": "color.role.fg-strong",
+    "input.radius": "radius.sm",
+    "remove.color": "color.role.fg-2",
+    "remove.color.hover": "color.role.fg-strong",
+    "remove.fill.hover": "color.role.pressed"
   },
   "geometry": {
     "container.padding-inline": {
@@ -93,6 +108,34 @@
     "menu.offset": {
       "value": 4,
       "unit": "px"
+    },
+    "input.height": {
+      "value": 1.5,
+      "of": "size.control-unit"
+    },
+    "input.padding-start": {
+      "value": 8,
+      "unit": "px"
+    },
+    "input.padding-end": {
+      "value": 2,
+      "unit": "px"
+    },
+    "input.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "remove.size": {
+      "value": 1.25,
+      "of": "size.control-unit"
+    },
+    "remove.icon": {
+      "value": 0.75,
+      "of": "size.control-unit"
+    },
+    "remove.radius": {
+      "value": 4,
+      "unit": "px"
     }
   },
   "moments": [
@@ -102,7 +145,7 @@
         "on",
         "off"
       ],
-      "when": "At the change of the state, when the user turns a filter chip on or off. Not at pointer down"
+      "when": "At the change of the state, when the user turns a filter chip on or off, or removes an input chip (off). Not at pointer down"
     }
   ],
   "clauses": [
@@ -293,6 +336,60 @@
         "xr"
       ],
       "text": "In an XR headset, each chip has a region of 60 pt or more and the hover effect of the system. The pinch is the press."
+    },
+    {
+      "id": "chip/input-role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows an input chip as its text and a button. The name of the button is the word Remove and the label, for example Remove Blue. The chip has no pressed state."
+    },
+    {
+      "id": "chip/input-look",
+      "level": "MUST",
+      "text": "An input chip has the selected fill, the small radius, no border, and the label in the strong text color. It is 24 px high for pointer and 30 px for touch. A long label goes to a second line, and it does not truncate."
+    },
+    {
+      "id": "chip/input-remove",
+      "level": "MUST",
+      "text": "A press on the button of an input chip removes the value. The button is at the end side of the label: 20 px for pointer and 25 px for touch, with the close icon."
+    },
+    {
+      "id": "chip/input-target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "Only the button of an input chip is a target, not its label. The target of the button is the minimum target of the density or more: 24 px for pointer, 44 px for touch."
+    },
+    {
+      "id": "chip/input-keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus to the button of each input chip. Enter, Space, Delete, and Backspace remove the value."
+    },
+    {
+      "id": "chip/input-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When the chip with the focus goes away, the focus goes to the button of the next chip. With no next chip, it goes to the previous chip. With no chip, it goes to the set."
+    },
+    {
+      "id": "chip/input-disabled",
+      "level": "MUST",
+      "text": "A disabled input chip has the disabled opacity, and the user cannot remove it. Its button stays in the focus order, and its description tells why."
+    },
+    {
+      "id": "chip/input-moment",
+      "level": "MUST",
+      "text": "The removal of an input chip emits the moment select with the variant off. A disabled chip emits no moment."
     }
   ]
 }

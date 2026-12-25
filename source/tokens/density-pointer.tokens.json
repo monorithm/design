@@ -64,6 +64,20 @@
         "unit": "px"
       },
       "$description": "The height of a badge"
+    },
+    "accordion-header": {
+      "$value": {
+        "value": 52,
+        "unit": "px"
+      },
+      "$description": "The minimum height of the header of an accordion section"
+    },
+    "nav-item": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "The height of a destination of the sidebar"
     }
   },
   "radius": {
@@ -158,6 +172,13 @@
         "unit": "px"
       },
       "$description": "A block of code in long text"
+    },
+    "accordion-title": {
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "$description": "The title of the header of an accordion section"
     }
   },
   "space": {
@@ -255,6 +276,13 @@
         "unit": "px"
       },
       "$description": "The line height of a block of code"
+    },
+    "accordion-title": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "The line height of the title of an accordion section"
     }
   }
 }
