@@ -1,0 +1,154 @@
+{
+  "id": "identity-line",
+  "name": "Identity line",
+  "status": "draft",
+  "class": "S",
+  "purpose": "An identity line shows a person or an organization: the avatar, the name, and the handle or a second text.",
+  "variants": [
+    {
+      "name": "inline",
+      "use": "One line, for example the owner of an item on a card or in a table"
+    },
+    {
+      "name": "stacked",
+      "use": "The name above the handle, for example in a list of persons or in an account menu"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "avatar",
+      "role": "The photo or the initials. Decorative, because the name is next to it"
+    },
+    {
+      "part": "name",
+      "role": "The name of the person or of the organization"
+    },
+    {
+      "part": "handle",
+      "role": "The handle, or a second text, for example a role",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "avatar.inline.size": "size.avatar-xs",
+    "avatar.stacked.size": "size.avatar-md",
+    "name.color": "color.role.fg",
+    "name.size": "font-size.small",
+    "name.weight": "font-weight.strong",
+    "handle.color": "color.role.fg-muted",
+    "handle.size": "font-size.caption",
+    "target": "size.target-min",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring",
+    "focus.radius": "radius.sm"
+  },
+  "geometry": {
+    "gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "stacked.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "text.gap": {
+      "value": 2,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At the release on an identity line that is a link"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "identity-line/name-once",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology reads the name one time, then the handle. It does not read the avatar."
+    },
+    {
+      "id": "identity-line/layout",
+      "level": "MUST",
+      "text": "The avatar is at the start side. In the inline variant, the name and the handle are on one line, with gaps of 8 px. In the stacked variant, the handle is below the name."
+    },
+    {
+      "id": "identity-line/avatar",
+      "level": "MUST",
+      "text": "The avatar is 24 px in the inline variant and 40 px in the stacked variant. A person has a round avatar, and an organization has a rounded square."
+    },
+    {
+      "id": "identity-line/style",
+      "level": "MUST",
+      "text": "The name has the small size, the strong weight, and the text color. The handle has the caption size and the muted text color."
+    },
+    {
+      "id": "identity-line/long",
+      "level": "MUST",
+      "text": "In a narrow container, the name and the handle stay on one line and end with an ellipsis. The handle becomes shorter before the name. Assistive technology reads the full text."
+    },
+    {
+      "id": "identity-line/link",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard"
+      ],
+      "text": "An identity line can open the page of the person. Then the full line is one link, with the name and the handle as its name. At hover, the name has an underline."
+    },
+    {
+      "id": "identity-line/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "An identity line that is a link has the minimum target of the density or more: 24 px for pointer, 44 px for touch."
+    },
+    {
+      "id": "identity-line/static",
+      "level": "MUST",
+      "text": "An identity line with no link is a text. It does not get the focus, and it has no hover state."
+    },
+    {
+      "id": "identity-line/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Keyboard focus shows the focus ring of the language on the link: 2 px in the ring color, 2 px from the line."
+    },
+    {
+      "id": "identity-line/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the avatar is at the right of the name. The name and the handle keep the direction of their script."
+    },
+    {
+      "id": "identity-line/moment",
+      "level": "MUST",
+      "text": "An identity line that is a link emits the moment press at the release. A static identity line emits no moment."
+    },
+    {
+      "id": "identity-line/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The identity line starts a haptic or a sound directly."
+    }
+  ]
+}

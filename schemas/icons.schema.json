@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/monorithm/design/schemas/icons.schema.json",
+  "title": "The icon source of the language",
+  "description": "The icons of the language: one drawing for each icon, on one grid, with one stroke. The compiler also examines the names, the drawings for right-to-left, and the bounds of each path.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["grid", "live", "stroke", "icons"],
+  "properties": {
+    "$description": { "type": "string" },
+    "$schema": { "type": "string" },
+    "grid": { "type": "integer", "minimum": 1, "description": "The width and the height of the grid" },
+    "live": { "type": "integer", "minimum": 1, "description": "The width and the height of the live area, in the center of the grid. Each end point of a path is in it" },
+    "stroke": { "type": "number", "exclusiveMinimum": 0, "description": "The width of the line, on the grid" },
+    "icons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "group", "mirror", "meaning", "path"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "The object that the icon shows, not the action" },
+          "group": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+          "mirror": { "enum": ["no", "yes", "redraw"], "description": "The change in a right-to-left language: none, a mirror, or a different drawing" },
+          "meaning": { "type": "string", "minLength": 1, "pattern": "\\.$", "description": "One sentence" },
+          "path": { "type": "string", "pattern": "^[Mm]", "description": "The path data of the line" },
+          "rtlPath": { "type": "string", "pattern": "^[Mm]", "description": "The path data for right-to-left. Only with the mirror value redraw" },
+          "cut": { "type": "string", "pattern": "^[Mm]", "description": "A line in the color of the surface, on a filled icon" },
+          "fill": { "const": true, "description": "The icon is a filled shape. Its name ends with -filled" }
+        }
+      }
+    }
+  }
+}

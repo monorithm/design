@@ -22,6 +22,83 @@
       },
       "$description": "space-6: the gap between two sections in a card."
     },
-    "$type": "dimension"
+    "$type": "dimension",
+    "0-5": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "space-0.5: the gap in a segmented control and between bars. Only inside small controls."
+    },
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "space-1: the gap between an icon and a small count, and between the items of a list in long text."
+    },
+    "1-5": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "space-1.5: the gap between a label and its control. Only inside small controls."
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "space-2: the gap between buttons, and between chips."
+    },
+    "2-5": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "space-2.5: the horizontal padding in small controls."
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "space-3: the horizontal padding in controls."
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "space-8: the gap between the sections of a page."
+    },
+    "10": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "space-10: the page margin on the web."
+    },
+    "16": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "space-16: the margin of a marketing section."
+    },
+    "prose-gap": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "prose-gap: the gap between two blocks of long text."
+    },
+    "prose-indent": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "prose-indent: the indent of a list in long text."
+    }
   }
 }

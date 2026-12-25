@@ -57,6 +57,13 @@
         "unit": "px"
       },
       "$description": "The height of a box of the code entry"
+    },
+    "control-xs": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "The height of a badge"
     }
   },
   "radius": {
@@ -112,6 +119,45 @@
         "unit": "px"
       },
       "$description": "Labels and badges, the initials of a small avatar"
+    },
+    "display": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "The heads of profiles and channels"
+    },
+    "title-1": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "title-1: page titles"
+    },
+    "body-strong": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Emphasis in the body text, and the label of a section"
+    },
+    "micro": {
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      },
+      "$description": "The labels of the axes of a chart"
+    },
+    "prose": {
+      "$value": "{font-size.body}",
+      "$description": "Long text that a user reads. The size of the body text, with a larger line height"
+    },
+    "code": {
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "A block of code in long text"
     }
   },
   "space": {
@@ -122,6 +168,13 @@
         "unit": "px"
       },
       "$description": "The gap between the fields of a form"
+    },
+    "page-margin": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "The margin at the two sides of a page. A tablet layout uses space-6"
     }
   },
   "line-height": {
@@ -160,6 +213,48 @@
         "unit": "px"
       },
       "$description": "The line height of title-3"
+    },
+    "display": {
+      "$value": {
+        "value": 38,
+        "unit": "px"
+      },
+      "$description": "The line height of the display size"
+    },
+    "title-1": {
+      "$value": {
+        "value": 29,
+        "unit": "px"
+      },
+      "$description": "The line height of title-1"
+    },
+    "body-strong": {
+      "$value": {
+        "value": 17,
+        "unit": "px"
+      },
+      "$description": "The line height of body-strong"
+    },
+    "micro": {
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "The line height of micro"
+    },
+    "prose": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "The line height of long text: 1.5 or more"
+    },
+    "code": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "The line height of a block of code"
     }
   }
 }

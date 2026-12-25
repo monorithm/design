@@ -21,6 +21,13 @@
         "unit": "px"
       },
       "$description": "r-xl: the top corners of a bottom sheet, and the cards of a phone. 16 px in the two densities."
+    },
+    "xs": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "r-xs: bars, chart marks, and inline code."
     }
   },
   "opacity": {
@@ -36,6 +43,10 @@
     "pulse": {
       "$value": 0.4,
       "$description": "The low point of the pulse of a spinner with reduced motion"
+    },
+    "hint": {
+      "$value": 0.6,
+      "$description": "The key hint of a tooltip, on the inverse fill"
     }
   },
   "focus": {
@@ -98,6 +109,14 @@
     "strong": {
       "$value": 500,
       "$description": "The label of the primary and the destructive button"
+    },
+    "regular": {
+      "$value": 400,
+      "$description": "Text and labels"
+    },
+    "bold": {
+      "$value": 600,
+      "$description": "Bold text in long text, and the wordmark of the product. No other use"
     }
   },
   "scale": {
@@ -208,6 +227,55 @@
         "unit": "px"
       },
       "$description": "icon-nav: the icon in the tab bar, the navigation rail, the app bars, and the controls on media."
+    },
+    "header": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "The height of the header of the web shell."
+    },
+    "sidebar": {
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$description": "The width of the sidebar of the web shell, from the desktop breakpoint."
+    },
+    "rail": {
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      },
+      "$description": "The width of the navigation rail, below the desktop breakpoint."
+    },
+    "content-max-width": {
+      "$value": {
+        "value": 1200,
+        "unit": "px"
+      },
+      "$description": "The maximum width of the content of a page."
+    },
+    "form-max-width": {
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      },
+      "$description": "The maximum width of a form."
+    },
+    "quote-rule": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "The width of the line at the start side of a quote."
+    },
+    "icon-lg": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "icon-lg: empty states, upload areas, and the large play button on a video."
     }
   },
   "ratio": {
@@ -215,6 +283,26 @@
     "sheet-half": {
       "$value": 0.5,
       "$description": "sheet-half: the height of a bottom sheet at Half, as a part of the screen height. The sheet opens here."
+    },
+    "square": {
+      "$value": 1,
+      "$description": "1 : 1, the width divided by the height: grids, thumbnails, avatars."
+    },
+    "portrait": {
+      "$value": 0.8,
+      "$description": "4 : 5, the width divided by the height: posts and detail pages, and the default crop."
+    },
+    "story": {
+      "$value": 0.5625,
+      "$description": "9 : 16, the width divided by the height: the full-screen feed and vertical video."
+    },
+    "wide": {
+      "$value": 1.777777778,
+      "$description": "16 : 9, the width divided by the height: covers and horizontal video."
+    },
+    "inline-code": {
+      "$value": 0.9,
+      "$description": "The size of inline code, as a part of the size of the text around it."
     }
   },
   "font-size": {
@@ -257,6 +345,26 @@
         "unit": "px"
       },
       "$description": "Desktop: from 1,024 px"
+    }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "text": {
+      "$value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "All text of the interface."
+    },
+    "code": {
+      "$value": [
+        "JetBrains Mono",
+        "ui-monospace",
+        "Menlo",
+        "monospace"
+      ],
+      "$description": "Code, codes, and reference numbers."
     }
   }
 }

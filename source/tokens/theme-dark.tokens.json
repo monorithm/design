@@ -184,6 +184,39 @@
       "line-subtle": {
         "$value": "{color.neutral.800}",
         "$description": "line-subtle: dividers and the grid lines of a chart, for example the separator of a menu."
+      },
+      "fg-faint": {
+        "$value": "{color.neutral.700}",
+        "$description": "Decoration only, for example the separator of a breadcrumb and the remaining part of a waveform. Never text: the contrast is 1.9:1"
+      },
+      "success": {
+        "$value": "{color.green.500}",
+        "$description": "The success fill: marks, not text"
+      },
+      "warning": {
+        "$value": "{color.amber.400}",
+        "$description": "The warning fill: marks, not text"
+      },
+      "violet": {
+        "$value": "{color.violet.400}",
+        "$description": "The violet fill: new items and beta features"
+      },
+      "violet-text": {
+        "$value": "{color.violet.400}",
+        "$description": "The violet as text"
+      },
+      "violet-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6902,
+            0.5569,
+            1.0
+          ],
+          "alpha": 0.14,
+          "hex": "#b08eff"
+        },
+        "$description": "The soft violet background, for example of a badge"
       }
     },
     "switch": {
@@ -232,6 +265,32 @@
           "hex": "#ffffff"
         },
         "$description": "The band of light that moves across the shapes of a skeleton."
+      }
+    },
+    "chart": {
+      "c1": {
+        "$value": "{color.blue.400}",
+        "$description": "The first series of a chart: blue"
+      },
+      "c2": {
+        "$value": "{color.amber.400}",
+        "$description": "The second series of a chart: amber"
+      },
+      "c3": {
+        "$value": "{color.violet.400}",
+        "$description": "The third series of a chart: violet"
+      },
+      "c4": {
+        "$value": "{color.green.500}",
+        "$description": "The fourth series of a chart: green"
+      },
+      "c5": {
+        "$value": "{color.rose.400}",
+        "$description": "The fifth series of a chart: rose"
+      },
+      "c-other": {
+        "$value": "{color.neutral.700}",
+        "$description": "The remaining items of a chart. It comes last"
       }
     }
   },
