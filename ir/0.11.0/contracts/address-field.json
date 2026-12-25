@@ -1,0 +1,329 @@
+{
+  "id": "address-field",
+  "name": "Address field",
+  "status": "draft",
+  "class": "L",
+  "purpose": "An address field is a set of fields for one address. The country sets the fields, their labels, their sequence, and the necessary fields. Use it for example for a delivery, a booking, or a profile.",
+  "anatomy": [
+    {
+      "part": "country",
+      "role": "A select for the country or the region. It comes first"
+    },
+    {
+      "part": "summary",
+      "role": "An alert with the number of the fields to correct, after the form sends",
+      "optional": true
+    },
+    {
+      "part": "part",
+      "role": "One field of the address, for example the postal code"
+    },
+    {
+      "part": "suggestions",
+      "role": "Buttons that fill a field, for example the cities of a region",
+      "optional": true
+    },
+    {
+      "part": "location",
+      "role": "The area or the map pin, for a person who must find the place",
+      "optional": true
+    },
+    {
+      "part": "map",
+      "role": "The map of the app, with the pin",
+      "optional": true
+    },
+    {
+      "part": "locate",
+      "role": "The button that asks for the current location",
+      "optional": true
+    },
+    {
+      "part": "location-status",
+      "role": "The state of the pin: no pin, set, or no permission",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "selected",
+    "loading",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "field.height": "size.control-md",
+    "field.fill": "color.role.surface",
+    "field.border": "color.role.field-line",
+    "field.border.hover": "color.role.fg-muted",
+    "field.radius": "radius.md",
+    "value.size": "font-size.body",
+    "value.color": "color.role.fg",
+    "placeholder.color": "color.role.fg-muted",
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "label.color": "color.role.fg-2",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.color": "color.role.danger-text",
+    "error.border": "color.role.danger",
+    "error.focus.ring": "color.role.danger-soft",
+    "focus.border": "color.role.ring",
+    "focus.ring": "color.role.accent-soft",
+    "focus.ring.width": "focus.field-ring-width",
+    "disabled.opacity": "opacity.disabled",
+    "disabled.fill": "color.role.bg",
+    "color.duration": "duration.fast",
+    "color.easing": "easing.standard",
+    "suggestion.fill": "color.role.selected",
+    "suggestion.fill.hover": "color.role.pressed",
+    "suggestion.color": "color.role.fg",
+    "suggestion.size": "font-size.small",
+    "suggestion.radius": "radius.full",
+    "suggestion.target": "size.target-min",
+    "location-status.color": "color.role.fg-muted",
+    "location-status.size": "font-size.small"
+  },
+  "geometry": {
+    "field.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "field.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "form.max-width": {
+      "value": 560,
+      "unit": "px"
+    },
+    "form.row-gap": {
+      "value": 18,
+      "unit": "px"
+    },
+    "form.column-gap": {
+      "value": 16,
+      "unit": "px"
+    },
+    "form.columns-from": {
+      "value": 480,
+      "unit": "px"
+    },
+    "suggestion.height": {
+      "value": 1.75,
+      "of": "size.control-unit"
+    },
+    "suggestion.padding": {
+      "value": 10,
+      "unit": "px"
+    },
+    "suggestion.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "location.gap": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "success",
+      "when": "When the current location sets the pin"
+    },
+    {
+      "moment": "error",
+      "when": "When the user or the system refuses the location, and when the error of the location shows. Each other part and the summary emit their own moments"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "address-field/country",
+      "level": "MUST",
+      "text": "The country comes first. It sets the fields, their labels, their sequence, and the necessary fields. The default is the region of the locale. If the app has no format for that region, the default is its first country. A saved address of a country with no format shows no country: the user selects one, and the address does not change before that."
+    },
+    {
+      "id": "address-field/formats",
+      "level": "MUST",
+      "text": "The app gives the format of each country. The field has no list of countries and no address data of its own."
+    },
+    {
+      "id": "address-field/labels",
+      "level": "MUST",
+      "text": "Each field has the label of the country, for example ZIP code or PIN code. A field that the country does not use does not show, for example a postal code."
+    },
+    {
+      "id": "address-field/keep",
+      "level": "MUST",
+      "text": "A different country keeps the name, the phone number, and the instructions, if it shows these fields. The other fields start empty. If the user goes back to a country, its values and its location come back."
+    },
+    {
+      "id": "address-field/free-text",
+      "level": "MUST",
+      "text": "The address line is free text and accepts a landmark. Suggestions fill a field, and the field accepts each other text."
+    },
+    {
+      "id": "address-field/dependent",
+      "level": "MUST",
+      "text": "A new region removes the city and the area of the old region. The region sets the suggestions and the areas."
+    },
+    {
+      "id": "address-field/fill",
+      "level": "MUST",
+      "text": "If the app can find the address of a postal code, a new and correct postal code fills the other fields. A postal code that the user did not change fills nothing. The text that the user types during the search stays. A late answer for an old postal code changes nothing. After a search that fails, the user types the values, and a later blur starts the search again."
+    },
+    {
+      "id": "address-field/error-timing",
+      "level": "MUST",
+      "text": "The field examines each part when the focus goes out of it, and all the parts when the form sends. A part and its suggestions are one part. The error waits for the end of a press. It goes away when the part is correct. The field never shows a new error or a new summary at a key."
+    },
+    {
+      "id": "address-field/summary",
+      "level": "MUST",
+      "text": "When the form sends an address with errors, an alert tells the number of the fields to correct and their names. The focus goes to the first of them. The form does not send the address. A phone number that is not complete is an error, also when it is optional. A form with its own summary shows these errors in that summary, and the address shows no alert."
+    },
+    {
+      "id": "address-field/phone",
+      "level": "MUST",
+      "text": "The phone number has its own country, because a person can have a number of a different country. Its value is E.164."
+    },
+    {
+      "id": "address-field/autofill",
+      "level": "MUST",
+      "text": "Each part has the autofill value and the keyboard of its content, for example the postal code."
+    },
+    {
+      "id": "address-field/location",
+      "level": "MUST",
+      "text": "The user can give an area or a map pin. An area is approximate and needs no permission. A saved area or a saved pin that the app does not have now stays, and the field shows it. If the app has no pin and no area for a region, the address has no location."
+    },
+    {
+      "id": "address-field/permission",
+      "level": "MUST",
+      "text": "The field asks for the location of the device only after the user selects the location button. It never asks when the page opens or when the user selects the map pin."
+    },
+    {
+      "id": "address-field/refused",
+      "level": "MUST",
+      "text": "When the location is refused or not available, a text tells it and gives a different way. The button stays available, and the address does not change."
+    },
+    {
+      "id": "address-field/lines",
+      "level": "MUST",
+      "text": "The address shows in the format of its country. An empty part leaves no empty line, no sign, and no brackets. The name of the country shows only for a reader in a different country."
+    },
+    {
+      "id": "address-field/privacy",
+      "level": "NEVER",
+      "text": "The field puts an address or a position in a moment, in a log, or in the address of the page."
+    },
+    {
+      "id": "address-field/layout",
+      "level": "MUST",
+      "text": "The form is 560 px wide or less. With 480 px or more, short parts are on the same row. With less, each part has its own row."
+    },
+    {
+      "id": "address-field/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows one group with the name of the address. Each part has its label, and assistive technology hears the state of the pin."
+    },
+    {
+      "id": "address-field/density",
+      "level": "MUST",
+      "text": "Each field has the height of the density. A suggestion has the minimum target of the density."
+    },
+    {
+      "id": "address-field/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, each row starts at the right."
+    },
+    {
+      "id": "address-field/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The address field starts a haptic or a sound directly."
+    },
+    {
+      "id": "address-field/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the button of a suggestion."
+    },
+    {
+      "id": "address-field/disabled",
+      "level": "MUST",
+      "text": "In a disabled address field, no part accepts a change, and the form does not send the address. The text below the country tells the cause, and no error shows. A late answer changes nothing."
+    },
+    {
+      "id": "address-field/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "All the parts are one field. The app gets one message when the focus comes into the address, and one message when it goes out. A move of the focus between two parts sends no message."
+    },
+    {
+      "id": "address-field/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When a part with the focus goes away, the focus moves to the nearest part. It does not go to the start of the page."
+    },
+    {
+      "id": "address-field/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first country, the first values, and the first location back, and removes the errors. The values that a country kept go away. A reset emits no moment."
+    },
+    {
+      "id": "address-field/required",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells that a necessary part is necessary. The part adds no check of the platform. Thus the platform shows no message of its own, and it does not stop the form."
+    },
+    {
+      "id": "address-field/tv",
+      "level": "SHOULD",
+      "classes": [
+        "tv"
+      ],
+      "text": "A TV does not show an address field. It sends the task to a phone."
+    },
+    {
+      "id": "address-field/car",
+      "level": "SHOULD",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, the address is a search for a destination by voice, or a list of the saved places."
+    },
+    {
+      "id": "address-field/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "A watch shows only the saved addresses."
+    }
+  ]
+}

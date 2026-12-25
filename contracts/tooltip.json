@@ -137,7 +137,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Escape hides the tip. The focus and the pointer do not move."
+      "text": "Escape hides the tip. The focus and the pointer do not move. One Escape hides only the tip: a dialog, a bottom sheet, or a popover that contains the trigger stays open, also when the focus is in one of its fields."
     },
     {
       "id": "tooltip/press",
@@ -150,7 +150,7 @@
     {
       "id": "tooltip/keys",
       "level": "MUST",
-      "text": "The tip can show the key of the control after the label, for example Toggle sidebar and Ctrl B. The key is 8 px from the label, in the mono font at 60 % opacity. Assistive technology reads the label and the key."
+      "text": "The tip can show the key of the control after the label, for example Toggle sidebar and Ctrl B. The key is 8 px from the label, in the mono font at 60 % opacity. Assistive technology reads the label and the key, also when the label is the reason of a disabled trigger."
     },
     {
       "id": "tooltip/look",

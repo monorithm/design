@@ -262,7 +262,7 @@
     {
       "id": "date-picker/value",
       "level": "MUST",
-      "text": "The value is one date in ISO 8601, for example 2026-10-27, in each locale and in each calendar. The time zone does not change it. The form sends this value. An empty field has no value."
+      "text": "The value is one date in ISO 8601, for example 2026-10-27, in each locale and in each calendar. The time zone does not change it. The form sends this value. An empty field has no value. The limits can change after the user types: when they permit the date of the text, the app gets it. A date of the app that the limits do not permit stays, and the form sends it."
     },
     {
       "id": "date-picker/typed",
@@ -270,17 +270,17 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "The user can type the date. The field accepts the date sequence of the locale with one or two digits for the day and the month, the month as a word, and ISO 8601. It accepts Latin digits and the digits of the locale."
+      "text": "The user can type the date. The field accepts the date sequence of the locale with one or two digits for the day and the month, the month as a word, and ISO 8601. It accepts the digits of each script, also the wide digits of a Japanese keyboard. The name of a day of the week is not the month, and a text with two months is not a date. In an input method, Enter and the arrow keys select only characters."
     },
     {
       "id": "date-picker/format",
       "level": "MUST",
-      "text": "At rest, the field shows the month as a word, for example 27 Oct 2026. The placeholder shows the date sequence of the locale, for example DD/MM/YYYY. If the calendar has no month numbers, the placeholder shows a sample date."
+      "text": "At rest, the field shows the month as a word, for example 27 Oct 2026. If the short date of a language has only numbers, the field shows the long name of the month. The placeholder shows the date sequence of the locale, for example DD/MM/YYYY. If the calendar has no month numbers, the placeholder shows a sample date."
     },
     {
       "id": "date-picker/not-permitted",
       "level": "MUST",
-      "text": "A text that is not a date gives no value. A date that is not permitted also gives no value. The text stays. After the user moves away from the field, the error tells how to correct the text. It shows after the end of a press, thus it does not move the control below the pointer. A form with such a text does not send: the error shows, and the first field with an error gets the focus."
+      "text": "A text that is not a date gives no value. A date that is not permitted also gives no value. The text stays. After the user moves away from the field, the error tells how to correct the text. It shows after the end of a press, thus it does not move the control below the pointer. A form with such a text does not send: the error shows, and the first field with an error gets the focus. In a form with a summary of its errors, the summary gets the focus."
     },
     {
       "id": "date-picker/locale",
@@ -290,7 +290,7 @@
     {
       "id": "date-picker/other-calendar",
       "level": "MUST",
-      "text": "The app can select a different calendar, for example the Persian calendar. The months, the years, and the typed dates are then in this calendar. If the calendar has no month numbers, the user types the month as a word. The years of the Japanese calendar start again with each era, thus a typed date with no era is Gregorian. The value does not change."
+      "text": "The app can select a different calendar, for example the Persian calendar. The months, the years, and the typed dates are then in this calendar. If the calendar has no month numbers, the user types the month as a word. A date in ISO 8601 is Gregorian in each calendar. In a country with two usual calendars, a year of the other calendar gives the near date: 2026 and 2569 are the same year in Thailand. The years of the Japanese calendar start again with each era, thus a typed date with no era is Gregorian. The value does not change."
     },
     {
       "id": "date-picker/keyboard",
@@ -298,7 +298,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "The left and right arrows move to the previous and the next day. The up and down arrows move to the same day of the previous and the next week. Page Up and Page Down move by one month, and with Shift by one year. Home and End move to the first and the last day of the week. Enter and Space select the day."
+      "text": "The left and right arrows move to the previous and the next day. The up and down arrows move to the same day of the previous and the next week. Page Up and Page Down move by one month, and with Shift by one year, also in a calendar with years of 13 months. A key at a limit moves nothing. Home and End move to the first and the last day of the week. Enter and Space select the day."
     },
     {
       "id": "date-picker/focus-day",
@@ -324,7 +324,7 @@
     {
       "id": "date-picker/layer",
       "level": "MUST",
-      "text": "The calendar is above the page. When the date picker is in a dialog or in a bottom sheet, the calendar is above that surface. A press out of the calendar then closes only the calendar, and the box of the field stays available."
+      "text": "The calendar is above the page. When the date picker is in a dialog or in a bottom sheet, the calendar is above that surface. A press out of the calendar then closes only the calendar, and the box of the field stays available, also when it moves or its size changes."
     },
     {
       "id": "date-picker/limits",
@@ -361,7 +361,7 @@
         "phone",
         "tablet"
       ],
-      "text": "On a phone and on a tablet, the field opens the date picker of the system. The field keeps its look, its label, its limits, and its value."
+      "text": "On a phone and on a tablet, the field opens the date picker of the system. The field keeps its look, its label, its limits, and its value. The device can change while the field is in the page: the date, the text, and the focus stay. With a keyboard, only a full date gives a value, and a part of a date stops the form."
     },
     {
       "id": "date-picker/direction",
@@ -392,6 +392,11 @@
       "text": "The date picker starts a haptic or a sound directly."
     },
     {
+      "id": "date-picker/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the field, the edge of the calendar, the selected day, the current day, and each day that is not permitted."
+    },
+    {
       "id": "date-picker/disabled",
       "level": "MUST",
       "text": "A disabled date picker has the disabled opacity and the background fill, and its calendar does not open. The help text tells the cause, and no error shows."
@@ -418,12 +423,17 @@
         "keyboard",
         "pointer"
       ],
-      "text": "The input, the open button, and the calendar are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the calendar sends no message."
+      "text": "The input, the open button, and the calendar are one field. The app gets one message when the focus comes into the field, and one message when it goes out. A move of the focus between the input and the calendar sends no message. When the calendar starts to close, the field has the focus again. Thus the next key is for the field, also while the calendar fades out."
     },
     {
       "id": "date-picker/reset",
       "level": "MUST",
-      "text": "A reset of the form brings the first date back, and removes a text that is not a date and its error. If the field had no date at the start, it is empty again. A reset emits no moment."
+      "text": "A reset of the form brings the first date back, and removes a text that is not a date and its error. If the field had no date at the start, it is empty again. A reset emits no moment. A part of a date in the date picker of the system goes away."
+    },
+    {
+      "id": "date-picker/early-text",
+      "level": "MUST",
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the app gets its date."
     },
     {
       "id": "date-picker/autofill",

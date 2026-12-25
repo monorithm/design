@@ -152,7 +152,7 @@
     {
       "id": "document-row/name-cut",
       "level": "MUST",
-      "text": "A long file name is cut in the middle, and three dots show the place of the cut. The extension stays at each width. Assistive technology reads the full name, and a copy of the name gives the full name."
+      "text": "A long file name is cut in the middle, and three dots show the place of the cut. The extension stays at each width. With a text size of more than 130 %, the name wraps and no part is cut. Assistive technology reads the full name, and a copy of the name gives the full name."
     },
     {
       "id": "document-row/direction",
@@ -217,7 +217,7 @@
     {
       "id": "document-row/size",
       "level": "MUST",
-      "text": "The state does not change the height of the row. The details stay on one line, and a narrow row cuts their end. Only a long message that needs one more line makes the row higher. A message is never cut."
+      "text": "The state does not change the height of the row. The details stay on one line, and a narrow row cuts their end. Only a long message that needs one more line makes the row higher. A message is never cut. With a text size of more than 130 %, each text wraps and no text is cut, and the actions go below the text when they have no room next to it."
     },
     {
       "id": "document-row/density",
@@ -227,6 +227,11 @@
         "touch"
       ],
       "text": "An action is 32 px for pointer and 44 px for touch. The text follows the density."
+    },
+    {
+      "id": "document-row/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the page, and the edge and the fill of the bar."
     },
     {
       "id": "document-row/no-direct-feedback",

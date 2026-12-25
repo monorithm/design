@@ -156,12 +156,17 @@
     {
       "id": "badge/size",
       "level": "MUST",
-      "text": "A badge is 22 px high for pointer and 26 px high for touch. Its label has the caption size and the strong weight, and it stays on one line."
+      "text": "A badge is 22 px high for pointer and 26 px high for touch. A label that is longer than the space goes to a second line, and the badge becomes higher. The label is never cut. It has the caption size and the strong weight."
     },
     {
       "id": "badge/dot",
       "level": "MUST",
       "text": "The dot is 6 px, in the color of the label, at the start side of the label. Assistive technology does not read it."
+    },
+    {
+      "id": "badge/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a border shows the shape of a badge and of a count, and the dot has a system color."
     },
     {
       "id": "badge/dot-use",
@@ -204,7 +209,7 @@
     {
       "id": "badge/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the dot is at the right of the label. The number and its plus sign keep their left-to-right sequence. The label keeps the direction of its script."
+      "text": "In a right-to-left layout, the dot is at the right of the label. The number and its plus sign keep their left-to-right sequence. The label keeps the direction of its script, and its lines start at the side of the page."
     }
   ]
 }

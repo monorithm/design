@@ -75,6 +75,8 @@
     "tile.radius": "radius.lg",
     "tile.picked": "color.role.fg-strong",
     "tile.lifted": "shadow.overlay",
+    "tile.lifted.scale": "scale.lift",
+    "tile.lifted.duration": "duration.fast",
     "tile.motion": "spring.quick",
     "tile.release": "spring.sheet",
     "tile.text": "color.role.fg-muted",
@@ -276,7 +278,7 @@
     {
       "id": "file-upload/progress",
       "level": "MUST",
-      "text": "Each file shows its own bar and percentage during the upload. The percentage is less than 100 until the system confirms the end of the upload. Then the file shows a spinner and the text Processing until it is ready. The status tells how many files are not complete, thus the user knows when to continue."
+      "text": "Each file shows its own bar and percentage during the upload. With a larger text, the place of a file is larger too, thus no text is cut. The percentage is less than 100 until the system confirms the end of the upload. Then the file shows a spinner and the text Processing until it is ready. The status tells how many files are not complete, thus the user knows when to continue."
     },
     {
       "id": "file-upload/failed",
@@ -342,9 +344,14 @@
       "text": "In a right-to-left layout, the sequence starts at the right, and the left arrow key goes to the next position."
     },
     {
+      "id": "file-upload/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the place for new files, of each file, and of the bar. They also show the file that the user moves, and the place while the user holds files above it."
+    },
+    {
       "id": "file-upload/motion",
       "level": "MUST",
-      "text": "The other files move with spring-quick, and a released file goes to its position with spring-sheet. With reduced motion, each file goes to its position immediately. The file still follows the pointer."
+      "text": "A file that the user drags grows to 1.03 and gets a shadow in 150 ms. The other files move with spring-quick, and a released file goes to its position with spring-sheet. With reduced motion, the file does not grow, and each file goes to its position immediately. The file still follows the pointer."
     },
     {
       "id": "file-upload/moment",

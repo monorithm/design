@@ -161,7 +161,7 @@
     {
       "id": "accordion/in-view",
       "level": "MUST",
-      "text": "When the user opens a section and a section above it closes, the header of the press stays in the window, also during the motion."
+      "text": "When the user opens a section and a section above it closes, the header of the press stays in the window, also during the motion, and also when the app changes the section some time after the press. When the app closes the section that the user sees, for example with a button at its end, the header of this section comes into the window."
     },
     {
       "id": "accordion/target",
@@ -187,7 +187,7 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "If a section closes while the focus is in its content, its header gets the focus. If the section goes away, the header in its place gets the focus."
+      "text": "If a section closes while the focus is in its content, or in a popup of its content, its header gets the focus. If the section goes away, the header in its place gets the focus."
     },
     {
       "id": "accordion/closed",
@@ -201,7 +201,7 @@
     {
       "id": "accordion/find",
       "level": "SHOULD",
-      "text": "When the platform finds a text in a closed section, the section opens. Examples: the search in the page, and a link to a part of the content."
+      "text": "When the platform finds a text in a closed section, the section opens. Examples: the search in the page, and a link to a part of the content. If the section is in the content of a different section, this section stays open, or it opens too."
     },
     {
       "id": "accordion/look",

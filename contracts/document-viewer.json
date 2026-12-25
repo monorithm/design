@@ -206,7 +206,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The viewer is a modal dialog, and the file name is its title. A long file name is cut in the middle, thus the extension stays. Assistive technology reads the full name."
+      "text": "The viewer is a modal dialog, and the file name is its title. A long file name is cut in the middle, thus the extension stays. With a text size of more than 130 %, it wraps and no part is cut. Assistive technology reads the full name."
     },
     {
       "id": "document-viewer/pages",
@@ -279,6 +279,11 @@
       "id": "document-viewer/direction",
       "level": "MUST",
       "text": "In a right-to-left layout, the header has a mirror. A page and a file name have no mirror: their own text gives the direction."
+    },
+    {
+      "id": "document-viewer/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of the viewer and of each page."
     },
     {
       "id": "document-viewer/motion",

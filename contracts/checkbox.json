@@ -166,6 +166,11 @@
       "text": "A parent checkbox with a mixed selection shows a dash on the accent fill. Its description gives the count, for example 2 of 3 selected. A press on a mixed checkbox turns it on."
     },
     {
+      "id": "checkbox/nested",
+      "level": "MUST",
+      "text": "An option of a parent checkbox starts at the label of the parent: the size of the box and the gap from the start side of the parent."
+    },
+    {
       "id": "checkbox/density",
       "level": "MUST",
       "text": "The box follows the control unit of the density: 16 px for pointer, 20 px for touch. The radius is a quarter of the box."
@@ -193,7 +198,7 @@
     {
       "id": "checkbox/disabled",
       "level": "MUST",
-      "text": "A disabled checkbox has the disabled opacity and does not change. Its description tells why the option is not available."
+      "text": "A disabled checkbox does not change. The box and the label have the disabled opacity. The description stays readable: it tells why the option is not available."
     },
     {
       "id": "checkbox/error",

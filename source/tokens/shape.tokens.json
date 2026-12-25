@@ -201,6 +201,14 @@
     "dialog-in": {
       "$value": 0.96,
       "$description": "A dialog at the start of its entrance and at the end of its exit. The scale starts at the center of the dialog."
+    },
+    "icon-in": {
+      "$value": 0.8,
+      "$description": "An icon that replaces a different icon of the same control, at the start of the change. The old icon goes to the same scale."
+    },
+    "lift": {
+      "$value": 1.03,
+      "$description": "An item that the user drags to a new position in a list."
     }
   },
   "size": {
@@ -364,6 +372,14 @@
     "inline-code": {
       "$value": 0.9,
       "$description": "The size of inline code, as a part of the size of the text around it."
+    },
+    "title-growth": {
+      "$value": 0.6,
+      "$description": "The part of a change of the text size that a title follows. With the text size of the user at 200 %, a title has 160 % of its size."
+    },
+    "bar-text-max": {
+      "$value": 1.3,
+      "$description": "The largest text of a bar with a fixed place, for example the tab bar: 130 % of its size. The content of the screen continues to grow."
     }
   },
   "font-size": {
@@ -496,6 +512,47 @@
         "unit": "px"
       },
       "$description": "The line of a label in the tab bar and in the navigation rail. It does not change with the density."
+    }
+  },
+  "grid": {
+    "columns": {
+      "$type": "number",
+      "phone": {
+        "$value": 4,
+        "$description": "The columns of the page grid on a phone: in a window less than 768 px wide"
+      },
+      "tablet": {
+        "$value": 8,
+        "$description": "The columns of the page grid on a tablet: from 768 px"
+      },
+      "desktop": {
+        "$value": 12,
+        "$description": "The columns of the page grid on a desktop: from 1024 px"
+      }
+    },
+    "gutter": {
+      "$type": "dimension",
+      "phone": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "The space between the columns of the page grid on a phone"
+      },
+      "tablet": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "The space between the columns of the page grid on a tablet"
+      },
+      "desktop": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "The space between the columns of the page grid on a desktop"
+      }
     }
   }
 }

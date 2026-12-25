@@ -1,0 +1,645 @@
+{
+  "id": "rich-text-editor",
+  "name": "Rich text editor",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A rich text editor is a field for a long text with formats, for example a description, a note, or an article. It has eight formats and saves the text as Markdown. The page shows the saved text with the component prose.",
+  "anatomy": [
+    {
+      "part": "label",
+      "role": "The name of the field, above the box"
+    },
+    {
+      "part": "box",
+      "role": "The border and the fill around the toolbar, the text, and the footer"
+    },
+    {
+      "part": "toolbar",
+      "role": "The buttons of the formats, and undo and redo, in three groups"
+    },
+    {
+      "part": "button",
+      "role": "One button of the toolbar: an icon with a name"
+    },
+    {
+      "part": "separator",
+      "role": "A line between two groups of the toolbar"
+    },
+    {
+      "part": "more",
+      "role": "A button that opens a menu with the history group, when the toolbar is too narrow",
+      "optional": true
+    },
+    {
+      "part": "text",
+      "role": "The text box: the text that the user writes, with its formats"
+    },
+    {
+      "part": "placeholder",
+      "role": "A sample text in the empty text box",
+      "optional": true
+    },
+    {
+      "part": "footer",
+      "role": "The formats of the selection at the start side, and the count at the end side"
+    },
+    {
+      "part": "count",
+      "role": "The number of characters, and the limit"
+    },
+    {
+      "part": "help",
+      "role": "One line of text below the box",
+      "optional": true
+    },
+    {
+      "part": "error",
+      "role": "The error text with an error icon. It replaces the help text",
+      "optional": true
+    },
+    {
+      "part": "selection-menu",
+      "role": "A raised surface at the selection with the four text formats",
+      "optional": true
+    },
+    {
+      "part": "open",
+      "role": "On a phone, the button that covers the box and opens the full-screen editor",
+      "optional": true
+    },
+    {
+      "part": "screen",
+      "role": "On a phone, the full-screen editor: the header, the text, and the toolbar above the keyboard",
+      "optional": true
+    },
+    {
+      "part": "cancel",
+      "role": "The button of the header that closes the full-screen editor and keeps the text of before",
+      "optional": true
+    },
+    {
+      "part": "done",
+      "role": "The button of the header that closes the full-screen editor and gives the new text to the field",
+      "optional": true
+    },
+    {
+      "part": "announcer",
+      "role": "The text that assistive technology speaks after a change of a format"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "on",
+    "off",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "label.color": "color.role.fg-2",
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "box.fill": "color.role.surface",
+    "box.border": "color.role.field-line",
+    "box.radius": "radius.md",
+    "box.focus.border": "color.role.ring",
+    "box.focus.ring": "color.role.accent-soft",
+    "box.focus.ring.width": "focus.field-ring-width",
+    "box.error.border": "color.role.danger",
+    "box.error.ring": "color.role.danger-soft",
+    "toolbar.line": "color.role.line-subtle",
+    "separator.color": "color.role.line",
+    "button.size": "size.control-md",
+    "button.radius": "radius.sm",
+    "button.icon": "size.icon",
+    "button.color": "color.role.fg-2",
+    "button.fill.hover": "color.role.hover",
+    "button.color.hover": "color.role.fg-strong",
+    "button.fill.pressed": "color.role.pressed",
+    "button.fill.on": "color.role.selected",
+    "button.color.on": "color.role.fg-strong",
+    "button.opacity.disabled": "opacity.disabled",
+    "text.size": "font-size.prose",
+    "text.color": "color.role.fg",
+    "selection.fill": "color.role.accent-soft",
+    "placeholder.color": "color.role.fg-muted",
+    "footer.line": "color.role.line-subtle",
+    "footer.size": "font-size.caption",
+    "footer.color": "color.role.fg-muted",
+    "count.color.over": "color.role.danger-text",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.color": "color.role.danger-text",
+    "selection-menu.fill": "color.role.raised",
+    "selection-menu.shadow": "shadow.overlay",
+    "selection-menu.wait": "duration.fast",
+    "selection-menu.scale": "scale.menu-in",
+    "open.duration": "duration.fast",
+    "open.easing": "easing.out",
+    "close.duration": "duration.press",
+    "close.easing": "easing.in",
+    "screen.breakpoint": "breakpoint.tablet",
+    "screen.fill": "color.role.bg",
+    "screen.header.line": "color.role.line-subtle",
+    "screen.title.size": "font-size.title-3",
+    "screen.title.weight": "font-weight.strong",
+    "screen.title.color": "color.role.fg-strong",
+    "screen.action.size": "font-size.body",
+    "cancel.color": "color.role.fg-2",
+    "done.color": "color.role.accent-text",
+    "done.weight": "font-weight.strong",
+    "keyboard-toolbar.fill": "color.role.raised",
+    "keyboard-toolbar.line": "color.role.line",
+    "keyboard-toolbar.button.radius": "radius.md",
+    "keyboard-toolbar.button.color": "color.role.fg",
+    "disabled.opacity": "opacity.disabled",
+    "disabled.fill": "color.role.bg",
+    "color.duration": "duration.fast",
+    "color.easing": "easing.standard"
+  },
+  "geometry": {
+    "box.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "label.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.icon-gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "toolbar.padding": {
+      "value": 4,
+      "unit": "px"
+    },
+    "toolbar.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "toolbar.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "separator.width": {
+      "value": 1,
+      "unit": "px"
+    },
+    "separator.height": {
+      "value": 20,
+      "unit": "px"
+    },
+    "separator.margin": {
+      "value": 4,
+      "unit": "px"
+    },
+    "text.padding-top": {
+      "value": 14,
+      "unit": "px"
+    },
+    "text.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "text.padding-bottom": {
+      "value": 16,
+      "unit": "px"
+    },
+    "text.min-height": {
+      "value": 96,
+      "unit": "px"
+    },
+    "text.max-height": {
+      "value": 480,
+      "unit": "px"
+    },
+    "footer.padding-block": {
+      "value": 8,
+      "unit": "px"
+    },
+    "footer.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "footer.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "footer.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "selection-menu.padding": {
+      "value": 4,
+      "unit": "px"
+    },
+    "selection-menu.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "selection-menu.radius": {
+      "value": 10,
+      "unit": "px"
+    },
+    "selection-menu.offset": {
+      "value": 8,
+      "unit": "px"
+    },
+    "selection-menu.travel": {
+      "value": 4,
+      "unit": "px"
+    },
+    "header.height": {
+      "value": 52,
+      "unit": "px"
+    },
+    "header.padding": {
+      "value": 6,
+      "unit": "px"
+    },
+    "action.padding": {
+      "value": 10,
+      "unit": "px"
+    },
+    "action.radius": {
+      "value": 10,
+      "unit": "px"
+    },
+    "screen-text.padding-top": {
+      "value": 16,
+      "unit": "px"
+    },
+    "screen-text.padding-inline": {
+      "value": 20,
+      "unit": "px"
+    },
+    "screen-text.padding-bottom": {
+      "value": 20,
+      "unit": "px"
+    },
+    "screen-footer.gap": {
+      "value": 20,
+      "unit": "px"
+    },
+    "keyboard-toolbar.height": {
+      "value": 52,
+      "unit": "px"
+    },
+    "keyboard-toolbar.padding": {
+      "value": 6,
+      "unit": "px"
+    },
+    "keyboard-separator.height": {
+      "value": 24,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "select",
+      "variants": [
+        "on",
+        "off"
+      ],
+      "when": "When a press on a button of the toolbar or of the selection menu sets or removes a format"
+    },
+    {
+      "moment": "press",
+      "when": "At a press on undo or redo"
+    },
+    {
+      "moment": "open",
+      "when": "When the full-screen editor opens"
+    },
+    {
+      "moment": "close",
+      "when": "When the full-screen editor closes"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows. Never while the user types"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "rich-text-editor/formats",
+      "level": "MUST",
+      "text": "The editor has eight formats and no others: bold, italic, strikethrough, inline code, bulleted list, numbered list, quote, and code block. Each format has a button, a keyboard shortcut, and marks to type."
+    },
+    {
+      "id": "rich-text-editor/markdown",
+      "level": "MUST",
+      "text": "The value is Markdown with only the eight formats. The editor shows a saved text and saves it again with no change in its meaning."
+    },
+    {
+      "id": "rich-text-editor/look",
+      "level": "MUST",
+      "text": "The text in the editor has the look of the component prose. Thus the user sees the text as the reader sees it."
+    },
+    {
+      "id": "rich-text-editor/allowlist",
+      "level": "MUST",
+      "text": "Only the eight formats go into the text, from each source: the keyboard, the clipboard, a drop, an input method, and a value of the app. All other formats become plain text."
+    },
+    {
+      "id": "rich-text-editor/paste",
+      "level": "MUST",
+      "text": "The formats that the editor knows stay in a pasted text. A heading becomes a paragraph, a link becomes its text, and each row of a table becomes a paragraph. Marks in a plain text stay as text."
+    },
+    {
+      "id": "rich-text-editor/no-image",
+      "level": "NEVER",
+      "text": "An image, a file, or active content from the clipboard or from a drop goes into the text, or the editor loads it."
+    },
+    {
+      "id": "rich-text-editor/inline-code",
+      "level": "MUST",
+      "text": "Inline code takes no other text format. When the full selection is inline code, the three other text formats are not available."
+    },
+    {
+      "id": "rich-text-editor/code-block",
+      "level": "MUST",
+      "text": "In a code block, the four text formats are not available, and typed marks stay as text. Enter makes a new line. Enter after two empty lines at the end goes out of the block."
+    },
+    {
+      "id": "rich-text-editor/list-levels",
+      "level": "MUST",
+      "text": "A list has two levels or less. In a list, Tab makes the item an item of the second level, and Shift and Tab bring it back. The marks of a list at the start of an item do the same, for a device with no Tab key."
+    },
+    {
+      "id": "rich-text-editor/typing",
+      "level": "MUST",
+      "text": "Typed marks make a format, and the marks go away: ** or __ for bold, * or _ for italic, ~~ for strikethrough, ` for inline code, - or * and a space for a bulleted list, 1. and a space for a numbered list, > and a space for a quote, and ``` and Enter for a code block."
+    },
+    {
+      "id": "rich-text-editor/keys",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The shortcuts are Command on Apple devices, and Control on all others, with B for bold, I for italic, E for inline code, Shift and S for strikethrough, Shift and 8 for a bulleted list, Shift and 7 for a numbered list, Shift and B for a quote, and Option or Alt and C for a code block."
+    },
+    {
+      "id": "rich-text-editor/history",
+      "level": "MUST",
+      "text": "Undo and redo keep the last 50 changes. A typed format is one change: one undo brings back the marks."
+    },
+    {
+      "id": "rich-text-editor/name",
+      "level": "MUST",
+      "text": "The label shows above the box at all times and is the name of the text box. A press on the label moves the focus to the text. Assistive technology reads the text box as a text box with more than one line, with the help text or the error as its description. The text box of the full-screen editor has the same description."
+    },
+    {
+      "id": "rich-text-editor/toolbar",
+      "level": "MUST",
+      "text": "The toolbar is at the top of the box and stays in view while the text scrolls. It has three groups: the history, the text formats, and the block formats. A line of 1 px divides the groups."
+    },
+    {
+      "id": "rich-text-editor/toolbar-keys",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "The toolbar has a name. Tab goes into it one time, and the arrow keys move between its buttons. After a press on a button, the focus goes back to the text, and the selection stays."
+    },
+    {
+      "id": "rich-text-editor/toolbar-state",
+      "level": "MUST",
+      "text": "Each button of a format shows if the selection has the format: the selected fill, the strong text color, and the state for assistive technology."
+    },
+    {
+      "id": "rich-text-editor/not-available",
+      "level": "MUST",
+      "text": "A button that is not available has the disabled opacity. It stays in the sequence of the arrow keys, and a press does nothing."
+    },
+    {
+      "id": "rich-text-editor/overflow",
+      "level": "MUST",
+      "text": "When the toolbar is too narrow for its three groups, the history group goes into a More menu. When it is still too narrow, the toolbar scrolls horizontally, and the button with the focus is in view."
+    },
+    {
+      "id": "rich-text-editor/tooltip",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "With a pointer, the tooltip of each button gives its name and its key. On a touch device, the name gives the format only."
+    },
+    {
+      "id": "rich-text-editor/target",
+      "level": "MUST",
+      "text": "A button is 32 px in the pointer density and 44 px in the touch density."
+    },
+    {
+      "id": "rich-text-editor/selection-menu",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "With a mouse or a trackpad, a menu with the four text formats shows in the center above the selection, or below it if there is no space above. It shows 150 ms after the selection stops changing."
+    },
+    {
+      "id": "rich-text-editor/selection-menu-close",
+      "level": "MUST",
+      "text": "The selection menu goes away when the user types, scrolls, or presses Escape, and when the selection or the focus goes away."
+    },
+    {
+      "id": "rich-text-editor/selection-menu-touch",
+      "level": "NEVER",
+      "inputs": [
+        "touch"
+      ],
+      "text": "The editor shows its selection menu for a selection by touch. The edit menu of the system shows there."
+    },
+    {
+      "id": "rich-text-editor/size",
+      "level": "MUST",
+      "text": "The text box grows with its text to a maximum of 480 px, or half of the screen on a touch device. Then it scrolls."
+    },
+    {
+      "id": "rich-text-editor/keyboard-toolbar",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "classes": [
+        "tablet"
+      ],
+      "text": "On a tablet, the toolbar is above the on-screen keyboard while the user writes. With a hardware keyboard, it is at the top of the box. When the user moves the page, the toolbar stays above the keyboard. When the user zooms the page, the text does not jump."
+    },
+    {
+      "id": "rich-text-editor/screen",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "classes": [
+        "phone"
+      ],
+      "text": "At a width of less than 768 px, the field shows the text, and a tap on it opens a full-screen editor. The editor has Cancel, the label, and Done at the top, the text below, and the toolbar above the keyboard. The toolbar scrolls horizontally, and its last group is the history."
+    },
+    {
+      "id": "rich-text-editor/draft",
+      "level": "MUST",
+      "classes": [
+        "phone"
+      ],
+      "text": "The text of the full-screen editor is a draft. Done gives it to the field. Cancel keeps the text of before. Escape and Back do not close the editor when the draft has a change."
+    },
+    {
+      "id": "rich-text-editor/screen-focus",
+      "level": "MUST",
+      "classes": [
+        "phone"
+      ],
+      "text": "When the full-screen editor opens, the focus goes to the text, and the keyboard opens. When it closes, the focus goes back to the field. The page behind it is not available."
+    },
+    {
+      "id": "rich-text-editor/caret",
+      "level": "MUST",
+      "text": "When the on-screen keyboard opens, the line with the caret goes into view: it is above the keyboard and above the toolbar. It stays there while the user writes. The page behind a dialog does not move."
+    },
+    {
+      "id": "rich-text-editor/layout-change",
+      "level": "MUST",
+      "text": "When the window changes its width, the text, the draft, and the focus stay."
+    },
+    {
+      "id": "rich-text-editor/escape",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Escape moves the focus from the text to the toolbar. Tab then goes past the text one time, to the next control. In a full-screen editor with no change, Escape closes the editor. Assistive technology tells with the text box what Escape does. Thus a keyboard user does not get stuck."
+    },
+    {
+      "id": "rich-text-editor/announce",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "After a change of a format, assistive technology tells the result, for example Bold on, or Bulleted list off. It waits until the current speech ends."
+    },
+    {
+      "id": "rich-text-editor/count",
+      "level": "MUST",
+      "text": "The footer gives the number of characters that the reader sees, not the marks. With a limit, it also gives the limit."
+    },
+    {
+      "id": "rich-text-editor/limit",
+      "level": "MUST",
+      "text": "When the text is longer than the limit, the count has the danger text color, assistive technology tells it one time, and the text box is not valid. The app gets this state, and its Save is not available."
+    },
+    {
+      "id": "rich-text-editor/no-cut",
+      "level": "NEVER",
+      "text": "The editor cuts a text at the limit, or stops the user from typing or pasting more."
+    },
+    {
+      "id": "rich-text-editor/error",
+      "level": "MUST",
+      "text": "The error replaces the help text, with an error icon, the danger text color, and the danger border. While the user types, a new error waits until the focus leaves the field."
+    },
+    {
+      "id": "rich-text-editor/disabled",
+      "level": "MUST",
+      "text": "A disabled field has the disabled opacity and the background fill. The user cannot change its text. The cause replaces the help text."
+    },
+    {
+      "id": "rich-text-editor/read-only",
+      "level": "MUST",
+      "text": "A field that the user can only read has no toolbar. The focus can go to its text, and the user can select and copy it."
+    },
+    {
+      "id": "rich-text-editor/form",
+      "level": "MUST",
+      "text": "A form sends the Markdown under the name of the field. A reset of the form brings back the first text and removes the history."
+    },
+    {
+      "id": "rich-text-editor/density",
+      "level": "MUST",
+      "text": "In the pointer density, the text is 14 px. In the touch density and in the full-screen editor, it is 16 px. Thus a phone does not zoom in at the focus."
+    },
+    {
+      "id": "rich-text-editor/direction",
+      "level": "MUST",
+      "text": "Each block takes the direction of its own text. In a right-to-left layout, the toolbar starts at the right, and the arrow keys follow it. Undo and redo mirror. The count keeps the direction of its language."
+    },
+    {
+      "id": "rich-text-editor/motion",
+      "level": "MUST",
+      "text": "The selection menu fades in for 150 ms from scale 0.98 and 4 px nearer to the selection, and fades out for 100 ms. The full-screen editor fades in for 150 ms. With reduced motion, the two only fade."
+    },
+    {
+      "id": "rich-text-editor/moment",
+      "level": "MUST",
+      "text": "A press on a format emits select, with the variant on or off. A press on undo or redo emits press. The full-screen editor emits open and close. The error emits error in the frame in which it shows."
+    },
+    {
+      "id": "rich-text-editor/moment-typing",
+      "level": "NEVER",
+      "text": "A key, a typed mark, a keyboard shortcut, or a change of the selection emits a moment."
+    },
+    {
+      "id": "rich-text-editor/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The editor starts a haptic or a sound directly."
+    },
+    {
+      "id": "rich-text-editor/long-text",
+      "level": "SHOULD",
+      "text": "Use the editor for a long text. A title, a caption, a user name, and a comment stay plain text."
+    },
+    {
+      "id": "rich-text-editor/server",
+      "level": "SHOULD",
+      "text": "The server keeps only the eight formats, with the same allowlist. The page shows the text with a renderer that knows only these formats."
+    },
+    {
+      "id": "rich-text-editor/tv",
+      "level": "SHOULD",
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, there is no editor. The saved text shows as text to read."
+    },
+    {
+      "id": "rich-text-editor/car",
+      "level": "SHOULD",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, there is no editor."
+    },
+    {
+      "id": "rich-text-editor/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, there is no editor. The user writes on the phone."
+    },
+    {
+      "id": "rich-text-editor/xr",
+      "level": "SHOULD",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the editor is in a window with the toolbar at the top of the box. Each button is 60 pt or more."
+    }
+  ]
+}

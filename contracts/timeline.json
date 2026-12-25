@@ -109,7 +109,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows the timeline as a list with its name, and each step as an item of the list, in the sequence of time."
+      "text": "The accessibility tree shows the timeline as a list with its name. Each step is an item of the list, in the sequence of time."
     },
     {
       "id": "timeline/state-text",
@@ -122,7 +122,12 @@
     {
       "id": "timeline/state-sign",
       "level": "MUST",
-      "text": "Color is not the only sign of the state. A completed step has a check, the current step has a dot in a ring of 2 px, and a step that is not completed has an empty ring of 1 px."
+      "text": "Color is not the only sign of the state. A completed step has a check. The current step has a dot in a ring of 2 px. A step that is not completed has an empty ring of 1 px."
+    },
+    {
+      "id": "timeline/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the marks, their rings, the dot, and the lines."
     },
     {
       "id": "timeline/one-current",
@@ -142,7 +147,7 @@
     {
       "id": "timeline/layout",
       "level": "MUST",
-      "text": "The mark is 20 px at the start side of the text, with a gap of 12 px. The date is below the label. A long text wraps, and the line becomes longer with it."
+      "text": "The mark is 20 px at the start side of the text, with a gap of 12 px. Its center is on the first line of the label, also with a larger text of the user. The date is below the label. A long text wraps, and the line becomes longer with it."
     },
     {
       "id": "timeline/style",
@@ -152,7 +157,7 @@
     {
       "id": "timeline/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the marks and the line are at the right of the text. The check does not mirror."
+      "text": "In a right-to-left layout, the marks and the line are at the right of the text. The check does not mirror. A label and a date keep the direction of their script."
     },
     {
       "id": "timeline/motion",

@@ -161,12 +161,12 @@
     {
       "id": "phone-field/international",
       "level": "MUST",
-      "text": "A typed or pasted number that starts with a plus sign selects its country, and the input keeps the national number. Some countries have the same country code: after the user moves away, the button shows the country of the digits after the code. If the app accepts only some countries, a number of a different country stays as the user typed it, and the error tells the cause."
+      "text": "A typed or pasted number that starts with a plus sign selects its country, and the input keeps the national number. A code that the user types in front of a number goes to the button when the user moves away. A number with no country, such as a satellite number, keeps its code in the input. Some countries have the same country code: after the user moves away, the button shows the country of the digits after the code. If the app accepts only some countries, a number of a different country stays as the user typed it, and the error tells the cause."
     },
     {
       "id": "phone-field/signs",
       "level": "MUST",
-      "text": "The field accepts spaces, hyphens, brackets, the national prefix (for example the 0 at the start), and the digits of the locale. It removes them from the value. It never tells the user to remove them."
+      "text": "The field accepts spaces, hyphens, brackets, the national prefix (for example the 0 at the start), the digits of the locale, and the hidden signs of a copied text. It removes them from the value. It never tells the user to remove them."
     },
     {
       "id": "phone-field/format",
@@ -179,7 +179,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The button shows the region code and the country code, never only a flag. It has the full height of the box, and a line of 1 px separates it from the input. Its accessible name has the name of the country, the code, and the action."
+      "text": "The button shows the region code and the country code, never only a flag. It has the full height of the box, and a line of 1 px separates it from the input. Its accessible name has the name of the country, the code, and the action. A key that types opens the list with that character in the search."
     },
     {
       "id": "phone-field/list",
@@ -189,7 +189,7 @@
     {
       "id": "phone-field/layer",
       "level": "MUST",
-      "text": "The country list is above the page. When the phone field is in a dialog or in a bottom sheet, the country list is above that surface. A press out of the country list then closes only the country list, and the box of the field stays available."
+      "text": "The country list is above the page. When the phone field is in a dialog or in a bottom sheet, the country list is above that surface. A press out of the country list then closes only the country list, and the box of the field stays available, also when it moves or its size changes."
     },
     {
       "id": "phone-field/search",
@@ -199,7 +199,7 @@
         "pointer",
         "touch"
       ],
-      "text": "The list has a search input, and the focus goes there when the list opens. The search finds the name, the start of the code with or without a plus sign, and the region code. When no country matches, the list tells the user what to do."
+      "text": "The list has a search input, and the focus goes there when the list opens. The search finds the name, the start of the code with or without a plus sign, the region code, and the short name of a country: GB and UK find the United Kingdom. When no country matches, the list tells the user what to do. A full name comes before a longer name: India comes before the British Indian Ocean Territory."
     },
     {
       "id": "phone-field/select",
@@ -232,7 +232,7 @@
       "inputs": [
         "touch"
       ],
-      "text": "The input opens the phone keypad and accepts the autofill of a national number. A paste is always permitted."
+      "text": "The input opens the phone keypad and accepts the autofill of a national number. An autofill of a country code selects the main country of that code. A paste is always permitted."
     },
     {
       "id": "phone-field/role",
@@ -261,7 +261,7 @@
     {
       "id": "phone-field/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the country button is at the right. The code and the number keep their left-to-right sequence."
+      "text": "In a right-to-left layout, the country button is at the right. The code and the number keep their left-to-right sequence, also in the help text and in the error."
     },
     {
       "id": "phone-field/motion",
@@ -277,6 +277,11 @@
       "id": "phone-field/no-direct-feedback",
       "level": "NEVER",
       "text": "The phone field starts a haptic or a sound directly."
+    },
+    {
+      "id": "phone-field/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the field, the edge of the country list, and the active country."
     },
     {
       "id": "phone-field/disabled",
@@ -300,12 +305,17 @@
         "keyboard",
         "pointer"
       ],
-      "text": "The country button, the input, and the country list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. When the focus goes to a different control while the list is open, the focus stays there."
+      "text": "The country button, the input, and the country list are one field. The app gets one message when the focus comes into the field, and one message when it goes out. When the focus goes to a different control while the list is open, the focus stays there. When the list starts to close, the field has the focus again. Thus the next key is for the field, also while the list fades out."
     },
     {
       "id": "phone-field/reset",
       "level": "MUST",
       "text": "A reset of the form brings the first country and the first number back, and removes the error. A reset emits no moment."
+    },
+    {
+      "id": "phone-field/early-text",
+      "level": "MUST",
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the app gets its number."
     },
     {
       "id": "phone-field/required",

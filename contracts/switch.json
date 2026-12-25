@@ -64,11 +64,13 @@
     "focus.color": "color.role.ring",
     "knob.motion": "spring.control",
     "knob.motion.reduced": "duration.slide",
-    "label.color": "color.role.fg-strong",
-    "description.color": "color.role.fg",
+    "label.color": "color.role.fg",
+    "description.color": "color.role.fg-muted",
     "error.border": "color.role.danger",
     "error.color": "color.role.danger-text",
-    "error.size": "font-size.small"
+    "error.size": "font-size.small",
+    "label.size": "font-size.body",
+    "description.size": "font-size.small"
   },
   "geometry": {
     "track.width": {
@@ -187,7 +189,12 @@
     {
       "id": "switch/disabled",
       "level": "MUST",
-      "text": "A disabled switch has the disabled opacity and does not change. Its description tells why the change is not possible."
+      "text": "A disabled switch does not change. The track and the label have the disabled opacity. The description stays readable: it tells why the change is not possible."
+    },
+    {
+      "id": "switch/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the track, the knob, and the state."
     },
     {
       "id": "switch/error",

@@ -78,6 +78,10 @@
       "value": 1,
       "unit": "px"
     },
+    "width-text": {
+      "value": 12,
+      "of": "font-size.body"
+    },
     "padding-block": {
       "value": 12,
       "unit": "px"
@@ -144,7 +148,7 @@
     {
       "id": "sidebar/bar",
       "level": "MUST",
-      "text": "The sidebar is 240 px wide, on the background fill. Only a line of 1 px in the subtle line color separates it from the content."
+      "text": "The sidebar is 240 px wide, on the background fill. With a larger text of the user, it has a width of 12 times the text size when that is more. Only a line of 1 px in the subtle line color separates it from the content."
     },
     {
       "id": "sidebar/groups",
@@ -173,7 +177,7 @@
     {
       "id": "sidebar/label-long",
       "level": "MUST",
-      "text": "A long label wraps, and the row becomes higher. The sidebar never cuts the label of a destination or of a group."
+      "text": "A long label wraps, and the row becomes higher. The space above and below the label does not change. The sidebar never cuts the label of a destination or of a group."
     },
     {
       "id": "sidebar/count",
@@ -202,7 +206,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "When the destination with the focus goes away or becomes disabled, the focus goes to the same destination, or to the current one if there is no such destination. The focus is not lost."
+      "text": "If a destination changes while it has the focus, for example because it becomes disabled, the focus stays on it. If the destination goes away, the focus goes to the current destination."
     },
     {
       "id": "sidebar/scroll",

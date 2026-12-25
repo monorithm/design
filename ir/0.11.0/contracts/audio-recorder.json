@@ -1,0 +1,283 @@
+{
+  "id": "audio-recorder",
+  "name": "Audio recorder",
+  "status": "draft",
+  "class": "L",
+  "purpose": "An audio recorder records a short sound item, for example a voice note, and gives it to the app. On a phone, the user holds the microphone. With a mouse or a keyboard, the user starts and stops the recording.",
+  "anatomy": [
+    {
+      "part": "container",
+      "role": "The row. At rest it has the microphone at the end side, and the field when there is one"
+    },
+    {
+      "part": "field",
+      "role": "A control that shares the row, for example a message field. It goes away during a recording and keeps its content",
+      "optional": true
+    },
+    {
+      "part": "microphone",
+      "role": "The control that starts the recording. In the hold form, the finger stays on it"
+    },
+    {
+      "part": "dot",
+      "role": "The sign that the microphone records",
+      "optional": true
+    },
+    {
+      "part": "time",
+      "role": "The length of the recording",
+      "optional": true
+    },
+    {
+      "part": "slide",
+      "role": "The text that tells how to cancel in the hold form. It follows the finger",
+      "optional": true
+    },
+    {
+      "part": "cancel",
+      "role": "The control that ends the recording and sends nothing",
+      "optional": true
+    },
+    {
+      "part": "send",
+      "role": "The control that ends the recording and sends it",
+      "optional": true
+    },
+    {
+      "part": "message",
+      "role": "The hint after a short hold, or the problem and the next step. With a field, it is on its own line above the row, and it has the fill in place of the container",
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "name": "hold",
+      "use": "Phones and tablets: the finger holds the microphone, a release sends, and a slide cancels."
+    },
+    {
+      "name": "toggle",
+      "use": "A mouse, a trackpad, a keyboard, and assistive technology: one press starts, and two controls end the recording."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "loading",
+    "on",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "container.fill": "color.role.raised",
+    "container.error.fill": "color.role.danger-soft",
+    "container.toggle.radius": "radius.lg",
+    "microphone.fill": "color.role.primary",
+    "microphone.fill.hover": "color.role.primary-hover",
+    "microphone.color": "color.role.primary-fg",
+    "microphone.radius": "radius.full",
+    "microphone.press": "scale.press-icon",
+    "microphone.on.fill": "color.role.danger",
+    "microphone.on.color": "color.media.fg",
+    "microphone.on.ring": "color.role.danger-soft",
+    "dot.fill": "color.role.danger",
+    "dot.radius": "radius.full",
+    "time.color": "color.role.fg-strong",
+    "time.size": "font-size.code",
+    "time.family": "font-family.code",
+    "slide.color": "color.role.fg-muted",
+    "slide.armed.color": "color.role.danger-text",
+    "slide.size": "font-size.small",
+    "message.color": "color.role.fg-muted",
+    "message.error.color": "color.role.danger-text",
+    "message.size": "font-size.small",
+    "message.radius": "radius.md",
+    "message.hint.time": "duration.toast",
+    "recording.min": "duration.record-min",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "container.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "container.padding-start": {
+      "value": 14,
+      "unit": "px"
+    },
+    "container.hold.radius": {
+      "value": 24,
+      "unit": "px"
+    },
+    "container.hold.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "container.toggle.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "microphone.size": {
+      "value": 52,
+      "unit": "px"
+    },
+    "microphone.icon": {
+      "value": 22,
+      "unit": "px"
+    },
+    "microphone.ring": {
+      "value": 6,
+      "unit": "px"
+    },
+    "dot.size": {
+      "value": 10,
+      "unit": "px"
+    },
+    "slide.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "slide.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "slide.cancel-distance": {
+      "value": 96,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At a press on the microphone"
+    },
+    {
+      "moment": "threshold",
+      "variants": [
+        "on",
+        "off"
+      ],
+      "when": "On when a slide gets to the point where a release cancels. Off when the finger goes back"
+    },
+    {
+      "moment": "send",
+      "when": "When the recording goes to the app"
+    },
+    {
+      "moment": "error",
+      "when": "When the recording cannot start, or when it fails"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "audio-recorder/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The recorder is a group with a name. The microphone has the name of its action: Record audio. While the microphone records, the dot has the text Recording."
+    },
+    {
+      "id": "audio-recorder/permission",
+      "level": "MUST",
+      "text": "The recorder asks for the microphone only after the user starts a recording. A release before the answer cancels, and no recording starts after it."
+    },
+    {
+      "id": "audio-recorder/microphone-off",
+      "level": "MUST",
+      "text": "The microphone goes off after a recording, after a cancel, after a failure, and when the recorder leaves the screen."
+    },
+    {
+      "id": "audio-recorder/hold",
+      "level": "MUST",
+      "inputs": [
+        "touch",
+        "pointer"
+      ],
+      "text": "In the hold form, the recording continues while the finger is on the microphone. A release sends it."
+    },
+    {
+      "id": "audio-recorder/slide-cancel",
+      "level": "MUST",
+      "inputs": [
+        "touch",
+        "pointer"
+      ],
+      "text": "In the hold form, a slide toward the start side cancels: to the left in left-to-right, and to the right in right-to-left. After 96 px, the text tells that a release cancels. When the finger goes back, a release sends again."
+    },
+    {
+      "id": "audio-recorder/short",
+      "level": "MUST",
+      "text": "A hold of less than 500 ms sends nothing, and a text tells how to record. In this time, Stop and send ignores a press. Thus a double press does not stop the recording."
+    },
+    {
+      "id": "audio-recorder/toggle",
+      "level": "MUST",
+      "text": "In the toggle form, a press on the microphone starts the recording. Stop and send ends it and sends it. Cancel ends it and sends nothing."
+    },
+    {
+      "id": "audio-recorder/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader",
+        "switch-access",
+        "voice"
+      ],
+      "text": "Each form operates with Space and Enter. A start with the keyboard or with assistive technology shows Cancel and Stop and send, because not each user can hold. The focus goes to Stop and send, and at the end it goes back to the microphone. Escape cancels."
+    },
+    {
+      "id": "audio-recorder/interrupted",
+      "level": "MUST",
+      "text": "When the system takes the touch away, the recording is not sent and is not lost. Cancel and Stop and send show, and the user decides."
+    },
+    {
+      "id": "audio-recorder/limit",
+      "level": "MUST",
+      "text": "At the maximum length, or when the microphone goes off, the recording stops, and a text tells it. The recording goes out only after a release or a press on Stop and send."
+    },
+    {
+      "id": "audio-recorder/error",
+      "level": "MUST",
+      "text": "When a recording cannot start or fails, a text gives the problem and the next step. The microphone stays, thus the user can try again. With a field in the row, the text is on its own line above the row: the field and the microphone keep their size and their position in the row."
+    },
+    {
+      "id": "audio-recorder/playback",
+      "level": "MUST",
+      "text": "When a recording starts, the sound item that plays stops."
+    },
+    {
+      "id": "audio-recorder/time",
+      "level": "MUST",
+      "text": "The time shows the length of the recording from the start of the sound. The digits have the same width. A screen reader does not tell each change."
+    },
+    {
+      "id": "audio-recorder/density",
+      "level": "MUST",
+      "text": "The microphone is 52 px in the hold form. Each target is 24 px or more for pointer, and 44 px or more for touch. When the time and the controls fit on one line, the start of a recording does not change the height of the recorder or the position of the microphone. In a smaller space, the controls go below the time."
+    },
+    {
+      "id": "audio-recorder/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the microphone and of the recording, and the sign that the microphone records."
+    },
+    {
+      "id": "audio-recorder/motion",
+      "level": "MUST",
+      "text": "The text of the slide follows the finger 1 : 1, also with reduced motion. With reduced motion, a press does not scale the microphone."
+    },
+    {
+      "id": "audio-recorder/moment",
+      "level": "MUST",
+      "text": "The recorder emits press at a press on the microphone, threshold at the point where a release cancels, send when a recording goes out, and error at a failure. It never starts a haptic or a sound directly."
+    }
+  ]
+}

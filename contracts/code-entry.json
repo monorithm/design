@@ -208,12 +208,12 @@
     {
       "id": "code-entry/send-once",
       "level": "MUST",
-      "text": "The component gives each code to the app one time. It does not give the code again until the app gives its result."
+      "text": "The component gives each code to the app one time. It does not give the code again until the app gives its result. If the user changes the code during this time and it is full, the app gets it after a result that is not correct. Then no error shows for the code before it."
     },
     {
       "id": "code-entry/result",
       "level": "MUST",
-      "text": "The app examines the code and gives the result: correct or not correct. The component does not examine the code."
+      "text": "The app examines the code and gives the result: correct, not correct, or no result. The component does not examine the code."
     },
     {
       "id": "code-entry/target",

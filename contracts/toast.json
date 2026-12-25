@@ -299,7 +299,7 @@
         "laptop",
         "desktop"
       ],
-      "text": "On the web, on a laptop, and on a desktop, the toasts are at the bottom right corner of the window. They are 16 px from the bottom edge and from the right edge. In a window less than 768 px wide, they are 16 px above the tab bar."
+      "text": "On the web, on a laptop, and on a desktop, the toasts are at the bottom right corner of the window. They are 16 px from the bottom edge and from the right edge. While a side sheet is open, they are 16 px from the sheet, and they cover no control of it. In a window less than 768 px wide, they are 16 px above the tab bar."
     },
     {
       "id": "toast/position-phone",
@@ -481,6 +481,11 @@
         "pointer"
       ],
       "text": "Only a device with hover shows the hover state. At hover, the action gets the selected fill and a border in the strong line color. The close button gets the selected fill."
+    },
+    {
+      "id": "toast/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of the toast."
     },
     {
       "id": "toast/press",

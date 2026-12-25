@@ -292,6 +292,32 @@
         "$value": "{color.neutral.700}",
         "$description": "The remaining items of a chart. It comes last"
       }
+    },
+    "contrast": {
+      "fg-2": {
+        "$value": "{color.neutral.175}",
+        "$description": "Secondary text, when the user asks the system for more contrast"
+      },
+      "fg-muted": {
+        "$value": "{color.neutral.250}",
+        "$description": "Muted text, when the user asks the system for more contrast"
+      },
+      "line-subtle": {
+        "$value": "{color.neutral.725}",
+        "$description": "The line between two rows, when the user asks the system for more contrast"
+      },
+      "line": {
+        "$value": "{color.neutral.500}",
+        "$description": "Card rings and button borders, when the user asks the system for more contrast"
+      },
+      "line-strong": {
+        "$value": "{color.neutral.450}",
+        "$description": "A stronger border, when the user asks the system for more contrast"
+      },
+      "field-line": {
+        "$value": "{color.neutral.400}",
+        "$description": "The borders of inputs, checkboxes, and radio buttons, when the user asks the system for more contrast"
+      }
     }
   },
   "shadow": {

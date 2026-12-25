@@ -279,7 +279,7 @@
     {
       "id": "command-menu/focus",
       "level": "MUST",
-      "text": "When the menu opens, the focus goes to the input. It stays in the input while the user moves through the commands. When the menu closes, the focus goes back to the place it came from, before the app does the command. Thus a command can move the focus or open a dialog."
+      "text": "When the menu opens, the focus goes to the input. It stays in the input while the user moves through the commands. When the menu closes, the focus goes back to the place it came from, before the app does the command. Thus a command can move the focus or open a dialog. If this place is not there any more, the trigger gets the focus, or the nearest item of the page if there is no trigger."
     },
     {
       "id": "command-menu/keyboard",
@@ -287,7 +287,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "The down arrow and the up arrow move the active command, and they continue at the other end of the list. Enter does the active command. One command is always active, if a command matches."
+      "text": "The down arrow and the up arrow move the active command, and they continue at the other end of the list. Enter does the active command. One command is always active, if a command matches. After a change of the query, the first command is active, also when the answer of a server comes later. When the commands change for a different cause, the active command stays the same command, and it stays in view. If it goes away, the first command is active."
     },
     {
       "id": "command-menu/escape",
@@ -367,12 +367,12 @@
     {
       "id": "command-menu/active",
       "level": "MUST",
-      "text": "The active command has the selected fill and a line of 1 px, because color is not the only sign. Its detail has the secondary text color, for a contrast of 4.5:1 on the fill. A command at hover becomes the active command."
+      "text": "The active command has the selected fill and a line of 1 px, because color is not the only sign. The detail of an active or a pressed command has the secondary text color, for a contrast of 4.5:1 on the fill. A command at hover becomes the active command."
     },
     {
       "id": "command-menu/end",
       "level": "MUST",
-      "text": "A command can show a detail or a key at the end side. A long label goes to a second line. It does not truncate. A long detail also goes to more lines, and it takes 40 % of the row at most. Thus the label stays readable."
+      "text": "A command can show a detail or a key at the end side. A long label goes to a second line. It does not truncate. A long detail also goes to more lines, and it takes 40 % of the row at most. Thus the label stays readable. In a window less than 768 px wide, a command with a detail does not show its key."
     },
     {
       "id": "command-menu/density",
@@ -390,7 +390,7 @@
       "classes": [
         "phone"
       ],
-      "text": "In a window less than 768 px wide, the menu fills the window. The last command stays above the keyboard of the screen. Back closes the menu."
+      "text": "In a window less than 768 px wide, the menu fills the window, also behind the keyboard of the screen. The last command stays above the keyboard. Each Back closes the menu, or it goes to the app if the app keeps the menu open."
     },
     {
       "id": "command-menu/direction",

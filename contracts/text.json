@@ -133,6 +133,11 @@
       "text": "Only the Latin script has the letter spacing: each other script has 0. The line height of body is 20 px for pointer and 22 px for touch in Latin, Cyrillic, and Greek. It is 24 and 28 in Arabic, Devanagari, Bengali, and Thai, 22 and 24 in Hebrew, and 22 and 26 in Chinese, Japanese, and Korean. The other styles grow in the same way. The fonts are Inter, the Noto Sans font of the script, and the font of the system. The language tag of the text selects the script, also for a part in a different language."
     },
     {
+      "id": "text/user-size",
+      "level": "MUST",
+      "text": "Each text follows the text size that the user sets in the system or in the browser. A title grows by 60% of the change, and it is never smaller than the body text. The label of a bar with a fixed place, for example the tab bar, stops at 130%. At 200%, no text is cut, and a control is as high as its text or higher."
+    },
+    {
       "id": "text/weight",
       "level": "MUST",
       "text": "The display size, the titles, and body-strong have the strong weight. Body, small, and caption have the regular weight. One name or one value in a text can have the strong weight."
@@ -160,7 +165,12 @@
     {
       "id": "text/lines",
       "level": "MUST",
-      "text": "A long word goes to the next line, and it does not make the page wider. A text can have a limit of lines: then it ends with an ellipsis, and assistive technology reads all of it."
+      "text": "A text is not wider than its box, and a word that is longer than its line continues on the next line. A text can have a limit of lines: then it ends with an ellipsis, and assistive technology reads all of it. While a link in the text has keyboard focus, all the lines show."
+    },
+    {
+      "id": "text/web-row",
+      "level": "MUST",
+      "text": "On the web, a row, a grid, or a table does not divide a short word or a price: a text is not narrower than its longest word. When the text can contain a very long word, for example an address, the app lets the text become narrower. A text with a limit of lines can become narrower in a row, and it ends with an ellipsis."
     },
     {
       "id": "text/direction",
@@ -179,7 +189,7 @@
         "pointer",
         "touch"
       ],
-      "text": "A link alone on its line is a target of the minimum size of the density or more, on each axis. A link in a text has the height of its line, and it does not change the line height."
+      "text": "A link alone on its line is a target of the minimum size of the density or more, on each axis. A link in a text does not change the line height."
     },
     {
       "id": "text/focus",

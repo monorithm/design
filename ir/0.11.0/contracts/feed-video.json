@@ -1,0 +1,321 @@
+{
+  "id": "feed-video",
+  "name": "Feed video",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A feed video is one post of a vertical feed. The feed shows one post at a time, and its video starts without sound when it comes into view.",
+  "anatomy": [
+    {
+      "part": "feed",
+      "role": "The list of the posts. One post fills the height of the feed",
+      "optional": true
+    },
+    {
+      "part": "picture",
+      "role": "The video or its poster. The complete picture is the control that plays and pauses"
+    },
+    {
+      "part": "center",
+      "role": "The play icon when the video does not play, with the length before the first play. The spinner shows in the same place",
+      "optional": true
+    },
+    {
+      "part": "heading",
+      "role": "The name of the feed, at the top",
+      "optional": true
+    },
+    {
+      "part": "sound",
+      "role": "The control that turns the sound on or off, at the top"
+    },
+    {
+      "part": "information",
+      "role": "The author, the text, and the links of the post, at the bottom",
+      "optional": true
+    },
+    {
+      "part": "actions",
+      "role": "The actions of the post, each with its number, for example Save and Comments",
+      "optional": true
+    },
+    {
+      "part": "progress",
+      "role": "A line at the bottom edge that shows the time"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "selected",
+    "loading",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At a press that plays or pauses the video"
+    },
+    {
+      "moment": "toggle",
+      "when": "When the user turns the sound on or off, or presses an action that has two states"
+    }
+  ],
+  "tokens": {
+    "picture.fill": "color.media.ground",
+    "picture.ratio": "ratio.story",
+    "picture.ratio.square": "ratio.square",
+    "picture.ratio.portrait": "ratio.portrait",
+    "picture.ratio.wide": "ratio.wide",
+    "picture.radius": "radius.lg",
+    "center.fill": "color.media.scrim",
+    "center.icon.color": "color.media.fg",
+    "center.radius": "radius.full",
+    "length.fill": "color.media.scrim",
+    "length.color": "color.media.fg",
+    "length.size": "font-size.micro",
+    "top.shade": "color.media.scrim",
+    "information.shade": "color.media.shade",
+    "actions.shade": "color.media.scrim",
+    "heading.color": "color.media.fg",
+    "heading.size": "font-size.body",
+    "sound.icon.color": "color.media.fg",
+    "sound.fill.hover": "color.media.hover",
+    "sound.target": "size.target-min",
+    "information.color": "color.media.fg",
+    "information.size": "font-size.small",
+    "action.icon.color": "color.media.fg",
+    "action.icon.color.wide": "color.role.fg",
+    "action.count.size": "font-size.micro",
+    "action.fill.hover": "color.media.hover",
+    "action.fill.hover.wide": "color.role.hover",
+    "progress.track": "color.media.track",
+    "progress.fill": "color.media.fg",
+    "failure.fill": "color.media.shade",
+    "failure.size": "font-size.caption",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.media.fg"
+  },
+  "geometry": {
+    "center.size": {
+      "value": 64,
+      "unit": "px"
+    },
+    "center.icon": {
+      "value": 32,
+      "unit": "px"
+    },
+    "center.spinner": {
+      "value": 24,
+      "unit": "px"
+    },
+    "center.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "length.height": {
+      "value": 22,
+      "unit": "px"
+    },
+    "length.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "control.size": {
+      "value": 44,
+      "unit": "px"
+    },
+    "sound.icon": {
+      "value": 22,
+      "unit": "px"
+    },
+    "action.icon": {
+      "value": 26,
+      "unit": "px"
+    },
+    "action.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "action.count-overlap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "top.offset": {
+      "value": 10,
+      "unit": "px"
+    },
+    "top.padding-start": {
+      "value": 14,
+      "unit": "px"
+    },
+    "top.padding-end": {
+      "value": 4,
+      "unit": "px"
+    },
+    "top.fade": {
+      "value": 72,
+      "unit": "px"
+    },
+    "information.padding-start": {
+      "value": 14,
+      "unit": "px"
+    },
+    "information.padding-end": {
+      "value": 64,
+      "unit": "px"
+    },
+    "information.offset": {
+      "value": 20,
+      "unit": "px"
+    },
+    "information.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "information.fade": {
+      "value": 64,
+      "unit": "px"
+    },
+    "actions.inset": {
+      "value": 6,
+      "unit": "px"
+    },
+    "actions.offset": {
+      "value": 96,
+      "unit": "px"
+    },
+    "actions.fade": {
+      "value": 16,
+      "unit": "px"
+    },
+    "actions.gap-wide": {
+      "value": 12,
+      "unit": "px"
+    },
+    "progress.height": {
+      "value": 2,
+      "unit": "px"
+    },
+    "actions.blur": {
+      "value": 8,
+      "unit": "px"
+    },
+    "top.padding-bottom": {
+      "value": 61,
+      "unit": "px"
+    }
+  },
+  "clauses": [
+    {
+      "id": "feed-video/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The feed has the role feed and a name. Each post is an article with the name of its video. The picture is one button with the name of its action, play or pause. The control of the sound and each action have a name."
+    },
+    {
+      "id": "feed-video/start",
+      "level": "MUST",
+      "text": "The video starts without sound when 60% of it or more is in view. One video of the page starts at a time: the video with the largest part in view."
+    },
+    {
+      "id": "feed-video/stop",
+      "level": "MUST",
+      "text": "The video stops when it goes out of view, or when the page is not visible. When it comes back into view, it continues from the same time, also when the user paused it before."
+    },
+    {
+      "id": "feed-video/no-sound",
+      "level": "NEVER",
+      "text": "A video starts with sound before the user turned the sound on."
+    },
+    {
+      "id": "feed-video/quiet",
+      "level": "MUST",
+      "inputs": [
+        "touch",
+        "pointer",
+        "keyboard"
+      ],
+      "text": "With reduced motion or the data saver, the video does not start. The post shows the poster, the play icon, and the length, and with the data saver a label. In a low picture, the length does not show where the information is, but assistive technology still tells it. The browser does not load the video before the press. A press plays this video only."
+    },
+    {
+      "id": "feed-video/press",
+      "level": "MUST",
+      "inputs": [
+        "touch",
+        "pointer",
+        "keyboard"
+      ],
+      "text": "A press on the picture pauses the video, and a second press plays it. Space and Enter do the same. While the user holds the video, the play icon shows at the center."
+    },
+    {
+      "id": "feed-video/sound",
+      "level": "MUST",
+      "text": "The option of the sound stays for the session: each video after it starts with the same option. When the browser does not permit the sound, the video plays without sound, and the control shows that the sound is off."
+    },
+    {
+      "id": "feed-video/progress",
+      "level": "MUST",
+      "text": "The video starts again at its end. A line of 2 px at the bottom edge shows the time. The line is not a control. It starts at the left in each language."
+    },
+    {
+      "id": "feed-video/scrim",
+      "level": "MUST",
+      "text": "A dark scrim is behind the text and behind the controls on the picture. Their contrast is 4.5:1 or more on a white picture."
+    },
+    {
+      "id": "feed-video/layout",
+      "level": "MUST",
+      "text": "In a window less than 768 px wide, the picture goes from edge to edge with no radius, and the actions are on the picture. A video that is not 9:16 shows complete there. In a wider window, the picture is one column at the center with the ratio of the video and the large radius, and the actions are next to it, at the end side. With no feed, a picture of 1:1 or 16:9 is too low for the actions. Thus the actions are next to it in each window. The ratio is 1:1, 4:5, 9:16, or 16:9. The information ends below the top row. Longer information scrolls, also with the arrow keys, and a press on its text is a press on the picture."
+    },
+    {
+      "id": "feed-video/waiting",
+      "level": "MUST",
+      "text": "While the video waits for data, the poster or the last picture stays, and the spinner shows at the center."
+    },
+    {
+      "id": "feed-video/failed",
+      "level": "MUST",
+      "text": "When the video cannot play, the post shows the problem and Try again at the same size. The other posts continue."
+    },
+    {
+      "id": "feed-video/feed",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "text": "The feed shows one post at a time, and a scroll stops at a post. Only the post in view and the post on each side of it load. The up and down arrow keys go to the previous post and to the next post. If the focus was on a post, it goes to the new post. The keys do not operate in a text field, in a control that uses them, or in long information."
+    },
+    {
+      "id": "feed-video/target",
+      "level": "MUST",
+      "text": "The control of the sound and each action are 44 px or more in the two densities. The number of an action is a part of its target. The complete picture is the target of play and pause."
+    },
+    {
+      "id": "feed-video/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, the parts on the picture keep their colors, because the theme of the system does not change a picture. The actions next to the picture and the message of a video that failed have system colors."
+    },
+    {
+      "id": "feed-video/motion",
+      "level": "MUST",
+      "text": "When the icon of a control changes, the old icon fades out, and the new icon fades in and grows from 0.8 in 150 ms. Only the filled icon of Save grows from 0 with spring-pop, and it goes out in 100 ms. With reduced motion, the icons only fade, in 100 ms, an arrow key shows the new post immediately, and a press does not scale a control."
+    },
+    {
+      "id": "feed-video/moment",
+      "level": "MUST",
+      "text": "Play and pause from a press emit the moment press, and the control of the sound emits the moment toggle with on or off. An action with two states, for example Save, also emits toggle. A start or a stop from a scroll emits nothing. The component never starts a haptic or a signal sound directly."
+    }
+  ]
+}

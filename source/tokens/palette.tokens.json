@@ -231,6 +231,58 @@
           "alpha": 1,
           "hex": "#0a0a0a"
         }
+      },
+      "175": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8118,
+            0.8118,
+            0.8118
+          ],
+          "alpha": 1,
+          "hex": "#cfcfcf"
+        },
+        "$description": "The secondary text of the dark theme, with more contrast"
+      },
+      "250": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7412,
+            0.7412,
+            0.7412
+          ],
+          "alpha": 1,
+          "hex": "#bdbdbd"
+        },
+        "$description": "The muted text of the dark theme, with more contrast"
+      },
+      "650": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3098,
+            0.3098,
+            0.3098
+          ],
+          "alpha": 1,
+          "hex": "#4f4f4f"
+        },
+        "$description": "The muted text of the light theme, with more contrast"
+      },
+      "725": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2275,
+            0.2275,
+            0.2275
+          ],
+          "alpha": 1,
+          "hex": "#3a3a3a"
+        },
+        "$description": "A line of the dark theme and the secondary text of the light theme, with more contrast"
       }
     },
     "blue": {

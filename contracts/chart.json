@@ -143,7 +143,7 @@
     "legend.color": "color.role.fg-2",
     "legend.size": "font-size.caption",
     "guide.color": "color.role.fg-muted",
-    "goal.color": "color.role.fg-2",
+    "goal.color": "color.role.fg-muted",
     "goal.text": "color.role.fg",
     "share.radius": "radius.xs",
     "share.name": "color.role.fg",
@@ -162,7 +162,7 @@
     "table.head": "color.role.fg-muted",
     "table.line": "color.role.line-subtle",
     "table.selected": "color.role.accent-soft",
-    "message.color": "color.role.fg-strong",
+    "message.color": "color.role.fg-muted",
     "message.error": "color.role.danger-text",
     "message.duration": "duration.fast",
     "point.target": "size.target-min",
@@ -358,12 +358,12 @@
     {
       "id": "chart/summary",
       "level": "MUST",
-      "text": "One to three sentences above the chart tell the trend, the highest value, and the lowest value. The summary gives the most important fact with no marks."
+      "text": "One to three sentences above the chart tell the trend, the highest value, and the lowest value. The summary gives the most important fact with no marks. With a goal, one more sentence tells it."
     },
     {
       "id": "chart/table",
       "level": "MUST",
-      "text": "The user can change between the chart and a table. The table has the same data in the same order, and each value of the chart is in it. When the app gives no number of digits, a value has two digits more than its axis needs. Thus a small value does not read as zero. The choice stays when the data changes."
+      "text": "The user can change between the chart and a table. The table has the same data in the same order, and each value of the chart is in it. When the app gives no number of digits, a value has two digits more than its axis needs. It never has fewer digits than usual for its format. Thus a small value does not read as zero. The choice stays when the data changes."
     },
     {
       "id": "chart/point-name",
@@ -388,7 +388,7 @@
         "keyboard",
         "switch-access"
       ],
-      "text": "The point with the focus has the focus ring of the language: 2 px in the ring color, 2 px from the mark. Its marker also becomes larger, from 10 px to 14 px. A bar becomes 2 px larger at each side."
+      "text": "The point with the focus has the focus ring of the language: 2 px in the ring color, 2 px from the mark. Its marker also becomes larger, from 10 px to 14 px. A bar becomes 2 px larger at each side. When the width of the chart changes, the point with the focus stays in view."
     },
     {
       "id": "chart/focus-stays",
@@ -412,7 +412,7 @@
         "touch",
         "keyboard"
       ],
-      "text": "Hover, a tap, a scrub, and the keyboard focus show the same value label. It tells the series, the category, and the value. On a time axis, it also tells the change from the previous value. Escape hides it. It stays inside the frame."
+      "text": "Hover, a tap, a scrub, and the keyboard focus show the same value label. It tells the series, the category, and the value. On a time axis, it also tells the change from the previous value. Escape hides it. It stays inside the frame, and it is never cut. When its point goes out of view in a plot that scrolls, the label hides until the point is back."
     },
     {
       "id": "chart/target",
@@ -436,17 +436,17 @@
     {
       "id": "chart/not-color",
       "level": "MUST",
-      "text": "Color is not the only sign of a series. On a line, the marker has a shape: circle, square, triangle, diamond, or cross. With more than eight categories, only the last actual point, the end of a line, and the active or selected point show their markers. A bar has a fill: solid, hatch, dots, opposite hatch, or cross hatch. Other has a circle with a hole, or a solid fill."
+      "text": "Color is not the only sign of a series. On a line, the marker has a shape: circle, square, triangle, diamond, or cross. With more than eight categories, only the active or selected point and the last actual point show their markers. The end of a line and a point between two gaps also show them. A bar has a fill: solid, hatch, dots, opposite hatch, or cross hatch. A bar of less than 4 px has no space for a pattern: its value label and the table tell its series. Other has a circle with a hole, or a solid fill."
     },
     {
       "id": "chart/projected",
       "level": "MUST",
-      "text": "Actual values have a solid line. Projected values have a dashed line after the last actual value, with the label Projected. With one series, the last actual point of a line is a ring, and it shows its value and its category until a different point is active. The bar of a projected value has a dashed outline and no fill."
+      "text": "Actual values have a solid line. Projected values have a dashed line after the last actual value, with the label Projected. The label stays in view with the projected values. With one series, the last actual point of a line is a ring. It shows its value and its category until a different point is active. This point is the last one that has an actual value. The bar of a projected value has a dashed outline and no fill, or one dashed line when it is less than 4 px wide."
     },
     {
       "id": "chart/goal",
       "level": "MUST",
-      "text": "A goal is one horizontal line across the plot, with its name and its value. The value axis includes the goal. The table and the default summary also tell it."
+      "text": "A goal is one horizontal line across the plot, with its name and its value. The value axis includes the goal. Its text is readable above the bars, and it stays in view when the plot scrolls. The table and the default summary also tell it."
     },
     {
       "id": "chart/labels",
@@ -456,12 +456,12 @@
     {
       "id": "chart/value-axis",
       "level": "MUST",
-      "text": "The chart has one value axis with round steps: 1, 2, or 5 times a power of 10. For bars and for an area, the axis starts at zero with no break. The axis of a line can start at a different value, and it then shows this value."
+      "text": "The chart has one value axis with round steps: 1, 2, or 5 times a power of 10. For bars and for an area, the axis starts at zero with no break. A value of zero has no bar. The axis of a line can start at a different value, and it then shows this value."
     },
     {
       "id": "chart/axis-labels",
       "level": "MUST",
-      "text": "The value axis and a time axis have 4 to 6 labels, or 3 to 5 in the Mobile layout. The labels do not overlap. When the points are fewer or the space is small, a time axis has fewer labels. The unit is in the title of the axis, not in each label."
+      "text": "The value axis and a time axis have 4 to 6 labels, or 3 to 5 in the Mobile layout. The labels do not overlap. When the plot scrolls, its visible part has this number of labels. When the points are fewer or the space is small, a time axis has fewer labels. The unit is in the title of the axis, not in each label."
     },
     {
       "id": "chart/density",

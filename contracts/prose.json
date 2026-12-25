@@ -145,7 +145,7 @@
     {
       "id": "prose/list",
       "level": "MUST",
-      "text": "The text of a list starts 24 px from the start side. A list with numbers of three digits or more gets a wider indent, so that the full number shows. A list has two levels or less, and the bullets of the second level are open circles. The bullets and the numbers have the muted color."
+      "text": "The text of a list starts 24 px from the start side. A list with numbers of two digits or more gets a wider indent, so that the full number shows. A list has two levels or less, and the bullets of the second level are open circles. The bullets and the numbers have the muted color."
     },
     {
       "id": "prose/quote",

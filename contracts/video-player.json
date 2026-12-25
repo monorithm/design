@@ -281,12 +281,17 @@
     {
       "id": "video-player/size",
       "level": "MUST",
-      "text": "The player keeps the ratio 16:9 before the video loads, in each state, and for a video with a different ratio. A control is 36 px for pointer and 44 px for touch. In a player less than 480 px wide, the button at the center is above the controls and does not cover them. When the time and the length do not fit, only the current time shows."
+      "text": "The player keeps the ratio 16:9 before the video loads, in each state, and for a video with a different ratio. A control is 36 px for pointer and 44 px for touch. In a player less than 480 px wide, the button at the center is above the controls and does not cover them. When the time and the length do not fit on one line, the length goes to a second line. In a small player with a large text, the time is on its own line above the controls."
+    },
+    {
+      "id": "video-player/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, the controls and the texts on the picture keep their colors, because the theme of the system does not change a picture. System colors show the edge of the player, and the message of a video that failed."
     },
     {
       "id": "video-player/motion",
       "level": "MUST",
-      "text": "The controls fade in and out. With reduced motion, they show and go away with no fade, and a press does not scale a button."
+      "text": "The controls fade in and out. When the icon of a control changes, the old icon fades out, and the new icon fades in and grows from 0.8 in 150 ms. With reduced motion, the icons only fade, in 100 ms, the controls show and go away with no fade, and a press does not scale a button."
     },
     {
       "id": "video-player/moment",

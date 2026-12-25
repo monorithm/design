@@ -107,6 +107,14 @@
       "text": "The label of the action is the next step, as a verb. Example: Add a product."
     },
     {
+      "id": "empty-state/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When the empty state goes away with the focus, for example after its action, the focus does not go to the top of the page. After a key, it goes to the nearest control of the page. After a press with a pointer, it goes to the part of the page around the empty state. The app can move it to a better place."
+    },
+    {
       "id": "empty-state/icon",
       "level": "MUST",
       "text": "The icon is 22 px, on a round fill of 48 px in the selected color. Assistive technology does not read it."

@@ -269,6 +269,11 @@
       "text": "In a right-to-left layout, the first photo is at the right, and the left arrow key goes to the next photo. A photo has no mirror."
     },
     {
+      "id": "gallery/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of each thumbnail, the current thumbnail, and the dots. The controls on a photo keep their colors, because the theme of the system does not change a picture."
+    },
+    {
       "id": "gallery/motion",
       "level": "MUST",
       "text": "A release of a photo with zoom uses spring-sheet. With reduced motion, a new photo and a new zoom show immediately. The photo still follows the finger."

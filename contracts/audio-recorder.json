@@ -8,7 +8,12 @@
   "anatomy": [
     {
       "part": "container",
-      "role": "The row. At rest it has only the microphone, at the end side"
+      "role": "The row. At rest it has the microphone at the end side, and the field when there is one"
+    },
+    {
+      "part": "field",
+      "role": "A control that shares the row, for example a message field. It goes away during a recording and keeps its content",
+      "optional": true
     },
     {
       "part": "microphone",
@@ -41,7 +46,7 @@
     },
     {
       "part": "message",
-      "role": "The hint after a short hold, or the problem and the next step",
+      "role": "The hint after a short hold, or the problem and the next step. With a field, it is on its own line above the row, and it has the fill in place of the container",
       "optional": true
     }
   ],
@@ -93,6 +98,7 @@
     "message.color": "color.role.fg-muted",
     "message.error.color": "color.role.danger-text",
     "message.size": "font-size.small",
+    "message.radius": "radius.md",
     "message.hint.time": "duration.toast",
     "recording.min": "duration.record-min",
     "focus.width": "focus.ring-width",
@@ -242,7 +248,7 @@
     {
       "id": "audio-recorder/error",
       "level": "MUST",
-      "text": "When a recording cannot start or fails, a text gives the problem and the next step. The microphone stays, thus the user can try again."
+      "text": "When a recording cannot start or fails, a text gives the problem and the next step. The microphone stays, thus the user can try again. With a field in the row, the text is on its own line above the row: the field and the microphone keep their size and their position in the row."
     },
     {
       "id": "audio-recorder/playback",
@@ -258,6 +264,11 @@
       "id": "audio-recorder/density",
       "level": "MUST",
       "text": "The microphone is 52 px in the hold form. Each target is 24 px or more for pointer, and 44 px or more for touch. When the time and the controls fit on one line, the start of a recording does not change the height of the recorder or the position of the microphone. In a smaller space, the controls go below the time."
+    },
+    {
+      "id": "audio-recorder/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the microphone and of the recording, and the sign that the microphone records."
     },
     {
       "id": "audio-recorder/motion",

@@ -157,6 +157,10 @@
     "stack.gap": {
       "value": 10,
       "unit": "px"
+    },
+    "text.min-width": {
+      "value": 7,
+      "of": "font-size.body"
     }
   },
   "moments": [
@@ -188,7 +192,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "When an alert shows, the screen reader speaks its title and its text one time. A danger alert stops the current speech. The other tones wait until the current speech ends."
+      "text": "When an alert shows, the screen reader speaks its title and its text one time. A danger alert stops the current speech. The other tones wait until the current speech ends. A change of the layout, for example at a turn of the phone, does not speak the message again."
     },
     {
       "id": "alert/danger-use",
@@ -259,6 +263,11 @@
       "id": "alert/long-word",
       "level": "MUST",
       "text": "A word or an address that is wider than the text goes to the next line. It does not go below the action or the close button, and the alert does not cut it."
+    },
+    {
+      "id": "alert/action-space",
+      "level": "MUST",
+      "text": "The text and the close button always have their space. When the action has too little space next to the text, it goes below the text, and a long label of the action goes to a second line. The alert does not cut the action or the close button, also when the user makes the text larger."
     },
     {
       "id": "alert/gaps",
@@ -345,7 +354,7 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "When an alert with the focus goes away, the focus goes to the next control of the page, or to the previous control. After a press with a pointer, the focus does not go to a text field, because that opens the keyboard of a phone. The app can move the focus to a better place."
+      "text": "When an alert with the focus goes away, the focus does not go to the top of the page. After a key, the focus goes to the next control of the page, or to the previous control. The control shows in the window. After a press with a pointer, or with no such control, the focus goes to the part of the page around the alert. Thus the next Space scrolls the page, and it does not press a different button. A key that the user holds down presses no other control. When only the action goes away, the focus goes to the alert. The app can move the focus to a better place."
     },
     {
       "id": "alert/blocking",
@@ -355,7 +364,7 @@
     {
       "id": "alert/time",
       "level": "MUST",
-      "text": "An alert does not close after a time. A banner stays until the problem stops or the user closes it. An inline alert has no close button, and it stays until its section changes."
+      "text": "An alert does not close after a time. A banner stays until the problem stops or the user closes it. An inline alert has no close button, and it stays until its section changes. When the app gives a new message to a banner that the user closed, the banner shows again."
     },
     {
       "id": "alert/hover",
@@ -501,7 +510,7 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "When the banner with the focus goes away, the focus goes to the first button of the next banner, or of the previous banner. With no button, the focus goes to the stack. When the user shows the banners again, the focus goes to the stack. When the stack goes away, the focus goes to the nearest control of the page."
+      "text": "After a key, when the banner with the focus goes away, the focus goes to the first button of the next banner, or of the previous banner. After a press with a pointer, and with no button, the focus goes to the stack. When the user shows the banners again, the focus goes to the stack. When the stack goes away, also some time after the last banner, alert/focus-stays applies."
     },
     {
       "id": "alert/stack-again",

@@ -86,7 +86,7 @@
     "outline.border": "color.role.line",
     "outline.border.hover": "color.role.line-strong",
     "outline.fill.hover": "color.role.selected",
-    "ghost.fill.hover": "color.role.hover",
+    "ghost.fill.hover": "color.role.selected",
     "pressed.fill": "color.role.pressed",
     "destructive.fill": "color.role.danger-soft",
     "destructive.fill.hover": "color.role.danger-soft-strong",
@@ -169,7 +169,12 @@
     {
       "id": "button/size",
       "level": "MUST",
-      "text": "The size and the density set the height. Pointer: small 28 px, medium 32 px, large 40 px. Touch: small 36 px, medium 44 px, large 52 px."
+      "text": "The size and the density set the height. Pointer: small 28 px, medium 32 px, large 40 px. Touch: small 36 px, medium 44 px, large 52 px. The height is a minimum: it grows with the text size of the user."
+    },
+    {
+      "id": "button/wrap",
+      "level": "MUST",
+      "text": "A button is not wider than its container. A longer label, for example a translation, goes to a second line, and the button becomes higher. No part of a label is cut."
     },
     {
       "id": "button/block",
@@ -239,7 +244,7 @@
     {
       "id": "button/loading",
       "level": "MUST",
-      "text": "A loading button shows a spinner, and its label changes to the activity, for example Saving. It keeps its width and the focus, and it does not start its action again."
+      "text": "A loading button shows a spinner, and its label changes to the activity, for example Saving. It keeps its look, its width, and the focus, and it does not start its action again. Assistive technology reads it as busy."
     },
     {
       "id": "button/link-loading",

@@ -321,7 +321,7 @@
     {
       "id": "text-field/error-timing",
       "level": "MUST",
-      "text": "The field shows an error only after the user moves the focus away from the field, or sends the form. It never shows an error at each key. When the value becomes correct, the error goes away immediately, also when the app changes the value."
+      "text": "The field shows an error only after the user moves the focus away from the field, or sends the form. It never shows an error at each key. A press on its label keeps the focus in the field. An action that sends the form with no check, for example \"Save the draft\", shows no error. An error of the app shows immediately, but while the user types it waits until the end of the edit. When the value becomes correct, the error goes away immediately, also when the app changes the value."
     },
     {
       "id": "text-field/press",
@@ -377,7 +377,7 @@
     {
       "id": "text-field/save",
       "level": "MUST",
-      "text": "A field that saves its own value saves only a change of the user, when the focus goes out of the field or at Enter. A new value from the app is not a change of the user, and the new format of an amount is not. If a save fails, the field saves the change again at the next blur."
+      "text": "A field that saves its own value saves only a change of the user, when the focus goes out of the field or at Enter. A new value from the app is not a change of the user, and the new format of an amount is not. If the app gives a value while the user types, the field saves the text on the screen. If a save fails, the field saves the change again at the next blur. An error of the check stops the save. An error of the app does not stop it, because this error can be the failure of the last save."
     },
     {
       "id": "text-field/composition",
@@ -386,6 +386,11 @@
         "keyboard"
       ],
       "text": "During the composition of an input method editor, the field does not validate, format, or send the value. Enter confirms the candidate and does not send the form."
+    },
+    {
+      "id": "text-field/early-text",
+      "level": "MUST",
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the app gets it."
     },
     {
       "id": "text-field/input-type",
@@ -479,7 +484,7 @@
     {
       "id": "text-field/counter-count",
       "level": "MUST",
-      "text": "The counter counts grapheme clusters after the composition ends, not code units. The count and the limit use the number format of the locale."
+      "text": "The counter counts grapheme clusters after the composition ends, not code units. It counts the text on the screen, also when the app changes the text. The count and the limit use the number format of the locale."
     },
     {
       "id": "text-field/disabled",
@@ -652,27 +657,32 @@
     {
       "id": "text-field/money-limit",
       "level": "MUST",
-      "text": "The app can limit or refuse an amount. When the focus goes out of a money field, the text is the amount of the app. The form always sends the amount of the app."
+      "text": "The app can limit or refuse an amount. When the focus goes out of a money field, the text is the amount of the app, also if the app disables the field during the edit. The form always sends the amount of the app."
     },
     {
       "id": "text-field/money-currency",
       "level": "MUST",
-      "text": "The currency of the price sets the count of decimal digits: 2 for the euro, 0 for the yen, and 3 for the Kuwaiti dinar. A change of the locale changes the format only, not the value. A change of the currency keeps the integer."
+      "text": "ISO 4217 sets the count of decimal digits for the currency of the price: 2 for the euro, 0 for the yen, and 3 for the Kuwaiti dinar. The data of the browser does not set it, because it is different in each browser. A change of the locale changes the format only, not the value. A change of the currency keeps the integer."
     },
     {
       "id": "text-field/money-format",
       "level": "MUST",
-      "text": "When the focus goes out of a money field, or at Enter, the field writes the amount in the format of the locale: its digits, its group sign, and its decimal sign. It does not change the text while the user types."
+      "text": "When the focus goes out of a money field, or at Enter, the field writes the amount in the format of the locale: its digits, its group sign, and its decimal sign. It does not change the text while the user types, also when the app gives a different amount."
     },
     {
       "id": "text-field/money-input",
       "level": "MUST",
-      "text": "A money field accepts the Latin digits and the digits of the locale, group signs, spaces between the groups, and the symbol of the currency before or after the number. It also accepts the decimal sign of a different locale if the meaning is clear, for example 25,50 and 0,500. The field reads each amount that it writes."
+      "text": "A money field accepts the Latin digits and the digits of the locale, group signs, spaces between the groups, and the symbol of the currency before or after the number. With the Latin digits, the signs are the signs that the locale uses with these digits. The field also accepts the decimal sign of a different locale if the meaning is clear, for example 25,50 and 0,500. It reads each amount that it writes."
+    },
+    {
+      "id": "text-field/money-meaning",
+      "level": "MUST",
+      "text": "If a text can be two different amounts, the field shows an error and does not select one of them. For example, in French 25.000 can be 25 dinars or 25,000 dinars."
     },
     {
       "id": "text-field/money-negative",
       "level": "MUST",
-      "text": "A money field shows and sends a negative amount that the app gives. The user can type a minus sign only if the app permits it, for example for a refund. Then the keyboard of a phone has a minus sign."
+      "text": "A money field shows and sends a negative amount that the app gives, and the user can write this amount again. The user can type a different negative amount only if the app permits it, for example for a refund. Then the keyboard of a phone has a minus sign."
     },
     {
       "id": "text-field/money-error",

@@ -299,7 +299,7 @@
         "keyboard",
         "screen-reader"
       ],
-      "text": "When a control goes away after its own action, the focus goes to the rows. Examples are Clear selection, and the menu of a row that removes the row. After Load more, the focus goes to the first new row."
+      "text": "When a control goes away after its own action, the focus goes to the rows. Examples are Clear selection, the menu of a row that removes the row, and a control or a popup of the toolbar that selects rows. After Load more, the focus goes to the first new row, but not when the user is at a different control."
     },
     {
       "id": "data-table/sort",
@@ -343,7 +343,7 @@
     {
       "id": "data-table/bulk",
       "level": "MUST",
-      "text": "While one row or more is selected, the bulk bar replaces the toolbar. It shows the count, the actions, and Clear selection. The rows do not move when the bar changes. In the list layout, the bar has one row, and only its actions scroll horizontally."
+      "text": "While one row or more is selected, the bulk bar replaces the toolbar. It shows the count, the actions, and Clear selection. The rows do not move when the bar changes. The bar has one row in each layout: the actions that do not fit go into one menu. Only with a very large text in a narrow table, Clear selection goes to a second row. When the control with the focus goes into the menu, the menu gets the focus."
     },
     {
       "id": "data-table/columns",
@@ -353,7 +353,7 @@
     {
       "id": "data-table/header",
       "level": "MUST",
-      "text": "The header stays at the top when the rows scroll. A table that is wider than its box scrolls horizontally in the box, and the identifier stays at the start side. A long identifier wraps, and its column has 40 percent of the box or less. Thus it never covers the other columns."
+      "text": "The header stays at the top when the rows scroll. A table that is wider than its box scrolls horizontally in the box, and the identifier stays at the start side. A long identifier and its header wrap. When the table scrolls, the column of the identifier has 40 percent of the box or less. Thus it never covers the other columns. When the table has free space, the identifier uses it, together with the texts of the app that wrap."
     },
     {
       "id": "data-table/values",
@@ -368,7 +368,7 @@
     {
       "id": "data-table/pages",
       "level": "MUST",
-      "text": "At a width of 768 px or more, the table has pages, and the user selects the number of rows: 25, 50, or 100. At a width of less than 768 px, a button adds more rows at the end of the list. When all the rows are on one page, the table has no footer, unless the app asks for it."
+      "text": "At a width of 768 px or more, the table has pages, and the user selects the number of rows: 25, 50, or 100. At a width of less than 768 px, a button adds more rows at the end of the list. When all the rows show at the smallest number of rows, the table has no footer, unless the app asks for it. A page after the last page gives the last page."
     },
     {
       "id": "data-table/list",
@@ -386,7 +386,7 @@
     {
       "id": "data-table/states",
       "level": "MUST",
-      "text": "The header and the toolbar stay in each state, and only the rows change. While the data loads, skeleton rows show with the height of the real rows. An empty table, a search with no result, and an error have a title, a text, and an action."
+      "text": "The header and the toolbar stay in each state, and only the rows change. While the data loads, skeleton rows show with the height of the real rows, and there are as many as before. Thus the footer does not move. An empty table, a search with no result, and an error have a title, a text, and an action."
     },
     {
       "id": "data-table/stale",
@@ -418,7 +418,7 @@
         "keyboard",
         "switch-access"
       ],
-      "text": "Each control shows the focus ring of the language: 2 px in the ring color, 2 px from the control. The box of the rows gets the focus when it scrolls, thus the arrow keys scroll it. Its ring is inside its edge."
+      "text": "Each control shows the focus ring of the language: 2 px in the ring color, 2 px from the control. The box of the rows gets the focus when it scrolls, thus the arrow keys scroll it. Its ring is inside its edge. A control that gets the focus, also one of the app in a cell, is not under the header, the identifier, or the bulk bar."
     },
     {
       "id": "data-table/motion",

@@ -160,7 +160,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Tab moves the focus to each thumb, first to the start thumb. An arrow key changes the value by one step. Page Up, Page Down, and Shift with an arrow key change it by a larger step. Home sets the minimum, and End sets the maximum."
+      "text": "Tab moves the focus to each thumb, first to the start thumb. This applies to each browser, also to Safari with its default setting. An arrow key changes the value by one step. From a value between two steps, it goes to the next full step. Page Up, Page Down, and Shift with an arrow key change the value by a larger step. Home sets the minimum, and End sets the maximum."
     },
     {
       "id": "slider/larger-step",
@@ -178,6 +178,11 @@
         "touch"
       ],
       "text": "A press on the track moves the nearest thumb to the press. A drag moves the thumb with the pointer, to the nearest step. A press on the thumb with no drag does not change the value."
+    },
+    {
+      "id": "slider/one-finger",
+      "level": "MUST",
+      "text": "One finger moves a thumb at a time. During a drag, a second finger on the page or on the slider changes no value."
     },
     {
       "id": "slider/target",
@@ -234,7 +239,7 @@
     {
       "id": "slider/reset",
       "level": "MUST",
-      "text": "A reset of the form brings the start value back, on the screen and in the form. The app gets the new value. A reset emits no moment."
+      "text": "A reset of the form brings the start value back, on the screen and in the form. The app gets the new value. If the app gives its own value at a reset, this value stays, also at the next reset. A reset emits no moment."
     },
     {
       "id": "slider/motion",

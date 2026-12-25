@@ -140,6 +140,10 @@
       "value": 2,
       "unit": "px"
     },
+    "count.overhang": {
+      "value": 6,
+      "unit": "px"
+    },
     "header.padding-top": {
       "value": 12,
       "unit": "px"
@@ -272,7 +276,7 @@
     {
       "id": "notification-list/count-look",
       "level": "MUST",
-      "text": "The count is at the top end corner of the bell. A ring of 2 px in the background color separates it from the icon."
+      "text": "The count is at the top end corner of the bell. A ring of 2 px in the background color separates it from the icon. The count goes out of the bell by 6 px or less, thus it does not make the page wider."
     },
     {
       "id": "notification-list/focus",
@@ -280,7 +284,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "When the list opens from the bell, the focus goes to the surface and not to a control. Thus a long press on Enter does not mark the notifications as read. When the list closes, the focus goes back to the bell."
+      "text": "When the list opens from the bell, the focus goes to the surface and not to a control. Thus a long press on Enter does not mark the notifications as read. When the list closes, the focus goes back to the bell. If a notification opens a dialog or a page that gets the focus, the focus stays there."
     },
     {
       "id": "notification-list/focus-stays",
@@ -296,7 +300,7 @@
       "inputs": [
         "keyboard"
       ],
-      "text": "Tab goes through the actions, the filter, and the notifications. Enter opens a notification. Escape closes the list."
+      "text": "Tab goes through the actions, the filter, and the notifications. This applies to each browser, also to Safari with its default setting. Enter opens a notification. Escape closes the list."
     },
     {
       "id": "notification-list/mark-all",
@@ -335,12 +339,12 @@
     {
       "id": "notification-list/unread",
       "level": "MUST",
-      "text": "An unread notification has a dot and a title in medium weight, and assistive technology reads Unread before the title. Color is not the only sign."
+      "text": "An unread notification has a dot and a title in medium weight, and assistive technology reads Unread before the title. Color is not the only sign. With the forced colors of the system, the dot has a system color."
     },
     {
       "id": "notification-list/open-item",
       "level": "MUST",
-      "text": "When the user opens a notification, the list tells the app which one. The app marks it as read and opens the related page. A list that opened from the bell closes."
+      "text": "When the user opens a notification, the list tells the app which one. The app marks it as read and opens the related page. A list that opened from the bell closes. When a link opens in a new tab, for example with the middle button of a mouse, the list stays open."
     },
     {
       "id": "notification-list/authorization",
@@ -358,7 +362,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "When an unread notification arrives while the page is open, a polite live region tells its title. The first list of the page tells nothing."
+      "text": "When an unread notification arrives while the page is open, a polite live region tells its title. The first list of the page tells nothing. While the list fills the screen as a modal dialog, only the live region in this dialog tells it."
     },
     {
       "id": "notification-list/arrival-many",
@@ -374,12 +378,12 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The live region tells about older notifications that the app adds at the end of the list."
+      "text": "The live region tells about older notifications that the app adds at the end of the list. A notification at the end that has the same time as the newest one is an older one."
     },
     {
       "id": "notification-list/empty",
       "level": "MUST",
-      "text": "When there is no notification, the list tells it, and it tells that new notifications show here. When the filter finds no unread notification, the list tells that the user read all of them."
+      "text": "When there is no notification, the list tells it, and it tells that new notifications show here. When the filter finds no unread notification, the list tells that the user read all of them. When the app has only a part of the list, and the unread notifications are in the other part, the list tells this."
     },
     {
       "id": "notification-list/loading",
@@ -440,7 +444,7 @@
       "classes": [
         "phone"
       ],
-      "text": "On a phone, and in a window less than 768 px wide, the list fills the screen and has a close button. Back also closes the list."
+      "text": "On a phone, and in a window less than 768 px wide, the list fills the screen and has a close button. Back also closes the list. The content is in the safe area of the screen, and a long text does not move the close button out of the window."
     },
     {
       "id": "notification-list/resize",
@@ -471,7 +475,7 @@
     {
       "id": "notification-list/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the icon is at the right, and the dot and the close button are at the left. Each title, text, and time keeps the direction of its script, for example a file name in Latin letters."
+      "text": "In a right-to-left layout, the icon is at the right, and the dot and the close button are at the left. Each title, text, and time keeps the direction of its script, for example a file name in Latin letters. The bell and the filter show the number and its plus sign from left to right."
     },
     {
       "id": "notification-list/motion",

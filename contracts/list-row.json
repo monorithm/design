@@ -207,12 +207,12 @@
     {
       "id": "list-row/long",
       "level": "MUST",
-      "text": "A long title or a long second line goes to more lines, and the row becomes higher. The value and the badge stay on one line. When they leave less than one third of the space for the texts, they go below the texts, at the end side. No text is cut."
+      "text": "A long title or a long second line goes to more lines, and the row becomes higher. The value and the badge stay on one line. They need to leave one third of the space for the texts, and the longest word. Without this space, they go below the texts, at the end side. A value that is longer than this full line goes to a second line. The row is never lower than its texts. No text is cut."
     },
     {
       "id": "list-row/outline",
       "level": "MUST",
-      "text": "An outline row has the surface fill, a border of 1 px, the large radius, and a chevron at the end side."
+      "text": "An outline row has the surface fill, a border of 1 px, the large radius, and a chevron at the end side. The border also shows with forced colors."
     },
     {
       "id": "list-row/fill",
@@ -239,7 +239,7 @@
     {
       "id": "list-row/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the start part is at the right, and the chevron points to the left. Each text keeps the direction of its script."
+      "text": "In a right-to-left layout, the start part is at the right, and the chevron points to the left. Each text keeps the direction of its script, and its lines start at the side of the page."
     },
     {
       "id": "list-row/moment",

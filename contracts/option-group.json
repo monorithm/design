@@ -169,7 +169,7 @@
     {
       "id": "option-group/wrap",
       "level": "MUST",
-      "text": "The options go to the next line when the width is not sufficient. The gap between two options is 8 px on each axis. The text of an option stays on one line. A text that is longer than the line ends with an ellipsis, and assistive technology reads all of it."
+      "text": "The options go to the next line when the width is not sufficient. The gap between two options is 8 px on each axis. A text that is longer than the line goes to a second line in its option. It is never cut."
     },
     {
       "id": "option-group/direction",
