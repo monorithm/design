@@ -1,0 +1,40 @@
+{
+  "$description": "The haptic patterns. The web plays only success, error, and ring. A web pattern is a list of times in ms, on and off in turn. The rate limit drops a haptic and never delays it.",
+  "minGapMs": 50,
+  "patterns": {
+    "tick": { "meaning": "A value changed in a set of discrete values.", "priority": 1, "gapMs": 100, "web": null },
+    "toggle-on": { "meaning": "A binary control changed to on.", "priority": 2, "gapMs": 50, "web": null },
+    "toggle-off": { "meaning": "A binary control changed to off.", "priority": 2, "gapMs": 50, "web": null },
+    "lift": { "meaning": "An item started to follow the finger.", "priority": 2, "gapMs": 50, "web": null },
+    "arm": { "meaning": "A gesture crossed the point where a release does an action.", "priority": 2, "gapMs": 50, "web": null },
+    "disarm": { "meaning": "A gesture went back across that point. A release at this position does no action.", "priority": 2, "gapMs": 50, "web": null },
+    "success": {
+      "meaning": "A task completed as the user wanted.",
+      "priority": 3,
+      "gapMs": 1000,
+      "web": {
+        "cycle": [20, 100, 30],
+        "cycles": 1
+      }
+    },
+    "warning": { "meaning": "The user must see a condition, and nothing failed.", "priority": 3, "gapMs": 1000, "web": null },
+    "error": {
+      "meaning": "An action failed, or the system refused an input.",
+      "priority": 3,
+      "gapMs": 1000,
+      "web": {
+        "cycle": [28, 62, 28, 62, 28],
+        "cycles": 1
+      }
+    },
+    "ring": {
+      "meaning": "A call or an alarm must get the attention of the user immediately. The pattern pulses on the accents of the ring cycle.",
+      "priority": 4,
+      "gapMs": 6000,
+      "web": {
+        "cycle": [250, 150, 250, 2350, 250, 150, 250, 2350],
+        "cycles": 5
+      }
+    }
+  }
+}

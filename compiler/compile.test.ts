@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { CompileError, compile, contexts, flatten, resolve } from './compile.ts'
+import { type FeedbackSource, feedbackErrors } from './feedback.ts'
 import { bounds, type IconSource, iconErrors, segments } from './icons.ts'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
@@ -150,4 +151,31 @@ test('an icon with an error stops the compiler: a name two times, a path out of 
   assert.match(errors([{ ...icon, mirror: 'redraw' }])[0] as string, /redraw/)
   assert.match(errors([{ ...icon, fill: true }])[0] as string, /-filled/)
   assert.match(errors([{ ...icon, cut: 'M4 4h2' }])[0] as string, /only a filled icon/)
+})
+
+test('the IR has the feedback: each moment, the web patterns, and the sounds', () => {
+  const ir = JSON.parse(compile().get('feedback.json') as string)
+  assert.equal(Object.keys(ir.moments).length, 15)
+  const web = Object.entries(ir.haptics.patterns as Record<string, { web: unknown }>).filter(([, p]) => p.web)
+  assert.deepEqual(web.map(([id]) => id), ['success', 'error', 'ring'])
+  assert.deepEqual(ir.haptics.patterns.error.web.cycle, [28, 62, 28, 62, 28])
+  assert.equal(Object.keys(ir.sounds.sounds).length, 9)
+})
+
+test('the feedback with an error stops the compiler', () => {
+  const source = () => JSON.parse(compile().get('feedback.json') as string) as FeedbackSource
+  const errors = (change: (s: FeedbackSource) => void) => {
+    const s = source()
+    change(s)
+    return feedbackErrors(s, ['press', 'success']).join('; ')
+  }
+  const moment = (s: FeedbackSource, id: string) => s.moments[id] as FeedbackSource['moments'][string]
+  assert.equal(errors(() => {}), '')
+  assert.match(errors((s) => { delete s.moments.press }), /press of the contract schema has no row/)
+  assert.match(errors((s) => { moment(s, 'warning').haptic = 'success' }), /success and warning share the pattern success/)
+  assert.match(errors((s) => { moment(s, 'send').sound = 'none' }), /the sound none, which does not exist/)
+  assert.match(errors((s) => { delete moment(s, 'press').hapticCause }), /a null haptic has a cause/)
+  assert.match(errors((s) => { s.ring.accentsMs = [0, 500, 3000, 3400] }), /not on the accents/)
+  assert.match(errors((s) => { (s.sounds.sounds.send as { cycleMs?: number }).cycleMs = 1000 }), /a tail or a cycle/)
+  assert.match(errors((s) => { s.ring.limitMs = 60000 }), /does not end at the limit/)
 })

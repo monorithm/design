@@ -404,7 +404,7 @@
     {
       "id": "text-field/digits",
       "level": "MUST",
-      "text": "The input accepts the Latin digits and the digits of the locale, for example 45 and ٤٥."
+      "text": "The input accepts the Latin digits and the digits of the locale, for example 45 and \u0664\u0665."
     },
     {
       "id": "text-field/amount",
@@ -606,6 +606,41 @@
         "xr"
       ],
       "text": "On visionOS, the target of the field is 60 pt or more, with a margin of 16 pt or more around it."
+    },
+    {
+      "id": "text-field/money-value",
+      "level": "MUST",
+      "text": "A money field gives the app an integer of the minor unit of the currency, for example 2550 for 25.50, or no value. An empty field has no value: it is not zero. The field never gives a decimal fraction."
+    },
+    {
+      "id": "text-field/money-currency",
+      "level": "MUST",
+      "text": "The currency of the price sets the count of decimal digits: 2 for the euro, 0 for the yen, and 3 for the Kuwaiti dinar. A change of the locale changes the format only, not the value."
+    },
+    {
+      "id": "text-field/money-format",
+      "level": "MUST",
+      "text": "When the focus goes out of a money field, the field writes the amount in the format of the locale: its digits, its group sign, and its decimal sign. It does not change the text while the user types."
+    },
+    {
+      "id": "text-field/money-input",
+      "level": "MUST",
+      "text": "A money field accepts the Latin digits and the digits of the locale, spaces, group signs, and the symbol of the currency. It also accepts the decimal sign of a different locale if the meaning is clear, for example 25,50."
+    },
+    {
+      "id": "text-field/money-error",
+      "level": "MUST",
+      "text": "If the text is not an amount in the currency, the field shows an error with a sample amount at its validation. The text of the user stays in the field."
+    },
+    {
+      "id": "text-field/money-no-round",
+      "level": "NEVER",
+      "text": "A money field rounds an amount or removes digits that the user typed, for example 2.555 in euros."
+    },
+    {
+      "id": "text-field/money-form",
+      "level": "MUST",
+      "text": "A form sends the integer of the minor unit under the name of the field, not the text. A reset of the form brings the first amount back."
     }
   ]
 }

@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/monorithm/design/schemas/feedback.schema.json",
+  "title": "The feedback source of the language",
+  "description": "The three files of source/feedback/ in one object: the moments, the haptic patterns, and the sounds. The compiler also examines the references between them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["moments", "ring", "haptics", "sounds"],
+  "properties": {
+    "moments": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["haptic", "sound"],
+        "properties": {
+          "haptic": {
+            "description": "The pattern, one pattern for each variant, or null with a cause",
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/id" },
+              { "type": "object", "additionalProperties": false, "required": ["on", "off"], "properties": { "on": { "$ref": "#/$defs/id" }, "off": { "$ref": "#/$defs/id" } } }
+            ]
+          },
+          "hapticCause": { "type": "string", "minLength": 1 },
+          "sound": { "description": "The sound, or null with a cause", "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] },
+          "soundCause": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "ring": {
+      "description": "The cycle that the sound, the haptic, and the motion of a ring share",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cycleMs", "accentsMs", "leadMs", "limitMs"],
+      "properties": {
+        "cycleMs": { "$ref": "#/$defs/time" },
+        "accentsMs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/time" } },
+        "leadMs": { "$ref": "#/$defs/time", "description": "The time from the moment to the first accent" },
+        "limitMs": { "$ref": "#/$defs/time", "description": "The ring stops after this time" }
+      }
+    },
+    "haptics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minGapMs", "patterns"],
+      "properties": {
+        "$description": { "type": "string" },
+        "minGapMs": { "$ref": "#/$defs/time", "description": "In this time after a pattern, only a pattern with a higher priority plays" },
+        "patterns": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["meaning", "priority", "gapMs", "web"],
+            "properties": {
+              "meaning": { "type": "string", "minLength": 1 },
+              "priority": { "type": "integer", "minimum": 0 },
+              "gapMs": { "$ref": "#/$defs/time", "description": "The same pattern does not play again in this time" },
+              "web": {
+                "oneOf": [
+                  { "type": "null" },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["cycle", "cycles"],
+                    "properties": {
+                      "cycle": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 }, "description": "The times in ms, on and off in turn" },
+                      "cycles": { "type": "integer", "minimum": 1 }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "sounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fadeMs", "voice", "rooms", "sounds"],
+      "properties": {
+        "$description": { "type": "string" },
+        "fadeMs": { "$ref": "#/$defs/time", "description": "The fade of a sound that a different sound or the user stops" },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["a4", "partials", "partialDamping", "unisonCents", "unisonVoices", "tiltHz", "bloom", "attackMs", "releaseMs", "fadeOutMs", "lowCutHz"],
+          "properties": {
+            "a4": { "type": "number", "exclusiveMinimum": 0 },
+            "partials": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } }, "description": "The ratio to the pitch, and the level" },
+            "partialDamping": { "type": "number", "minimum": 0 },
+            "unisonCents": { "type": "number", "minimum": 0 },
+            "unisonVoices": { "enum": [2, 3] },
+            "tiltHz": { "type": "number", "exclusiveMinimum": 0 },
+            "bloom": { "type": "number", "minimum": 0 },
+            "attackMs": { "$ref": "#/$defs/time" },
+            "releaseMs": { "$ref": "#/$defs/time" },
+            "fadeOutMs": { "$ref": "#/$defs/time" },
+            "lowCutHz": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "rooms": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rt60Ms", "preDelayMs", "wetDb", "width", "hfRatio"],
+            "properties": {
+              "rt60Ms": { "$ref": "#/$defs/time" },
+              "preDelayMs": { "$ref": "#/$defs/time" },
+              "wetDb": { "type": "number" },
+              "width": { "type": "number", "minimum": 0, "maximum": 1 },
+              "hfRatio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "sounds": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["meaning", "level", "priority", "gapMs", "decayMs", "gainDb", "room", "notes"],
+            "properties": {
+              "meaning": { "type": "string", "minLength": 1 },
+              "level": { "enum": ["alerts", "all"], "description": "The lowest level of the app option that plays the sound" },
+              "priority": { "type": "integer", "minimum": 0 },
+              "gapMs": { "$ref": "#/$defs/time", "description": "The same sound does not play again in this time" },
+              "once": { "const": true, "description": "One time in each session" },
+              "decayMs": { "$ref": "#/$defs/time" },
+              "attackMs": { "$ref": "#/$defs/time" },
+              "releaseMs": { "$ref": "#/$defs/time" },
+              "gainDb": { "type": "number" },
+              "tailMs": { "$ref": "#/$defs/time" },
+              "cycleMs": { "$ref": "#/$defs/time", "description": "The sound loops with this cycle" },
+              "room": { "$ref": "#/$defs/id" },
+              "notes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["t", "pitch", "d"],
+                  "properties": {
+                    "t": { "$ref": "#/$defs/time" },
+                    "pitch": { "type": "string", "pattern": "^[A-G][#b]?[0-8]$" },
+                    "d": { "$ref": "#/$defs/time" },
+                    "pan": { "type": "number", "minimum": -1, "maximum": 1 },
+                    "gainDb": { "type": "number" },
+                    "line": { "type": "string", "pattern": "^[a-z]+$", "description": "The musical line of the note, for example melody. It has no effect on the sound" },
+                    "decayMs": { "$ref": "#/$defs/time" },
+                    "attackMs": { "$ref": "#/$defs/time" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+    "time": { "type": "number", "minimum": 0 }
+  }
+}
