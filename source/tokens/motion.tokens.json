@@ -106,6 +106,13 @@
         "unit": "ms"
       },
       "$description": "The loading row of a search shows only after a wait of this time."
+    },
+    "record-min": {
+      "$value": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "$description": "The shortest sound recording that a component sends. A shorter hold is a press by mistake."
     }
   },
   "easing": {
