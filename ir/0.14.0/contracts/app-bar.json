@@ -1,0 +1,235 @@
+{
+  "id": "app-bar",
+  "name": "App bar",
+  "status": "draft",
+  "class": "M",
+  "purpose": "An app bar is the top of a screen. It tells where the user is, and it holds the actions of the screen.",
+  "variants": [
+    {
+      "name": "header",
+      "use": "The header of the web shell: the breadcrumb, and search and the account at the end"
+    },
+    {
+      "name": "primary",
+      "use": "A primary screen in the phone layout: a large title and one or two actions"
+    },
+    {
+      "name": "account",
+      "use": "The first screen of an account in the phone layout: the switcher of the account, and one or two actions. The title is in the content"
+    },
+    {
+      "name": "detail",
+      "use": "A detail screen in the phone layout: Back, a title at the center, and the actions"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "bar",
+      "role": "The full width of the window"
+    },
+    {
+      "part": "start",
+      "role": "In the header: the control of the sidebar and the mark of the product",
+      "optional": true
+    },
+    {
+      "part": "back",
+      "role": "Goes back to the screen before a detail screen",
+      "optional": true
+    },
+    {
+      "part": "switcher",
+      "role": "The switcher in the phone layout: the avatar and the name of the current account, and a chevron",
+      "optional": true
+    },
+    {
+      "part": "title",
+      "role": "The name of the screen, in the phone layout",
+      "optional": true
+    },
+    {
+      "part": "content",
+      "role": "In the header: the breadcrumb",
+      "optional": true
+    },
+    {
+      "part": "end",
+      "role": "The actions of the screen, or search and the account",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "fill": "color.role.bg",
+    "line.color": "color.role.line-subtle",
+    "header.height": "size.header",
+    "separator.color": "color.role.line",
+    "title.color": "color.role.fg-strong",
+    "title.weight": "font-weight.strong",
+    "primary.title.size": "font-size.title-2",
+    "detail.title.size": "font-size.title-3",
+    "switcher.avatar": "size.avatar-sm",
+    "switcher.name.size": "font-size.body",
+    "switcher.name.color": "color.role.fg",
+    "switcher.name.weight": "font-weight.strong",
+    "switcher.chevron.color": "color.role.fg-muted",
+    "switcher.fill.hover": "color.role.hover",
+    "switcher.fill.pressed": "color.role.pressed",
+    "switcher.radius": "radius.md",
+    "switcher.target": "size.target-min",
+    "phone.icon": "size.icon-nav"
+  },
+  "geometry": {
+    "header.padding": {
+      "value": 12,
+      "unit": "px"
+    },
+    "header.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "separator.height": {
+      "value": 18,
+      "unit": "px"
+    },
+    "separator.width": {
+      "value": 1,
+      "unit": "px"
+    },
+    "phone.height": {
+      "value": 52,
+      "unit": "px"
+    },
+    "phone.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "phone.padding-end": {
+      "value": 6,
+      "unit": "px"
+    },
+    "primary.padding-start": {
+      "value": 16,
+      "unit": "px"
+    },
+    "detail.padding-start": {
+      "value": 4,
+      "unit": "px"
+    },
+    "switcher.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "switcher.chevron.size": {
+      "value": 16,
+      "unit": "px"
+    },
+    "switcher.fill.outset": {
+      "value": 6,
+      "unit": "px"
+    },
+    "line": {
+      "value": 1,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At the release on the switcher of the account"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "app-bar/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the app bar as the banner of the screen. In the phone layout, the title is the main heading of the screen. With the switcher of the account, the main heading is in the content."
+    },
+    {
+      "id": "app-bar/header",
+      "level": "MUST",
+      "text": "The header is 56 px high, on the background fill, with a line of 1 px in the subtle line color at its bottom edge."
+    },
+    {
+      "id": "app-bar/end",
+      "level": "MUST",
+      "text": "Search and the account are at the end of the header. The breadcrumb is at the start, after the control of the sidebar."
+    },
+    {
+      "id": "app-bar/primary",
+      "level": "MUST",
+      "text": "On a primary screen, the bar is 52 px high with no line. The title is at the start, in the title-2 size with the strong weight."
+    },
+    {
+      "id": "app-bar/detail",
+      "level": "MUST",
+      "text": "On a detail screen, the bar is 52 px high with a line of 1 px at its bottom edge. Back is at the start. The title is at the center, in the title-3 size with the strong weight."
+    },
+    {
+      "id": "app-bar/switcher",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "The switcher is at the start of a bar of 52 px with no line. It shows the avatar of 32 px, the name of the current account, and a chevron. It is one button that opens the list of the accounts. Its name tells the action and the current account."
+    },
+    {
+      "id": "app-bar/back",
+      "level": "MUST",
+      "text": "The name of Back tells where it goes, for example Back to Orders. Its icon mirrors in a right-to-left layout."
+    },
+    {
+      "id": "app-bar/long-title",
+      "level": "MUST",
+      "text": "A long title or a long account name stays on one line and ends with an ellipsis. It never covers an action. In the header, a long name next to the mark does the same, and the breadcrumb keeps one quarter of the bar or more. Assistive technology reads the full text."
+    },
+    {
+      "id": "app-bar/target",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "text": "In the phone layout, each action is a target of 44 px, with an icon of 24 px."
+    },
+    {
+      "id": "app-bar/actions",
+      "level": "SHOULD",
+      "text": "In the phone layout, show two actions or less. Put the other actions in a menu."
+    },
+    {
+      "id": "app-bar/safe-area",
+      "level": "MUST",
+      "text": "The top safe area of the device adds to the height of the bar. The fill continues behind the status bar, and the content of the bar stays below it."
+    },
+    {
+      "id": "app-bar/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the start is at the right and the end is at the left. The title keeps the direction of its script, thus an ellipsis is at the end of the title."
+    },
+    {
+      "id": "app-bar/moment",
+      "level": "MUST",
+      "text": "The switcher of the account emits the moment press at the release. The bar emits no other moment: Back and the actions emit the moment press of their button."
+    },
+    {
+      "id": "app-bar/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The app bar starts a haptic or a sound directly."
+    }
+  ]
+}

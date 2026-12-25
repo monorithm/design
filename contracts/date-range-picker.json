@@ -273,7 +273,7 @@
     {
       "id": "date-range-picker/band",
       "level": "MUST",
-      "text": "The first day and the last day have the accent fill and the strong weight. A band in the accent tint connects them. A range of one day has no band."
+      "text": "The first day and the last day have the accent fill and the strong weight. A band in the accent tint connects them. A range of one day has no band. Each day of the range has the state pressed, also a day between the two ends."
     },
     {
       "id": "date-range-picker/calendar",
@@ -299,7 +299,7 @@
     {
       "id": "date-range-picker/field",
       "level": "MUST",
-      "text": "The trigger has the look of a text field: the medium height, the surface fill, the medium radius, and a border of 1 px in the field line color. The calendar icon is at the start side, and the chevron is at the end side."
+      "text": "The trigger has the look of a text field: the medium height, the surface fill, the medium radius, and a border of 1 px in the field line color. The calendar icon is at the start side, and the chevron is at the end side. At a large text size, the two dates wrap, and the trigger gets higher."
     },
     {
       "id": "date-range-picker/density",

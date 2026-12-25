@@ -296,7 +296,7 @@
       "classes": [
         "phone"
       ],
-      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search with the same options. A button named Done closes it. The search stays out of the safe areas of the device. When the phone turns, the open search stays with its text."
+      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search with the same options. A button named Done closes it. The search stays out of the safe areas of the device. When the phone turns, the open search stays with its text. After the search closes, the field has the container of the new width, and the focus stays where the user moved it."
     },
     {
       "id": "multi-combobox/layer",
@@ -338,7 +338,7 @@
     {
       "id": "multi-combobox/field",
       "level": "MUST",
-      "text": "With one line of chips, the box has the medium height of the density. The chips, the input, and the open button are on the same line."
+      "text": "With one line of chips, the box has the medium height of the density. The chips, the input, and the open button are on the same line. At a large text size, the line has the height of its text."
     },
     {
       "id": "multi-combobox/direction",

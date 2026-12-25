@@ -262,7 +262,7 @@
     {
       "id": "date-picker/value",
       "level": "MUST",
-      "text": "The value is one date in ISO 8601, for example 2026-10-27, in each locale and in each calendar. The time zone does not change it. The form sends this value. An empty field has no value. The limits can change after the user types: when they permit the date of the text, the app gets it. A date of the app that the limits do not permit stays, and the form sends it."
+      "text": "The value is one date in ISO 8601, for example 2026-10-27, in each locale and in each calendar. The time zone does not change it. The form sends this value. An empty field has no value. The limits can change after the user types: when they permit the date of the text, the app gets it. A date of the app that the limits do not permit stays, and the form sends it. But when the first or the last permitted day moves past the date, the form does not send: the date stays, and the field shows the error. For a date that the user selected, each new limit does this."
     },
     {
       "id": "date-picker/typed",
@@ -275,7 +275,7 @@
     {
       "id": "date-picker/format",
       "level": "MUST",
-      "text": "At rest, the field shows the month as a word, for example 27 Oct 2026. If the short date of a language has only numbers, the field shows the long name of the month. The placeholder shows the date sequence of the locale, for example DD/MM/YYYY. If the calendar has no month numbers, the placeholder shows a sample date."
+      "text": "At rest, the field shows the month as a word, for example 27 Oct 2026. If the short date of a language has only numbers, the field shows the long name of the month. The placeholder shows the date sequence of the locale, for example DD/MM/YYYY. If the field cannot read this sequence, for example in a calendar with no month numbers, the placeholder shows a sample date."
     },
     {
       "id": "date-picker/not-permitted",
@@ -285,7 +285,7 @@
     {
       "id": "date-picker/locale",
       "level": "MUST",
-      "text": "The locale gives the names of the months and of the days, the digits, the first day of the week, and the direction of the calendar. The app can set the first day of the week."
+      "text": "The locale gives the names of the months and of the days, the digits, the first day of the week, and the direction of the calendar. The app can set the first day of the week. If the platform has no correct dates for the language, the field has the usual language of the platform."
     },
     {
       "id": "date-picker/other-calendar",
@@ -329,7 +329,7 @@
     {
       "id": "date-picker/limits",
       "level": "MUST",
-      "text": "The app can set a first day, a last day, and days that are not permitted. The user cannot select a day that is not permitted. This day has the faint text color and no hover. With no limit of the app, the calendar stops at the first and at the last date of ISO 8601, in the years 0000 and 9999."
+      "text": "The app can set a first day, a last day, and days that are not permitted. The user cannot select a day that is not permitted. This day has the faint text color and no hover. With no limit of the app, the calendar stops at the first and at the last date of ISO 8601, in the years 0000 and 9999. If a limit has a time, only its day counts."
     },
     {
       "id": "date-picker/day-sign",
@@ -344,12 +344,12 @@
     {
       "id": "date-picker/density",
       "level": "MUST",
-      "text": "A day is 36 px for pointer and 44 px for touch. Each button of the box and of the calendar has the minimum target of the density or more."
+      "text": "A day is 36 px for pointer and 44 px for touch. Each button of the box and of the calendar has the minimum target of the density or more. If the short names of the days do not fit in the columns, the narrow names show. Assistive technology reads the full names."
     },
     {
       "id": "date-picker/month",
       "level": "MUST",
-      "text": "The title of the month is between the button for the previous month and the button for the next month. A button that goes to a month with no permitted day is disabled. The height of the calendar does not change between two months."
+      "text": "The title of the month is between the button for the previous month and the button for the next month. A button that goes to a month with no permitted day is disabled. The height of the calendar does not change between two months. If a title of the year does not fit, for example at a large text size, the titles have the short names of the months, and a longer title wraps."
     },
     {
       "id": "date-picker/system-picker",
@@ -428,7 +428,7 @@
     {
       "id": "date-picker/reset",
       "level": "MUST",
-      "text": "A reset of the form brings the first date back, and removes a text that is not a date and its error. If the field had no date at the start, it is empty again. A reset emits no moment. A part of a date in the date picker of the system goes away."
+      "text": "A reset of the form brings the first date back, and removes a text that is not a date and its error. If the field had no date at the start, it is empty again. A reset emits no moment. A part of a date in the date picker of the system goes away. The first date then counts as a new date of the app."
     },
     {
       "id": "date-picker/early-text",

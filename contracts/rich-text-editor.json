@@ -383,7 +383,7 @@
     {
       "id": "rich-text-editor/typing",
       "level": "MUST",
-      "text": "Typed marks make a format, and the marks go away: ** or __ for bold, * or _ for italic, ~~ for strikethrough, ` for inline code, - or * and a space for a bulleted list, 1. and a space for a numbered list, > and a space for a quote, and ``` and Enter for a code block."
+      "text": "Typed marks make a format, and the marks go away: ** or __ for bold, * or _ for italic, ~~ for strikethrough, ` for inline code, - or * and a space for a bulleted list, 1. and a space for a numbered list, > and a space for a quote, and ``` and Enter for a code block. After the marks of a text format, the next text does not have this format, also on a slow device."
     },
     {
       "id": "rich-text-editor/keys",

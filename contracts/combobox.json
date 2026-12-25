@@ -406,12 +406,12 @@
       "classes": [
         "phone"
       ],
-      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search: the input at the top, then the options. A button closes it. The search stays out of the safe areas of the device. A key that types on the closed field opens the search, and the search has each character. When the phone turns, the open search stays with its text."
+      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search: the input at the top, then the options. A button closes it. The search stays out of the safe areas of the device. A key that types on the closed field opens the search, and the search has each character. When the phone turns, the open search stays with its text. After the search closes, the field has the container of the new width, and the focus stays where the user moved it."
     },
     {
       "id": "combobox/density",
       "level": "MUST",
-      "text": "The text is 14 px for pointer and 16 px for touch. An option is 36 px high with no path, 44 px high with a path, and never less than the minimum target. Each button of the box has the minimum target of the density."
+      "text": "The text is 14 px for pointer and 16 px for touch. An option is 36 px high with no path, 44 px high with a path, and never less than the minimum target. Each button of the box has the minimum target of the density. At a large text size, no name, path, note, cause of a lock, or value is cut: each one wraps, and its option or its box gets higher."
     },
     {
       "id": "combobox/count",

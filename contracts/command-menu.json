@@ -360,6 +360,11 @@
       "text": "The menu has the raised fill, the overlay shadow, and the large radius. The input is 48 px high with a line below it, and the footer has a line above it."
     },
     {
+      "id": "command-menu/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the menu and the active command."
+    },
+    {
       "id": "command-menu/position",
       "level": "MUST",
       "text": "The menu is 560 px wide in the center of the window, and its top edge stays 96 px from the top. It does not move when the number of results changes. The list scrolls below its input."

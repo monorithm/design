@@ -123,6 +123,11 @@
       "text": "In a page with the margin of the app shell, the bar at the bottom edge can have no padding at its sides. Then the actions align with the content of the page, and the fill and the line go over the margin. The page does not become wider."
     },
     {
+      "id": "action-bar/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the line above a bar at the bottom edge."
+    },
+    {
       "id": "action-bar/keyboard-inset",
       "level": "MUST",
       "inputs": [

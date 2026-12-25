@@ -564,6 +564,11 @@
       "text": "When an input in the sheet gets the focus, the sheet goes to Full. When the keyboard closes, the sheet stays at Full."
     },
     {
+      "id": "bottom-sheet/focus-field",
+      "level": "MUST",
+      "text": "While the screen keyboard is open, the field with the focus goes to the middle of the content. Thus its label and the next field are in view, where the content permits it. The window does not move, and the header of the sheet stays in view, also when the user goes to the field with the arrows of the screen keyboard."
+    },
+    {
       "id": "bottom-sheet/footer",
       "level": "MUST",
       "text": "The footer stays at the bottom edge of the screen at each snap point. It is above the keyboard when the keyboard is open, and above the bottom safe area when the keyboard is closed."

@@ -47,6 +47,14 @@
     "column.gap": {
       "value": 16,
       "unit": "px"
+    },
+    "stacked.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "stacked.row.gap": {
+      "value": 16,
+      "unit": "px"
     }
   },
   "moments": [],
@@ -83,6 +91,11 @@
       "id": "key-value-list/wrap",
       "level": "MUST",
       "text": "A long key or a long value wraps in its column, also inside a long word. The key has half of the width or less. The text is never cut and it never covers the other column."
+    },
+    {
+      "id": "key-value-list/large-text",
+      "level": "MUST",
+      "text": "From a text size of 160 %, each value is below its key, at the start side. The two can have the full width, and the gap between two rows is 16 px. The sequence of the reading does not change."
     },
     {
       "id": "key-value-list/empty-value",

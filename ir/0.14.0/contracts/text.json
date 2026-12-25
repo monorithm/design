@@ -1,0 +1,213 @@
+{
+  "id": "text",
+  "name": "Text",
+  "status": "draft",
+  "class": "S",
+  "purpose": "Text gives the type scale and the text colors of the language to the words of an app: a heading, a text, and a link. Thus a screen selects a style by its name, and it types no size and no color.",
+  "variants": [
+    {
+      "name": "display",
+      "use": "The head of a profile or of a channel"
+    },
+    {
+      "name": "title-1",
+      "use": "The title of a page or of a screen"
+    },
+    {
+      "name": "title-2",
+      "use": "A statistic value or a price"
+    },
+    {
+      "name": "title-3",
+      "use": "The title of a section or of an item"
+    },
+    {
+      "name": "body-strong",
+      "use": "Emphasis, for example the name of a group"
+    },
+    {
+      "name": "body",
+      "use": "A text. The default"
+    },
+    {
+      "name": "small",
+      "use": "A row, a detail, or a help text"
+    },
+    {
+      "name": "caption",
+      "use": "A label, a time, or a short note"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "heading",
+      "role": "The title of a screen or of a section. It has a level in the structure of the page",
+      "optional": true
+    },
+    {
+      "part": "text",
+      "role": "A paragraph, or a part of a line",
+      "optional": true
+    },
+    {
+      "part": "link",
+      "role": "A link in a text, or a link alone on its line",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "display.size": "font-size.display",
+    "title-1.size": "font-size.title-1",
+    "title-2.size": "font-size.title-2",
+    "title-3.size": "font-size.title-3",
+    "body-strong.size": "font-size.body-strong",
+    "body.size": "font-size.body",
+    "small.size": "font-size.small",
+    "caption.size": "font-size.caption",
+    "title.weight": "font-weight.strong",
+    "title.color": "color.role.fg-strong",
+    "text.weight": "font-weight.regular",
+    "text.weight.strong": "font-weight.strong",
+    "text.color": "color.role.fg",
+    "text.color.strong": "color.role.fg-strong",
+    "text.color.secondary": "color.role.fg-2",
+    "text.color.muted": "color.role.fg-muted",
+    "text.color.success": "color.role.success-text",
+    "text.color.warning": "color.role.warning-text",
+    "text.color.danger": "color.role.danger-text",
+    "link.color": "color.role.accent-text",
+    "link.target": "size.target-min",
+    "link.radius": "radius.xs",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring",
+    "link.opacity.pressed": "opacity.link-pressed",
+    "link.color.secondary": "color.role.fg-2"
+  },
+  "geometry": {
+    "link.underline-offset": {
+      "value": 2,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At the release on a link, or at Enter"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "text/heading",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "A heading has a level that tells its place in the structure of the page: 1 for the title of the screen, and 2 for a section. The size is a separate choice. Thus the level is correct also when the size is different."
+    },
+    {
+      "id": "text/scale",
+      "level": "MUST",
+      "text": "The size and the line height follow the density. Display is 32 px for pointer and 30 px for touch, title-1 24 and 28, title-2 20 and 22, title-3 16 and 17, body 14 and 16, small 13 and 14, and caption 12 and 13."
+    },
+    {
+      "id": "text/letter-spacing",
+      "level": "MUST",
+      "text": "The letter spacing is a multiple of the font size, and it does not change with the density. Display has -0.03, title-2 and body -0.02, and title-1, title-3, body-strong, and small -0.01. Caption has 0. Each text of 12 px or less and each text in the code font also have 0."
+    },
+    {
+      "id": "text/scripts",
+      "level": "MUST",
+      "text": "Only the Latin script has the letter spacing: each other script has 0. The line height of body is 20 px for pointer and 22 px for touch in Latin, Cyrillic, and Greek. It is 24 and 28 in Arabic, Devanagari, Bengali, and Thai, 22 and 24 in Hebrew, and 22 and 26 in Chinese, Japanese, and Korean. The other styles grow in the same way. The fonts are Inter, the Noto Sans font of the script, and the font of the system. The language tag of the text selects the script, also for a part in a different language."
+    },
+    {
+      "id": "text/user-size",
+      "level": "MUST",
+      "text": "Each text follows the text size that the user sets in the system or in the browser. A title grows by 60% of the change, and it is never smaller than the body text. The label of a bar with a fixed place, for example the tab bar, stops at 130%. At 200%, no text is cut, and a control is as high as its text or higher."
+    },
+    {
+      "id": "text/weight",
+      "level": "MUST",
+      "text": "The display size, the titles, and body-strong have the strong weight. Body, small, and caption have the regular weight. One name or one value in a text can have the strong weight."
+    },
+    {
+      "id": "text/color",
+      "level": "MUST",
+      "text": "The display size and the titles have the strong text color, and the other styles have the text color. A text can have a different text color of the language: strong, secondary, muted, success, warning, or danger."
+    },
+    {
+      "id": "text/signal",
+      "level": "SHOULD",
+      "text": "When a text has a signal color, its words also tell the signal, for example In stock."
+    },
+    {
+      "id": "text/use",
+      "level": "SHOULD",
+      "text": "Use sentence case. Use one title-1 on a screen. For a long text and for the formatted text of a user, use prose. For the help text or the error of a field, use the field."
+    },
+    {
+      "id": "text/numbers",
+      "level": "MUST",
+      "text": "A price, a count, or a time that changes or that is in a column can have tabular figures. Then its width does not change with its digits."
+    },
+    {
+      "id": "text/lines",
+      "level": "MUST",
+      "text": "A text is not wider than its box, and a word that is longer than its line continues on the next line. A text can have a limit of lines: then it ends with an ellipsis, and assistive technology reads all of it. While a link in the text has keyboard focus, all the lines show."
+    },
+    {
+      "id": "text/web-row",
+      "level": "MUST",
+      "text": "On the web, a row, a grid, or a table does not divide a short word or a price: a text is not narrower than its longest word. When the text can contain a very long word, for example an address, the app lets the text become narrower. A text with a limit of lines can become narrower in a row, and it ends with an ellipsis."
+    },
+    {
+      "id": "text/direction",
+      "level": "MUST",
+      "text": "A text aligns with the start edge: the right edge in a right-to-left layout. It can also align with the center or with the end edge."
+    },
+    {
+      "id": "text/link-sign",
+      "level": "MUST",
+      "text": "A link in a text has the accent text color and an underline, thus color is not the only sign. A link alone on its line has the accent text color, and an underline at hover. In a bar, a link alone can have the secondary text color, for example Help. A pressed link has an opacity of 0.8."
+    },
+    {
+      "id": "text/link-target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "A link alone on its line is a target of the minimum size of the density or more, on each axis. A link in a text does not change the line height."
+    },
+    {
+      "id": "text/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access"
+      ],
+      "text": "Keyboard focus on a link shows the focus ring of the language: 2 px in the ring color, 2 px from the link. A pointer press shows no ring. A heading and a text are not in the focus order. When the app moves the focus to a heading after a change of the screen, the heading shows no ring."
+    },
+    {
+      "id": "text/moment",
+      "level": "MUST",
+      "text": "A press on a link emits the moment press. A heading and a text emit no moment."
+    },
+    {
+      "id": "text/no-direct-feedback",
+      "level": "NEVER",
+      "text": "A link starts a haptic or a sound directly."
+    }
+  ]
+}
