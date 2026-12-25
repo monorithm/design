@@ -1,0 +1,176 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "app-shell",
+  "name": "App shell",
+  "status": "draft",
+  "class": "L",
+  "purpose": "An app shell is the frame of each screen: the app bar, the primary navigation, and the content. The width of the window sets the container of the navigation.",
+  "anatomy": [
+    {
+      "part": "skip",
+      "role": "A link that moves the focus to the content"
+    },
+    {
+      "part": "header",
+      "role": "The app bar, at the top edge of the window",
+      "optional": true
+    },
+    {
+      "part": "sidebar",
+      "role": "The navigation in a window of 1024 px or more"
+    },
+    {
+      "part": "rail",
+      "role": "The navigation in a window of 768 to 1023 px, and in place of a collapsed sidebar"
+    },
+    {
+      "part": "tab-bar",
+      "role": "The navigation in a window narrower than 768 px"
+    },
+    {
+      "part": "toggle",
+      "role": "Changes the sidebar to the rail, and back",
+      "optional": true
+    },
+    {
+      "part": "content",
+      "role": "The content of the screen"
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction"
+  ],
+  "tokens": {
+    "fill": "color.role.bg",
+    "text": "color.role.fg",
+    "tablet": "breakpoint.tablet",
+    "desktop": "breakpoint.desktop",
+    "header.height": "size.header",
+    "content.max-width": "size.content-max-width",
+    "content.margin": "space.page-margin",
+    "skip.fill": "color.role.primary",
+    "skip.color": "color.role.primary-fg",
+    "skip.height": "size.control-md",
+    "skip.radius": "radius.md"
+  },
+  "geometry": {
+    "content.padding-block": {
+      "value": 24,
+      "unit": "px"
+    },
+    "content.narrow-margin": {
+      "value": 16,
+      "unit": "px"
+    },
+    "skip.offset": {
+      "value": 8,
+      "unit": "px"
+    },
+    "skip.padding": {
+      "value": 12,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "app-shell/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows one banner, one navigation landmark with a name, and one main region. A container that does not show is not in the tree and not in the focus order."
+    },
+    {
+      "id": "app-shell/layouts",
+      "level": "MUST",
+      "text": "From 1024 px, the navigation is the sidebar. From 768 to 1023 px, it is the rail. Below 768 px, it is the tab bar. Only one of them shows at a time."
+    },
+    {
+      "id": "app-shell/destinations",
+      "level": "MUST",
+      "text": "One list of destinations feeds the three containers. A destination has the same label, icon, count, and sequence in each of them."
+    },
+    {
+      "id": "app-shell/tab-bar-list",
+      "level": "SHOULD",
+      "text": "Show three to five destinations in the tab bar. Give each other destination a link on one of these screens."
+    },
+    {
+      "id": "app-shell/keep",
+      "level": "MUST",
+      "text": "When the width of the window changes, the current destination, the content, and the scroll position stay."
+    },
+    {
+      "id": "app-shell/detail",
+      "level": "MUST",
+      "text": "Below 768 px, a detail screen shows no tab bar. In a wider window, the sidebar or the rail stays."
+    },
+    {
+      "id": "app-shell/collapse",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer",
+        "screen-reader"
+      ],
+      "text": "From 1024 px, the toggle changes the sidebar to the rail, and back. It tells assistive technology if the sidebar is expanded, and it keeps the focus. Below 1024 px, the toggle does not show."
+    },
+    {
+      "id": "app-shell/skip",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The first focus stop is a link that skips to the content. It shows only when it has the focus. It moves the focus to the content."
+    },
+    {
+      "id": "app-shell/sticky",
+      "level": "MUST",
+      "text": "While the content scrolls, the app bar stays at the top edge of the window, and the tab bar stays at the bottom edge. The sidebar and the rail stay between the app bar and the bottom edge."
+    },
+    {
+      "id": "app-shell/focus-hidden",
+      "level": "NEVER",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The app bar or the tab bar covers the element that gets the focus."
+    },
+    {
+      "id": "app-shell/content",
+      "level": "MUST",
+      "text": "The content is not wider than 1200 px, and it is at the center of the space next to the navigation. It has the page margin at each side, and 16 px below 768 px. A screen can also use the full space."
+    },
+    {
+      "id": "app-shell/narrow",
+      "level": "MUST",
+      "text": "In a window of 320 px, the screen does not scroll sideways."
+    },
+    {
+      "id": "app-shell/safe-area",
+      "level": "MUST",
+      "text": "The bars and the content stay out of the safe areas of the device at each edge."
+    },
+    {
+      "id": "app-shell/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the sidebar and the rail are at the right."
+    },
+    {
+      "id": "app-shell/moment",
+      "level": "MUST",
+      "text": "The shell emits no moment. A destination emits select, and the toggle emits the moment press of its button. A change of the layout emits none."
+    },
+    {
+      "id": "app-shell/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The app shell starts a haptic or a sound directly."
+    }
+  ]
+}

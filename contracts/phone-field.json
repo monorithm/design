@@ -1,0 +1,304 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "phone-field",
+  "name": "Phone field",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A phone field is a country selector with search, and an input for the national number. It keeps one value: the number in E.164. Use it each time an app asks for a phone number.",
+  "anatomy": [
+    {
+      "part": "field",
+      "role": "The label, the box, and the help text or the error"
+    },
+    {
+      "part": "label",
+      "role": "The name of the field, above the box"
+    },
+    {
+      "part": "country",
+      "role": "The button at the start side of the box: the region code, the country code, and a down chevron. It opens the country list"
+    },
+    {
+      "part": "input",
+      "role": "The input for the national number"
+    },
+    {
+      "part": "help",
+      "role": "One line of help text below the box: an example number of the country",
+      "optional": true
+    },
+    {
+      "part": "error",
+      "role": "The error text with an error icon. It replaces the help text",
+      "optional": true
+    },
+    {
+      "part": "list",
+      "role": "The raised surface with a search input and the countries. On a phone, a full screen"
+    },
+    {
+      "part": "option",
+      "role": "One country: its name, and its country code in the muted text color"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "selected",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "field.height": "size.control-md",
+    "field.fill": "color.role.surface",
+    "field.border": "color.role.field-line",
+    "field.border.hover": "color.role.fg-muted",
+    "field.radius": "radius.md",
+    "value.size": "font-size.body",
+    "value.color": "color.role.fg",
+    "placeholder.color": "color.role.fg-muted",
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "label.color": "color.role.fg-2",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.color": "color.role.danger-text",
+    "error.border": "color.role.danger",
+    "error.focus.ring": "color.role.danger-soft",
+    "focus.border": "color.role.ring",
+    "focus.ring": "color.role.accent-soft",
+    "focus.ring.width": "focus.field-ring-width",
+    "disabled.opacity": "opacity.disabled",
+    "disabled.fill": "color.role.bg",
+    "color.duration": "duration.fast",
+    "color.easing": "easing.standard",
+    "country.size": "font-size.body",
+    "country.color": "color.role.fg",
+    "country.fill.hover": "color.role.hover",
+    "country.separator": "color.role.line",
+    "country.chevron": "color.role.fg-muted",
+    "country.focus": "color.role.ring",
+    "code.color": "color.role.fg-muted"
+  },
+  "geometry": {
+    "field.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "field.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "field.padding": {
+      "value": 10,
+      "unit": "px"
+    },
+    "country.padding": {
+      "value": 10,
+      "unit": "px"
+    },
+    "country.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "country.chevron": {
+      "value": 12,
+      "unit": "px"
+    },
+    "country.separator": {
+      "value": 1,
+      "unit": "px"
+    },
+    "list.width": {
+      "value": 320,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.gap": {
+      "value": 6,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When the country list opens"
+    },
+    {
+      "moment": "select",
+      "when": "When the user selects a different country in the list"
+    },
+    {
+      "moment": "close",
+      "when": "When the country list closes"
+    },
+    {
+      "moment": "error",
+      "when": "When the field shows its error"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "phone-field/value",
+      "level": "MUST",
+      "text": "The field keeps one value in E.164: a plus sign, the country code, and the national number, with a maximum of 15 digits. An empty field and a number that is not complete have no value. The form sends the value, not the text of the input."
+    },
+    {
+      "id": "phone-field/default-country",
+      "level": "MUST",
+      "text": "The country at the start is the country of the value. With no value, it is the region of the locale. The field never reads the location of the user."
+    },
+    {
+      "id": "phone-field/international",
+      "level": "MUST",
+      "text": "A typed or pasted number that starts with a plus sign selects its country, and the input keeps the national number. If the app accepts only some countries, a number of a different country stays as the user typed it, and the error tells the cause."
+    },
+    {
+      "id": "phone-field/signs",
+      "level": "MUST",
+      "text": "The field accepts spaces, hyphens, brackets, the national prefix (for example the 0 at the start), and the digits of the locale. It removes them from the value. It never tells the user to remove them."
+    },
+    {
+      "id": "phone-field/format",
+      "level": "MUST",
+      "text": "When the focus goes away, the input shows a complete number in the groups of its country. The text does not change while the user types. A text that is not a complete number stays as the user typed it."
+    },
+    {
+      "id": "phone-field/country-button",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The button shows the region code and the country code, never only a flag. It has the full height of the box, and a line of 1 px separates it from the input. Its accessible name has the name of the country, the code, and the action."
+    },
+    {
+      "id": "phone-field/list",
+      "level": "MUST",
+      "text": "Each country shows its name in the language of the locale and its code. The names are in the alphabetical sequence of the locale. The selected country has a check."
+    },
+    {
+      "id": "phone-field/search",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer",
+        "touch"
+      ],
+      "text": "The list has a search input, and the focus goes there when the list opens. The search finds the name, the start of the code with or without a plus sign, and the region code. When no country matches, the list tells the user what to do."
+    },
+    {
+      "id": "phone-field/select",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer",
+        "touch"
+      ],
+      "text": "After the user selects a country, the focus goes to the number input and the typed number stays. After Escape, the country does not change, and the focus goes back to the button."
+    },
+    {
+      "id": "phone-field/error-timing",
+      "level": "MUST",
+      "text": "The field examines the number when the focus leaves the box, and when the form sends. It never shows a new error while the user types. The error goes away when the number is complete."
+    },
+    {
+      "id": "phone-field/error-text",
+      "level": "MUST",
+      "text": "The error tells the number of digits after the country code and gives an example. It has an error icon and the danger text color, and the border of the box has the danger color. Assistive technology reads the error with the input."
+    },
+    {
+      "id": "phone-field/input",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "text": "The input opens the phone keypad and accepts the autofill of a national number. A paste is always permitted."
+    },
+    {
+      "id": "phone-field/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows a text input with the label as its name, and a control that opens the country list. The help text is the description of the input."
+    },
+    {
+      "id": "phone-field/screen",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "classes": [
+        "phone"
+      ],
+      "text": "At a width of less than 768 px, the country list is a full-screen search, with the search input at the top. In a wider window, it is a popover of 320 px, 4 px from the box."
+    },
+    {
+      "id": "phone-field/density",
+      "level": "MUST",
+      "text": "The box is 32 px high for pointer and 44 px high for touch. The text is 14 px for pointer and 16 px for touch."
+    },
+    {
+      "id": "phone-field/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the country button is at the right. The code and the number keep their left-to-right sequence."
+    },
+    {
+      "id": "phone-field/motion",
+      "level": "MUST",
+      "text": "The country list fades in for 150 ms from scale 0.98 and an offset of 4 px, and fades out for 100 ms. With reduced motion, it only fades."
+    },
+    {
+      "id": "phone-field/moment",
+      "level": "MUST",
+      "text": "The country list emits the moments open and close. A different country from the list emits the moment select. The error emits the moment error one time when it shows. A key that types emits no moment."
+    },
+    {
+      "id": "phone-field/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The phone field starts a haptic or a sound directly."
+    },
+    {
+      "id": "phone-field/disabled",
+      "level": "MUST",
+      "text": "A disabled phone field has the disabled opacity and the background fill. Its button does not open the list, and the form does not send its value."
+    },
+    {
+      "id": "phone-field/tv",
+      "level": "SHOULD",
+      "inputs": [
+        "remote"
+      ],
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, the country list is a side panel. Back closes it."
+    },
+    {
+      "id": "phone-field/car",
+      "level": "SHOULD",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, the number comes from the contacts or from voice. The country list does not open when the car moves."
+    },
+    {
+      "id": "phone-field/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, the country is the region of the phone. A spoken number with a plus sign selects its country."
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "id": "multi-combobox",
+  "name": "Multi-combobox",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A multi-combobox is a combobox for more than one value. Each selected value becomes a chip in the field, and the list stays open after a selection. Use it for example for delivery regions.",
+  "anatomy": [
+    {
+      "part": "field",
+      "role": "The label, the box with the chips and the input, and the help text or the error"
+    },
+    {
+      "part": "label",
+      "role": "The name of the field, above the box"
+    },
+    {
+      "part": "chip",
+      "role": "One selected value in the box: its name and a remove button"
+    },
+    {
+      "part": "remove",
+      "role": "The button in a chip that removes the value"
+    },
+    {
+      "part": "more",
+      "role": "The number of selected values that have no chip: + 2 more",
+      "optional": true
+    },
+    {
+      "part": "input",
+      "role": "The text input for the query, after the chips"
+    },
+    {
+      "part": "open",
+      "role": "A button with a down chevron that opens and closes the list"
+    },
+    {
+      "part": "help",
+      "role": "One line of help text below the box",
+      "optional": true
+    },
+    {
+      "part": "error",
+      "role": "The error text with an error icon. It replaces the help text",
+      "optional": true
+    },
+    {
+      "part": "list",
+      "role": "The raised surface with the options, 4 px from the box. On a phone, a full screen"
+    },
+    {
+      "part": "count",
+      "role": "The number of selected values, above the options: 2 of 16 selected"
+    },
+    {
+      "part": "option",
+      "role": "One item of the list: a checkbox and its name"
+    },
+    {
+      "part": "checkbox",
+      "role": "The sign that the user can select more than one option"
+    },
+    {
+      "part": "done",
+      "role": "The button that closes the full-screen search on a phone"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "selected",
+    "loading",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "field.height": "size.control-md",
+    "field.fill": "color.role.surface",
+    "field.border": "color.role.field-line",
+    "field.border.hover": "color.role.fg-muted",
+    "field.radius": "radius.md",
+    "value.size": "font-size.body",
+    "value.color": "color.role.fg",
+    "placeholder.color": "color.role.fg-muted",
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "label.color": "color.role.fg-2",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.color": "color.role.danger-text",
+    "error.border": "color.role.danger",
+    "error.focus.ring": "color.role.danger-soft",
+    "focus.border": "color.role.ring",
+    "focus.ring": "color.role.accent-soft",
+    "focus.ring.width": "focus.field-ring-width",
+    "disabled.opacity": "opacity.disabled",
+    "disabled.fill": "color.role.bg",
+    "color.duration": "duration.fast",
+    "color.easing": "easing.standard",
+    "chevron.size": "size.icon",
+    "chevron.color": "color.role.fg-2",
+    "chip.fill": "color.role.selected",
+    "chip.radius": "radius.sm",
+    "chip.size": "font-size.small",
+    "chip.color": "color.role.fg-strong",
+    "remove.color": "color.role.fg-2",
+    "remove.fill.hover": "color.role.pressed",
+    "remove.target": "size.target-min",
+    "checkbox.border": "color.role.field-line",
+    "checkbox.fill": "color.role.surface",
+    "checkbox.fill.selected": "color.role.accent",
+    "checkbox.mark": "color.role.accent-fg"
+  },
+  "geometry": {
+    "field.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "field.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "field.icon-inset": {
+      "value": 10,
+      "unit": "px"
+    },
+    "field.padding": {
+      "value": 10,
+      "unit": "px"
+    },
+    "field.end": {
+      "value": 4,
+      "unit": "px"
+    },
+    "button.radius": {
+      "value": 6,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "chip.height": {
+      "value": 1.5,
+      "of": "size.control-unit"
+    },
+    "chip.padding-start": {
+      "value": 8,
+      "unit": "px"
+    },
+    "chip.padding-end": {
+      "value": 2,
+      "unit": "px"
+    },
+    "chip.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "remove.size": {
+      "value": 1.25,
+      "of": "size.control-unit"
+    },
+    "remove.icon": {
+      "value": 12,
+      "unit": "px"
+    },
+    "remove.radius": {
+      "value": 4,
+      "unit": "px"
+    },
+    "input.min-width": {
+      "value": 120,
+      "unit": "px"
+    },
+    "checkbox.size": {
+      "value": 1,
+      "of": "size.control-unit"
+    },
+    "checkbox.radius": {
+      "value": 4,
+      "unit": "px"
+    },
+    "checkbox.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "checkbox.mark": {
+      "value": 0.75,
+      "of": "size.control-unit"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When the list opens"
+    },
+    {
+      "moment": "select",
+      "when": "When a value is added or removed: an option, a remove button, or Backspace"
+    },
+    {
+      "moment": "close",
+      "when": "When the list closes"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "multi-combobox/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the input as a combobox with the label as its name. The list is a listbox with more than one value. Each option has its name and its selected state."
+    },
+    {
+      "id": "multi-combobox/chip",
+      "level": "MUST",
+      "text": "Each selected value is a chip in the box: the name and a remove button. The box grows when the chips use more than one line."
+    },
+    {
+      "id": "multi-combobox/more",
+      "level": "MUST",
+      "text": "With more than three values, the box shows three chips and the number of the other values, for example + 2 more. Assistive technology can read the names of all the values."
+    },
+    {
+      "id": "multi-combobox/stay-open",
+      "level": "MUST",
+      "text": "The list stays open after a selection. The focus stays in the input. The query stays, and its text is selected: the next key replaces it."
+    },
+    {
+      "id": "multi-combobox/checkbox",
+      "level": "MUST",
+      "text": "Each option has a checkbox at its start side. A selected option has the accent fill and a check. A second selection of the option removes the value."
+    },
+    {
+      "id": "multi-combobox/backspace",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Backspace in an empty input removes the last value. Backspace in an input with text removes only text."
+    },
+    {
+      "id": "multi-combobox/remove",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "The remove button has the name of its value: Remove Volta. After the press, the focus goes to the input. The target of the button has the minimum target of the density."
+    },
+    {
+      "id": "multi-combobox/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The keys are the keys of the combobox: the arrows move the active option, Enter adds or removes the active option, Escape closes the list, and Tab moves the focus out and does not select. A second Escape removes the text, not the values."
+    },
+    {
+      "id": "multi-combobox/count",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The list shows the number of the selected values and of all the options. Assistive technology tells each value that the user adds or removes, and the number of results after the typing stops."
+    },
+    {
+      "id": "multi-combobox/match",
+      "level": "MUST",
+      "text": "The match, the bold part of the name, the locked option, the empty query, the loading, the empty result, and the error of the list obey the rules of the combobox."
+    },
+    {
+      "id": "multi-combobox/screen",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "classes": [
+        "phone"
+      ],
+      "text": "At a width of less than 768 px, a tap on the box opens a full-screen search with the same options. A button named Done closes it."
+    },
+    {
+      "id": "multi-combobox/form",
+      "level": "MUST",
+      "text": "The form sends each selected value under the name of the field."
+    },
+    {
+      "id": "multi-combobox/field",
+      "level": "MUST",
+      "text": "With one line of chips, the box has the medium height of the density. The chips, the input, and the open button are on the same line."
+    },
+    {
+      "id": "multi-combobox/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the chips start at the right, and the remove button is at the left of the name."
+    },
+    {
+      "id": "multi-combobox/motion",
+      "level": "MUST",
+      "text": "The list fades in for 150 ms from scale 0.98 and an offset of 4 px, and fades out for 100 ms. With reduced motion, it only fades."
+    },
+    {
+      "id": "multi-combobox/moment",
+      "level": "MUST",
+      "text": "A value that is added or removed emits the moment select. The list emits open and close. A move of the active option emits no moment."
+    },
+    {
+      "id": "multi-combobox/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The multi-combobox starts a haptic or a sound directly."
+    },
+    {
+      "id": "multi-combobox/disabled",
+      "level": "MUST",
+      "text": "A disabled multi-combobox has the disabled opacity and the background fill. Its list does not open, and its chips have no remove button. The help text tells the cause."
+    },
+    {
+      "id": "multi-combobox/error",
+      "level": "MUST",
+      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color."
+    }
+  ]
+}

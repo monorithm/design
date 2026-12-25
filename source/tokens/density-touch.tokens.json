@@ -177,6 +177,13 @@
         "unit": "px"
       },
       "$description": "The title of the header of an accordion section"
+    },
+    "command-input": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "The text of the input of the command menu"
     }
   },
   "space": {
@@ -281,6 +288,13 @@
         "unit": "px"
       },
       "$description": "The line height of the title of an accordion section"
+    },
+    "command-input": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "The line height of the input of the command menu"
     }
   }
 }
