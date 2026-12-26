@@ -176,6 +176,11 @@
       "text": "Bold text has the weight 600, because 500 is too near to 400 in a long text. No other text of the language has this weight."
     },
     {
+      "id": "prose/italic",
+      "level": "MUST",
+      "text": "In a script with no italic form, for example Arabic or Japanese, italic text stays upright and has the weight 500. Text that is also bold keeps the weight 600. The language of each part decides, and the app can give a part of an emphasis a different form."
+    },
+    {
       "id": "prose/wrap",
       "level": "MUST",
       "text": "A long word or a long address breaks at the end of the line. Thus the page does not scroll horizontally."

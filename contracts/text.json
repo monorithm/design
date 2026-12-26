@@ -133,9 +133,19 @@
       "text": "Only the Latin script has the letter spacing: each other script has 0. The line height of body is 20 px for pointer and 22 px for touch in Latin, Cyrillic, and Greek. It is 24 and 28 in Arabic, Devanagari, Bengali, and Thai, 22 and 24 in Hebrew, and 22 and 26 in Chinese, Japanese, and Korean. The other styles grow in the same way. The fonts are Inter, the Noto Sans font of the script, and the font of the system. The language tag of the text selects the script, also for a part in a different language."
     },
     {
+      "id": "text/emphasis",
+      "level": "MUST",
+      "text": "An emphasis is italic, but Arabic, Hebrew, Chinese, Japanese, and Korean have no italic form. A text in these scripts is never slanted, and its emphasis has the strong weight. In a bold text, it keeps the bold weight. The language tag of the text decides, also for a part in a different language. The app can give an emphasis a different look. The styles for an emphasis do not change the look of other parts of the app."
+    },
+    {
+      "id": "text/copy",
+      "level": "MUST",
+      "text": "A copied emphasis stays an emphasis in a different application: an italic word is also italic there. Only a word in a script with no italic form can be upright there."
+    },
+    {
       "id": "text/user-size",
       "level": "MUST",
-      "text": "Each text follows the text size that the user sets in the system or in the browser. A title grows by 60% of the change, and it is never smaller than the body text. The label of a bar with a fixed place, for example the tab bar, stops at 130%. At 200%, no text is cut, and a control is as high as its text or higher."
+      "text": "Each text follows the text size that the user sets in the system or in the browser. A title grows by 60% of the change, and it is never smaller than the body text. A text in a place that does not grow stops at a maximum. The text of a bar with a fixed place, for example the tab bar, stops at 130%. The captions of a video, the type on the page of a document, the number of a step, and the initials and the count of an avatar also stop. The clause of each component gives its maximum. At 200%, no text is cut, and a control is as high as its text or higher."
     },
     {
       "id": "text/weight",

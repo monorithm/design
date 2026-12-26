@@ -122,11 +122,13 @@
     },
     "tv.label.size": {
       "value": 24,
-      "unit": "px"
+      "unit": "px",
+      "text": true
     },
     "tv.label.line-height": {
       "value": 32,
-      "unit": "px"
+      "unit": "px",
+      "text": true
     }
   },
   "moments": [

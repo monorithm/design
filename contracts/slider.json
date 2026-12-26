@@ -137,6 +137,11 @@
       "text": "The slider shows its value at the end of the label row, in the strong text color with tabular figures. The app gives the format, for example a currency, and the locale gives the digits. The same text is the value for assistive technology."
     },
     {
+      "id": "slider/minus",
+      "level": "MUST",
+      "text": "A negative value has the true minus sign, not a hyphen, on the screen and for assistive technology. Zero has no minus sign, also when it comes from a rounded number. The form sends the plain number. A text that the app writes stays as it is."
+    },
+    {
       "id": "slider/limits",
       "level": "MUST",
       "text": "The slider can show its two limits below the track, in the caption size and the muted text color. The minimum is at the start side, and the maximum is at the end side."

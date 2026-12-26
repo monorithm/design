@@ -184,7 +184,7 @@
     {
       "id": "option-group/error",
       "level": "MUST",
-      "text": "The error replaces the help text, with an error icon before the text. The border of each available option takes the danger color, and the group has the invalid state. A selection does not remove the error: the app removes it."
+      "text": "The error replaces the help text, with an error icon before the text. The border of each available option takes the danger color, and the group has the invalid state. A selection does not remove the error: the app removes it. If the user leaves the group with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the group operates."
     },
     {
       "id": "option-group/moment",

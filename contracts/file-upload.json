@@ -319,7 +319,7 @@
     {
       "id": "file-upload/form",
       "level": "MUST",
-      "text": "The form sends the value of each file that is ready, in the sequence of the files. A reset of the form brings the first files back and stops the uploads. The error of the form replaces the help text. It has an icon, and the place for new files takes the danger color."
+      "text": "The form sends the value of each file that is ready, in the sequence of the files. A reset of the form brings the first files back and stops the uploads. The error of the form replaces the help text. It has an icon, and the place for new files takes the danger color. If the user leaves the field with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the field operates."
     },
     {
       "id": "file-upload/announce",

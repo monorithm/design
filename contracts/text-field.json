@@ -182,7 +182,8 @@
     },
     "hint.text": {
       "value": 11,
-      "unit": "px"
+      "unit": "px",
+      "text": true
     },
     "warning.icon": {
       "value": 14,
@@ -334,7 +335,7 @@
     {
       "id": "text-field/error-timing",
       "level": "MUST",
-      "text": "The field shows an error only after the user moves the focus away from the field, or sends the form. It never shows an error at each key. A press on its label keeps the focus in the field. An action that sends the form with no check, for example \"Save the draft\", shows no error. An error of the app shows immediately, but while the user types it waits until the end of the edit. When the value becomes correct, the error goes away immediately, also when the app changes the value."
+      "text": "The field shows an error only after the user moves the focus away from the field, or sends the form. It never shows an error at each key. A press on its label keeps the focus in the field. An action that sends the form with no check, for example \"Save the draft\", shows no error. An error of the app shows immediately, but while the user types it waits until the end of the edit. When the value becomes correct, the error goes away immediately, also when the app changes the value. Only a press that moves the focus makes a change of the error wait."
     },
     {
       "id": "text-field/press",
@@ -343,7 +344,7 @@
         "pointer",
         "touch"
       ],
-      "text": "If the user leaves the field with a press, the message shows after the end of the press. Thus it does not move a control away from the pointer, and one press operates."
+      "text": "If the user leaves the field with a press, a message that comes, changes, or goes away waits for the end of the press. This also applies to a message of the app. Thus it does not move a control away from the pointer, and one press operates."
     },
     {
       "id": "text-field/error-sign",
@@ -487,7 +488,7 @@
     {
       "id": "text-field/hint-look",
       "level": "MUST",
-      "text": "The keyboard hint is a key cap. It has the selected fill and a line of 1 px in the strong line color at its bottom edge, and it has no other border. Its text is the mono font at 11 px, in the secondary text color."
+      "text": "The keyboard hint is a key cap. It has the selected fill and a line of 1 px in the strong line color at its bottom edge, and it has no other border. Its text is the mono font at 11 px, in the secondary text color. The key cap grows with its text."
     },
     {
       "id": "text-field/other-fields",
@@ -538,6 +539,14 @@
       "id": "text-field/direction-end",
       "level": "MUST",
       "text": "In a right-to-left layout, the keyboard hint and the counter are at the left. Digits, phone numbers, and codes keep their left-to-right order."
+    },
+    {
+      "id": "text-field/language",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "A value can have its own language, for example an address in Japanese in an English page. The value and the placeholder then have the voice, the font, and the direction of that language. The label, the help text, and the error keep the language of the page."
     },
     {
       "id": "text-field/motion",
@@ -706,6 +715,11 @@
       "id": "text-field/money-negative",
       "level": "MUST",
       "text": "A money field shows and sends a negative amount that the app gives, and the user can write this amount again. The user can type a different negative amount only if the app permits it, for example for a refund. Then the keyboard of a phone has a minus sign."
+    },
+    {
+      "id": "text-field/money-minus",
+      "level": "MUST",
+      "text": "A negative amount has the true minus sign, not a hyphen. The user can type or paste the two signs, and the form sends the plain integer. A copy of the amount has a hyphen as the sign, also when the user cuts the amount. Thus a spreadsheet reads it as a number. Some browsers let the user select the amount of a disabled field, but do not let the field change the copy. The copy then has the true minus sign."
     },
     {
       "id": "text-field/money-error",

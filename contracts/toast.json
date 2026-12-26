@@ -196,7 +196,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows the area of the toasts as a region with a name, for example Notifications. Each toast is a status message. A danger toast is an alert."
+      "text": "The accessibility tree shows the area of the toasts as a region with a name, for example Notifications. Each toast is a status message. A danger toast is an alert. When a toast shows while a modal surface is open or closes, the live region of the announcer tells its message, and a danger toast is a status message. Thus the user hears each message one time."
     },
     {
       "id": "toast/announce",

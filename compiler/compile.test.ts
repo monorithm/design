@@ -226,6 +226,11 @@ test('the IR has the scripts: only Latin has the letter spacing, and each script
   ])
 })
 
+test('Arabic, Hebrew, Chinese, Japanese, and Korean have no italic form', () => {
+  const codes = scripts().scripts.filter((s) => !s.italic).map((s) => s.code)
+  assert.deepEqual(codes, ['Arab', 'Hebr', 'Hans', 'Hant', 'Jpan', 'Kore'])
+})
+
 test('a scale goes up to the next multiple, and the scale 1 changes nothing', () => {
   assert.deepEqual([scaled(17, 1, 2), scaled(17, 1.19, 2), scaled(20, 1.1, 2), scaled(20, 1.19, 2)], [17, 22, 22, 24])
 })

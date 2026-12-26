@@ -175,6 +175,11 @@
       "text": "The number has the strong weight, the strong text color, and tabular figures. It is 14 px for pointer and 16 px for touch. It is at the center of a space of 36 px or more. Thus the buttons do not move at each step."
     },
     {
+      "id": "stepper/minus",
+      "level": "MUST",
+      "text": "A negative number has the true minus sign, not a hyphen. Zero has no minus sign, also when it comes from a rounded number. The form sends the plain number. A text that the app writes stays as it is."
+    },
+    {
       "id": "stepper/focus",
       "level": "MUST",
       "inputs": [
@@ -196,7 +201,7 @@
     {
       "id": "stepper/error",
       "level": "MUST",
-      "text": "The error replaces the help text, with an error icon before the text. The line around the control takes the danger color, and the group has the invalid state. Thus a form with this error does not send its data."
+      "text": "The error replaces the help text, with an error icon before the text. The line around the control takes the danger color, and the group has the invalid state. Thus a form with this error does not send its data. If the user leaves the stepper with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the stepper operates."
     },
     {
       "id": "stepper/moment",

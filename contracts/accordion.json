@@ -241,6 +241,11 @@
       "text": "Keyboard focus shows the focus ring of the language on the header: 2 px in the ring color, on the inner side of its edge. A pointer press shows no ring. The ring of a control in the content is not cut."
     },
     {
+      "id": "accordion/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, the chevron has the color of the text of its header."
+    },
+    {
       "id": "accordion/direction",
       "level": "MUST",
       "text": "In a right-to-left layout, the text is at the right and the chevron is at the left. The title and the summary keep the order of their characters, for example \"30 days\"."

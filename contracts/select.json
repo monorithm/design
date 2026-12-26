@@ -375,6 +375,14 @@
       "text": "In a right-to-left layout, the start side is the right side. The value is at the right of the trigger, and the chevron is at the left. The check of an option is at the left. The list opens from the right corner of the trigger."
     },
     {
+      "id": "select/language",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The name of an option can have its own language, for example a Japanese name in an English page. In the list and in the trigger, the name has the voice, the font, and the direction of its language. In the trigger, it starts at the start side of the select, also when the select is the select of the system. The label, the placeholder, the help text, and the error keep the language of the page."
+    },
+    {
       "id": "select/motion",
       "level": "MUST",
       "text": "The list opens from the edge of the trigger. It starts 4 px nearer to the trigger at scale 0.98, and it moves into place and fades in for 150 ms with ease-out. It fades out for 100 ms with ease-in."
@@ -412,7 +420,7 @@
     {
       "id": "select/error",
       "level": "MUST",
-      "text": "The error replaces the help text. It has an error icon of 14 px and the danger text color, and the border changes to the danger color. The error tells how to correct the value. Assistive technology reads the error together with the label."
+      "text": "The error replaces the help text. It has an error icon of 14 px and the danger text color, and the border changes to the danger color. The error tells how to correct the value. Assistive technology reads the error together with the label. If the user leaves the field with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the field operates."
     },
     {
       "id": "select/error-motion",

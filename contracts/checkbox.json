@@ -203,7 +203,7 @@
     {
       "id": "checkbox/error",
       "level": "MUST",
-      "text": "The error replaces the description, with an error icon before the text, in the danger text color. The border of the box takes the danger color. Assistive technology reads the error with the checkbox and tells that the checkbox is not valid. A change does not remove the error: the app removes it. A disabled checkbox shows no error."
+      "text": "The error replaces the description, with an error icon before the text, in the danger text color. The border of the box takes the danger color. Assistive technology reads the error with the checkbox and tells that the checkbox is not valid. A change does not remove the error: the app removes it. A disabled checkbox shows no error. If the user leaves the checkbox with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the checkbox operates."
     },
     {
       "id": "checkbox/necessary",

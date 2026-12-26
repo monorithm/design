@@ -96,19 +96,59 @@
   "geometry": {
     "xs.initials.size": {
       "value": 10,
-      "unit": "px"
+      "unit": "px",
+      "text": true
     },
     "sm.initials.size": {
       "value": 12,
-      "unit": "px"
+      "unit": "px",
+      "text": true
     },
     "md.initials.size": {
       "value": 14,
-      "unit": "px"
+      "unit": "px",
+      "text": true
     },
     "lg.initials.size": {
       "value": 18,
-      "unit": "px"
+      "unit": "px",
+      "text": true
+    },
+    "xs.initials.max-size": {
+      "value": 0.45,
+      "of": "size.avatar-xs"
+    },
+    "sm.initials.max-size": {
+      "value": 0.45,
+      "of": "size.avatar-sm"
+    },
+    "md.initials.max-size": {
+      "value": 0.45,
+      "of": "size.avatar-md"
+    },
+    "lg.initials.max-size": {
+      "value": 0.45,
+      "of": "size.avatar-lg"
+    },
+    "xs.count.max-size": {
+      "value": 0.375,
+      "of": "size.avatar-xs"
+    },
+    "sm.count.max-size": {
+      "value": 0.375,
+      "of": "size.avatar-sm"
+    },
+    "md.count.max-size": {
+      "value": 0.375,
+      "of": "size.avatar-md"
+    },
+    "lg.count.max-size": {
+      "value": 0.375,
+      "of": "size.avatar-lg"
+    },
+    "button.initials.max-size": {
+      "value": 0.45,
+      "of": "size.control-md"
     },
     "xs.organization.radius": {
       "value": 0.28,
@@ -221,6 +261,11 @@
       "id": "avatar/initials-style",
       "level": "MUST",
       "text": "The initials are at the center, in the secondary text color, with the strong weight and no letter tracking. For the avatar sizes 24, 32, 40, and 56 px, the initials are 10, 12, 14, and 18 px."
+    },
+    {
+      "id": "avatar/user-size",
+      "level": "MUST",
+      "text": "The initials follow the text size of the user, but the avatar does not grow. Thus the initials of an avatar and of an avatar button stop at 45 % of its size, and a count of three digits stops at 37.5 %. No letter is cut."
     },
     {
       "id": "avatar/ring",

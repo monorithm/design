@@ -358,7 +358,7 @@
     {
       "id": "rich-text-editor/paste",
       "level": "MUST",
-      "text": "The formats that the editor knows stay in a pasted text. A heading becomes a paragraph, a link becomes its text, and each row of a table becomes a paragraph. Marks in a plain text stay as text."
+      "text": "The formats that the editor knows stay in a pasted text. An emphasis in a script with no italic form also stays, when its page has the styles of the language. When the copied text tells that a different page shows a word upright, the word is not italic. A heading becomes a paragraph, a link becomes its text, and each row of a table becomes a paragraph. Marks in a plain text stay as text."
     },
     {
       "id": "rich-text-editor/no-image",
@@ -469,7 +469,7 @@
     {
       "id": "rich-text-editor/size",
       "level": "MUST",
-      "text": "The text box grows with its text to a maximum of 480 px, or half of the screen on a touch device. Then it scrolls. On paper, all the text shows."
+      "text": "The text box grows with its text to a maximum of 480 px, or half of the screen on a touch device. Then it scrolls. On paper, all the text shows. After the print, the text is at the same place as before."
     },
     {
       "id": "rich-text-editor/forced-colors",
@@ -543,12 +543,12 @@
     {
       "id": "rich-text-editor/count",
       "level": "MUST",
-      "text": "The footer gives the number of characters that the reader sees, not the marks. With a limit, it also gives the limit. If the line has no space for the formats and the count, the count goes to the next line."
+      "text": "The footer gives the number of characters that the reader sees, not the marks. With a limit, it also gives the limit. The number is always about the text of the field, also after the app, a reset, or the full-screen editor changes this text. If the line has no space for the formats and the count, the count goes to the next line."
     },
     {
       "id": "rich-text-editor/limit",
       "level": "MUST",
-      "text": "When the text is longer than the limit, the count has the danger text color, assistive technology tells it one time, and the text box is not valid. The app gets this state, and its Save is not available."
+      "text": "When the text is longer than the limit, the count has the danger text color, assistive technology tells it one time, and the text box is not valid. When the focus is not in the field, the error tells by how many characters the text is too long. An error of the app comes first. The app gets this state, and its Save is not available."
     },
     {
       "id": "rich-text-editor/no-cut",
@@ -559,6 +559,15 @@
       "id": "rich-text-editor/error",
       "level": "MUST",
       "text": "The error replaces the help text, with an error icon, the danger text color, and the danger border. While the user types, a new error waits until the focus leaves the field."
+    },
+    {
+      "id": "rich-text-editor/press",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "If the user leaves the field with a press, an error that comes or goes away and a change of the layout wait until the end of the press. Thus no control moves away from the pointer, and one press operates."
     },
     {
       "id": "rich-text-editor/disabled",

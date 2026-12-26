@@ -383,7 +383,7 @@
     {
       "id": "multi-combobox/error",
       "level": "MUST",
-      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color."
+      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color. If the user leaves the field with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the field operates."
     }
   ]
 }

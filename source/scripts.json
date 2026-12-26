@@ -1,6 +1,6 @@
 {
   "$schema": "../schemas/scripts.schema.json",
-  "$description": "The scripts: the letter spacing, the line height, and the font of a text in each script. A language is in the script that it usually uses, and it is a primary subtag of BCP 47. The lists have each language that has a name in the Unicode CLDR, the other languages with many speakers, for example pnb and cmn, and the old codes that some software still writes, for example iw. A tag is a language with a region that uses a different script. The code of a script is from ISO 15924. The part other has the scripts for which this source has no font and no line height at this time: they keep the line heights and the fonts of Latin, but they have no letter spacing. A language that is in no list has the values of Latin: for a different script, write the subtag of the script in the tag, for example ghe-Deva.",
+  "$description": "The scripts: the letter spacing, the italic form, the line height, and the font of a text in each script. A language is in the script that it usually uses, and it is a primary subtag of BCP 47. The lists have each language that has a name in the Unicode CLDR, the other languages with many speakers, for example pnb and cmn, and the old codes that some software still writes, for example iw. A tag is a language with a region that uses a different script. The code of a script is from ISO 15924. The part other has the scripts for which this source has no font and no line height at this time: they keep the line heights and the fonts of Latin, but they have no letter spacing. A language that is in no list has the values of Latin: for a different script, write the subtag of the script in the tag, for example ghe-Deva.",
   "round": 2,
   "scripts": [
     {
@@ -11,6 +11,7 @@
       "tags": ["sr-ME", "sr-RO", "sr-TR"],
       "font": "Inter",
       "letterSpacing": true,
+      "italic": true,
       "lineHeight": { "scale": 1, "pointer": 20, "touch": 22 }
     },
     {
@@ -21,6 +22,7 @@
       "tags": ["az-RU", "ku-AM", "ku-AZ", "ku-GE", "ku-TM", "ug-KZ", "uz-CN"],
       "font": "Inter",
       "letterSpacing": false,
+      "italic": true,
       "lineHeight": { "scale": 1, "pointer": 20, "touch": 22 }
     },
     {
@@ -30,6 +32,7 @@
       "languages": ["el", "grc", "pnt", "tsd"],
       "font": "Inter",
       "letterSpacing": false,
+      "italic": true,
       "lineHeight": { "scale": 1, "pointer": 20, "touch": 22 }
     },
     {
@@ -40,6 +43,7 @@
       "tags": ["az-IQ", "az-IR", "ha-CM", "ha-SD", "kk-CN", "ku-IQ", "ku-IR", "ku-LB", "ky-CN", "ms-CC", "pa-PK", "tg-PK", "uz-AF"],
       "font": "Noto Sans Arabic",
       "letterSpacing": false,
+      "italic": false,
       "lineHeight": { "scale": 1.19, "pointer": 24, "touch": 28 }
     },
     {
@@ -49,6 +53,7 @@
       "languages": ["hbo", "he", "iw", "ji", "jpr", "jrb", "lad", "ydd", "yi", "yih"],
       "font": "Noto Sans Hebrew",
       "letterSpacing": false,
+      "italic": false,
       "lineHeight": { "scale": 1.05, "pointer": 22, "touch": 24 }
     },
     {
@@ -59,6 +64,7 @@
       "tags": ["pi-IN", "sd-IN"],
       "font": "Noto Sans Devanagari",
       "letterSpacing": false,
+      "italic": true,
       "lineHeight": { "scale": 1.19, "pointer": 24, "touch": 28 }
     },
     {
@@ -68,6 +74,7 @@
       "languages": ["as", "bn", "bpy", "ctg", "mni", "rkt", "syl", "unr"],
       "font": "Noto Sans Bengali",
       "letterSpacing": false,
+      "italic": true,
       "lineHeight": { "scale": 1.19, "pointer": 24, "touch": 28 }
     },
     {
@@ -78,6 +85,7 @@
       "tags": ["pi-TH"],
       "font": "Noto Sans Thai",
       "letterSpacing": false,
+      "italic": true,
       "lineHeight": { "scale": 1.19, "pointer": 24, "touch": 28 }
     },
     {
@@ -87,6 +95,7 @@
       "languages": ["cdo", "cjy", "cmn", "cnp", "cpx", "csp", "czh", "gan", "hak", "hsn", "luh", "mnp", "nan", "wuu", "zh"],
       "font": "Noto Sans SC",
       "letterSpacing": false,
+      "italic": false,
       "lineHeight": { "scale": 1.095, "pointer": 22, "touch": 26 }
     },
     {
@@ -97,6 +106,7 @@
       "tags": ["cmn-HK", "cmn-MO", "cmn-TW", "zh-HK", "zh-MO", "zh-TW"],
       "font": "Noto Sans TC",
       "letterSpacing": false,
+      "italic": false,
       "lineHeight": { "scale": 1.095, "pointer": 22, "touch": 26 }
     },
     {
@@ -106,6 +116,7 @@
       "languages": ["ja"],
       "font": "Noto Sans JP",
       "letterSpacing": false,
+      "italic": false,
       "lineHeight": { "scale": 1.095, "pointer": 22, "touch": 26 }
     },
     {
@@ -115,6 +126,7 @@
       "languages": ["ko"],
       "font": "Noto Sans KR",
       "letterSpacing": false,
+      "italic": false,
       "lineHeight": { "scale": 1.095, "pointer": 22, "touch": 26 }
     }
   ],

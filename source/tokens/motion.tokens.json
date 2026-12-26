@@ -93,6 +93,20 @@
       },
       "$description": "dur-page: a push of a full page, and a shared element."
     },
+    "page-out": {
+      "$value": {
+        "value": 90,
+        "unit": "ms"
+      },
+      "$description": "A change of the screen on the web: the old content goes out, with ease-in."
+    },
+    "page-in": {
+      "$value": {
+        "value": 210,
+        "unit": "ms"
+      },
+      "$description": "A change of the screen on the web: after the old content, the new content comes in from 8 px, with ease-out."
+    },
     "search-wait": {
       "$value": {
         "value": 200,
@@ -375,6 +389,19 @@
       "$type": "duration",
       "$value": "{duration.press}",
       "$description": "Reduced motion: the fade out, with no movement"
+    },
+    "stagger": {
+      "$type": "duration",
+      "$value": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "$description": "The items that come in together start one after the other, in the reading order, with this time between them"
+    },
+    "stagger-max": {
+      "$type": "duration",
+      "$value": "{duration.press}",
+      "$description": "The maximum time between the start of the first item and the start of the last item"
     }
   }
 }

@@ -200,7 +200,8 @@
     },
     "key.text": {
       "value": 10.5,
-      "unit": "px"
+      "unit": "px",
+      "text": true
     },
     "key.gap": {
       "value": 6,
