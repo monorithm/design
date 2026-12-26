@@ -414,7 +414,7 @@
     {
       "id": "date-picker/error",
       "level": "MUST",
-      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color. Assistive technology reads the error with the input."
+      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color. Assistive technology reads the error with the input. If the user leaves the field with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the field operates."
     },
     {
       "id": "date-picker/field-focus",

@@ -192,7 +192,7 @@
     {
       "id": "address-field/error-timing",
       "level": "MUST",
-      "text": "The field examines each part when the focus goes out of it, and all the parts when the form sends. A part and its suggestions are one part. The error waits for the end of a press. It goes away when the part is correct. The field never shows a new error or a new summary at a key. The app can give an error for each part and for the location, for example an error of the server. The error of the field itself comes first."
+      "text": "The field examines each part when the focus goes out of it, and all the parts when the form sends. A part and its suggestions are one part. The error goes away when the part is correct. An error or a summary that comes or goes away waits for the end of a press. The field never shows a new error or a new summary at a key. The app can give an error for each part and for the location, for example an error of the server. The error of the field itself comes first."
     },
     {
       "id": "address-field/summary",
@@ -228,6 +228,14 @@
       "id": "address-field/lines",
       "level": "MUST",
       "text": "The address shows in the format of its country. An empty part leaves no empty line, no sign, and no brackets. The name of the country shows only for a reader in a different country."
+    },
+    {
+      "id": "address-field/language",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "A value has the language of its text, in its field and in the lines of the address. For example, a Japanese address in an English page has the voice and the font of Japanese, and an Arabic address also has the direction of Arabic. A text with no letter of the script of that language, for example a postal code, keeps the language of the page. The labels, the help texts, the errors, and the name of the country also keep it."
     },
     {
       "id": "address-field/privacy",

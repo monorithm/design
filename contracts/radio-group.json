@@ -274,7 +274,7 @@
     {
       "id": "radio-group/error",
       "level": "MUST",
-      "text": "The error replaces the help text, with an error icon before the text, in the danger text color. The ring of each available option, or the border of each available card, takes the danger color. Assistive technology reads the error with the group and tells that the group is not valid. A selection does not remove the error: the app removes it. A disabled group shows no error."
+      "text": "The error replaces the help text, with an error icon before the text, in the danger text color. The ring of each available option, or the border of each available card, takes the danger color. Assistive technology reads the error with the group and tells that the group is not valid. A selection does not remove the error: the app removes it. A disabled group shows no error. If the user leaves the group with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the group operates."
     },
     {
       "id": "radio-group/necessary",

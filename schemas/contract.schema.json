@@ -154,7 +154,16 @@
             "enum": [
               "px"
             ]
+          },
+          "text": {
+            "const": true,
+            "description": "The value is a font size or a line height for the usual text size. It follows the text size that the user sets"
           }
+        },
+        "dependentRequired": {
+          "text": [
+            "unit"
+          ]
         }
       }
     },

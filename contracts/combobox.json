@@ -427,6 +427,14 @@
       "text": "In a right-to-left layout, the search icon is at the right, and the buttons and the check are at the left."
     },
     {
+      "id": "combobox/language",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The name of an option can have its own language, for example a Japanese name in an English page. In the list and in the field, the name has the voice, the font, and the direction of its language. The label, the placeholder, the help text, the error, and the query keep the language of the page."
+    },
+    {
       "id": "combobox/motion",
       "level": "MUST",
       "text": "The list fades in for 150 ms from scale 0.98 and an offset of 4 px, and fades out for 100 ms. With reduced motion, it only fades."
@@ -464,7 +472,7 @@
     {
       "id": "combobox/error",
       "level": "MUST",
-      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color. Assistive technology reads the error with the input."
+      "text": "The error replaces the help text. It has an error icon and the danger text color, and the border of the box has the danger color. Assistive technology reads the error with the input. If the user leaves the field with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the field operates."
     },
     {
       "id": "combobox/field-focus",

@@ -1,0 +1,573 @@
+{
+  "id": "notification-list",
+  "name": "Notification list",
+  "status": "draft",
+  "class": "M",
+  "purpose": "The notification list shows the changes that the user did not start, for example a new message or a shared file. It opens from a bell that shows the number of the unread notifications.",
+  "anatomy": [
+    {
+      "part": "bell",
+      "role": "The button that opens the list"
+    },
+    {
+      "part": "count",
+      "role": "The number of the unread notifications, on the bell"
+    },
+    {
+      "part": "surface",
+      "role": "The popover, the full screen, or the page that holds the list"
+    },
+    {
+      "part": "title",
+      "role": "The name of the list"
+    },
+    {
+      "part": "mark-all",
+      "role": "The action that marks all notifications as read",
+      "optional": true
+    },
+    {
+      "part": "filter",
+      "role": "All notifications, or only the unread ones"
+    },
+    {
+      "part": "group-label",
+      "role": "The name of a group, for example Today"
+    },
+    {
+      "part": "item",
+      "role": "A notification: a link or a button"
+    },
+    {
+      "part": "icon",
+      "role": "The type of the notification, in a circle with a tone"
+    },
+    {
+      "part": "item-title",
+      "role": "What happened"
+    },
+    {
+      "part": "text",
+      "role": "The details, in a short text",
+      "optional": true
+    },
+    {
+      "part": "time",
+      "role": "The time of the notification"
+    },
+    {
+      "part": "dot",
+      "role": "The sign of an unread notification"
+    },
+    {
+      "part": "empty",
+      "role": "The text when there is no notification to show"
+    },
+    {
+      "part": "see-all",
+      "role": "The action that opens the full page",
+      "optional": true
+    },
+    {
+      "part": "close",
+      "role": "The button that closes the full screen"
+    },
+    {
+      "part": "announcer",
+      "role": "The live region that tells about a new notification"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "disabled",
+    "loading"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "count.fill": "color.role.accent",
+    "count.ring": "color.role.bg",
+    "screen.fill": "color.role.bg",
+    "screen.layer": "layer.dialog",
+    "screen.below": "breakpoint.tablet",
+    "title.size": "font-size.title-3",
+    "title.weight": "font-weight.strong",
+    "title.color": "color.role.fg-strong",
+    "line.color": "color.role.line-subtle",
+    "group-label.size": "font-size.caption",
+    "group-label.color": "color.role.fg-muted",
+    "item.hover-fill": "color.role.selected",
+    "item.pressed-fill": "color.role.pressed",
+    "icon.fill": "color.role.selected",
+    "icon.hover-fill": "color.role.pressed",
+    "icon.color": "color.role.fg-2",
+    "icon.danger-fill": "color.role.danger-soft",
+    "icon.danger-color": "color.role.danger-text",
+    "icon.warning-fill": "color.role.warning-soft",
+    "icon.warning-color": "color.role.warning-text",
+    "item-title.size": "font-size.body",
+    "item-title.color": "color.role.fg",
+    "item-title.unread-color": "color.role.fg-strong",
+    "item-title.weight": "font-weight.regular",
+    "item-title.unread-weight": "font-weight.strong",
+    "text.size": "font-size.small",
+    "text.color": "color.role.fg-2",
+    "time.size": "font-size.caption",
+    "time.color": "color.role.fg-muted",
+    "time.hover-color": "color.role.fg-2",
+    "dot.color": "color.role.accent",
+    "open.duration": "duration.fast",
+    "open.easing": "easing.out",
+    "close.duration": "duration.press",
+    "close.easing": "easing.in",
+    "room.easing": "easing.in-out",
+    "arrival.duration": "duration.base",
+    "arrival.easing": "easing.out",
+    "arrival.stagger": "timing.stagger",
+    "arrival.stagger-max": "timing.stagger-max",
+    "leave.duration": "duration.press",
+    "leave.easing": "easing.in",
+    "focus.width": "focus.ring-width",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "count.offset": {
+      "value": 2,
+      "unit": "px"
+    },
+    "count.ring": {
+      "value": 2,
+      "unit": "px"
+    },
+    "count.overhang": {
+      "value": 6,
+      "unit": "px"
+    },
+    "header.padding-top": {
+      "value": 12,
+      "unit": "px"
+    },
+    "header.padding-bottom": {
+      "value": 8,
+      "unit": "px"
+    },
+    "header.padding-start": {
+      "value": 16,
+      "unit": "px"
+    },
+    "header.padding-end": {
+      "value": 12,
+      "unit": "px"
+    },
+    "header.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "filter.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "filter.padding-bottom": {
+      "value": 8,
+      "unit": "px"
+    },
+    "scroll.max-height": {
+      "value": 560,
+      "unit": "px"
+    },
+    "scroll.padding-bottom": {
+      "value": 8,
+      "unit": "px"
+    },
+    "line.width": {
+      "value": 1,
+      "unit": "px"
+    },
+    "group-label.padding-top": {
+      "value": 8,
+      "unit": "px"
+    },
+    "group-label.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "group-label.padding-bottom": {
+      "value": 4,
+      "unit": "px"
+    },
+    "item.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "item.padding-block": {
+      "value": 10,
+      "unit": "px"
+    },
+    "item.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "icon.size": {
+      "value": 36,
+      "unit": "px"
+    },
+    "icon.glyph": {
+      "value": 18,
+      "unit": "px"
+    },
+    "texts.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "dot.size": {
+      "value": 8,
+      "unit": "px"
+    },
+    "dot.top": {
+      "value": 6,
+      "unit": "px"
+    },
+    "footer.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "arrival.distance": {
+      "value": 16,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "open",
+      "when": "When the list opens from the bell"
+    },
+    {
+      "moment": "close",
+      "when": "When the list closes, for each cause"
+    },
+    {
+      "moment": "press",
+      "when": "When the user opens a notification or presses See all"
+    },
+    {
+      "moment": "notify",
+      "when": "When a notification arrives while the page is open. One time for the notifications that arrive together"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "notification-list/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the bell as a button that opens a dialog. The dialog has the name of the list. The notifications of a group are a list with the name of the group, and each notification is a link or a button."
+    },
+    {
+      "id": "notification-list/bell-name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The name of the bell tells the full number of the unread notifications, for example Notifications, 12 unread. With no unread notification, the name has no number."
+    },
+    {
+      "id": "notification-list/count",
+      "level": "MUST",
+      "text": "The bell shows the number of the unread notifications. A number larger than 9 shows as 9+. With no unread notification, the bell shows no count."
+    },
+    {
+      "id": "notification-list/count-look",
+      "level": "MUST",
+      "text": "The count is at the top end corner of the bell. A ring of 2 px in the background color separates it from the icon. The count goes out of the bell by 6 px or less, thus it does not make the page wider."
+    },
+    {
+      "id": "notification-list/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When the list opens from the bell, the focus goes to the surface and not to a control. Thus a long press on Enter does not mark the notifications as read. When the list closes, the focus goes back to the bell. If a notification opens a dialog or a page that gets the focus, the focus stays there."
+    },
+    {
+      "id": "notification-list/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The focus never goes to the page. When the notification with the focus goes away, the focus goes to the next notification, or to the previous one. With no notification, it goes to the filter. After Mark all as read, the focus stays on the action."
+    },
+    {
+      "id": "notification-list/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab goes through the actions, the filter, and the notifications. This applies to each browser, also to Safari with its default setting. Enter opens a notification. Escape closes the list."
+    },
+    {
+      "id": "notification-list/mark-all",
+      "level": "MUST",
+      "text": "The header has the action Mark all as read. With no unread notification, the action is disabled and tells the cause."
+    },
+    {
+      "id": "notification-list/filter",
+      "level": "MUST",
+      "text": "The filter shows all notifications or only the unread ones, and it tells the number of the unread ones. A notification that the user opens stays in the list until the filter changes. Thus the list does not move, and the user does not lose the focus."
+    },
+    {
+      "id": "notification-list/groups",
+      "level": "MUST",
+      "text": "The app gives the groups, for example Today and Earlier. A group with no notification does not show."
+    },
+    {
+      "id": "notification-list/item",
+      "level": "MUST",
+      "text": "A notification has an icon, a title that tells what happened, a short text, and the time. The icon has a neutral, a danger, or a warning tone. The title also tells the problem, because color is not the only sign."
+    },
+    {
+      "id": "notification-list/time",
+      "level": "MUST",
+      "text": "The time has a text for the reader, for example 10:24 or Yesterday, and a machine value."
+    },
+    {
+      "id": "notification-list/recent-time",
+      "level": "MUST",
+      "text": "A recent time tells how long ago the change occurred: Now, 5 minutes ago, 3 hours ago on the same day, Yesterday, or 6 days ago. From 7 days, the date shows. The date has the year only when it is not the current year. A time that has only a day never shows minutes or hours: on that day, it shows Today. The words, the digits, the calendar, and the time zone are those of the user."
+    },
+    {
+      "id": "notification-list/item-name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader",
+        "voice"
+      ],
+      "text": "The name of a notification for assistive technology has the texts that show, in the same sequence, with a pause after each text. Thus a user of speech input can say what shows."
+    },
+    {
+      "id": "notification-list/unread",
+      "level": "MUST",
+      "text": "An unread notification has a dot and a title in medium weight, and assistive technology reads Unread before the title. Color is not the only sign. With the forced colors of the system, the dot has a system color."
+    },
+    {
+      "id": "notification-list/open-item",
+      "level": "MUST",
+      "text": "When the user opens a notification, the list tells the app which one. The app marks it as read and opens the related page. A list that opened from the bell closes. When a link opens in a new tab, for example with the middle button of a mouse, the list stays open."
+    },
+    {
+      "id": "notification-list/authorization",
+      "level": "SHOULD",
+      "text": "A notification opens the related page only if the user has authorization for it."
+    },
+    {
+      "id": "notification-list/one-event",
+      "level": "MUST",
+      "text": "One confirmed change makes one notification. Two events with the same id show as one notification, and the live region tells about them one time."
+    },
+    {
+      "id": "notification-list/arrival",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "When an unread notification arrives while the page is open, a polite live region tells its title. The first list of the page tells nothing. While the list fills the screen as a modal dialog, only the live region in this dialog tells it. While a different modal surface is open, the live region in that surface tells it."
+    },
+    {
+      "id": "notification-list/arrival-many",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "When more than one notification arrives at the same time, the live region tells only their number."
+    },
+    {
+      "id": "notification-list/arrival-older",
+      "level": "NEVER",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The live region tells about older notifications that the app adds at the end of the list. A notification at the end that has the same time as the newest one is an older one."
+    },
+    {
+      "id": "notification-list/empty",
+      "level": "MUST",
+      "text": "When there is no notification, the list tells it, and it tells that new notifications show here. When the filter finds no unread notification, the list tells that the user read all of them. When the app has only a part of the list, and the unread notifications are in the other part, the list tells this."
+    },
+    {
+      "id": "notification-list/loading",
+      "level": "MUST",
+      "text": "While the app gets the first list, the list shows the shapes of the notifications and tells that it loads."
+    },
+    {
+      "id": "notification-list/see-all",
+      "level": "SHOULD",
+      "text": "A list that opened from the bell has the action See all, which opens the full page of the notifications."
+    },
+    {
+      "id": "notification-list/wrap",
+      "level": "MUST",
+      "text": "A long title and a long text go to more lines. They do not truncate."
+    },
+    {
+      "id": "notification-list/scroll",
+      "level": "MUST",
+      "text": "The notifications scroll below the header and the filter. In the popover, the area that scrolls is not more than 560 px high."
+    },
+    {
+      "id": "notification-list/look",
+      "level": "MUST",
+      "text": "A notification has a padding of 10 px at the top and the bottom, and 16 px at the sides. Its icon is 18 px in a circle of 36 px. Its dot is 8 px, and a read notification keeps the space of the dot."
+    },
+    {
+      "id": "notification-list/hover",
+      "level": "MUST",
+      "text": "A notification at hover has the selected fill, and a pressed notification has the pressed fill. At hover, the circle of a neutral icon has the pressed fill, thus it stays visible. On the two fills, the time has the second text color, for its contrast."
+    },
+    {
+      "id": "notification-list/focus-ring",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The focus ring of a notification is inside its edge. Thus the edge of the list does not cut the ring."
+    },
+    {
+      "id": "notification-list/density",
+      "level": "MUST",
+      "text": "The title of a notification has the body size, the text has the small size, and the time has the caption size. These are 14 px, 13 px, and 12 px for pointer, and 16 px, 14 px, and 13 px for touch."
+    },
+    {
+      "id": "notification-list/popover",
+      "level": "MUST",
+      "classes": [
+        "tablet",
+        "laptop",
+        "desktop"
+      ],
+      "text": "On a tablet, a laptop, and a desktop, the list opens in a popover of 400 px. The end edge of the popover aligns with the end edge of the bell."
+    },
+    {
+      "id": "notification-list/phone",
+      "level": "MUST",
+      "classes": [
+        "phone"
+      ],
+      "text": "On a phone, and in a window less than 768 px wide, the list fills the screen and has a close button. Back also closes the list. The content is in the safe area of the screen, and a long text does not move the close button out of the window."
+    },
+    {
+      "id": "notification-list/resize",
+      "level": "MUST",
+      "text": "When the width of the window changes while the list is open, the list stays in its container. Thus the filter and the focus stay. The container for the new width comes when the list opens again."
+    },
+    {
+      "id": "notification-list/phone-swipe",
+      "level": "SHOULD",
+      "inputs": [
+        "touch"
+      ],
+      "classes": [
+        "phone"
+      ],
+      "text": "In a phone app, a swipe on a notification marks it as read."
+    },
+    {
+      "id": "notification-list/lock-screen",
+      "level": "SHOULD",
+      "classes": [
+        "phone",
+        "tablet",
+        "watch"
+      ],
+      "text": "On a lock screen, a notification shows no personal data, for example an amount, an address, or health data."
+    },
+    {
+      "id": "notification-list/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the icon is at the right, and the dot and the close button are at the left. Each title, text, and time keeps the direction of its script, for example a file name in Latin letters. The bell and the filter show the number and its plus sign from left to right."
+    },
+    {
+      "id": "notification-list/motion",
+      "level": "MUST",
+      "text": "The full screen fades in for 150 ms with ease-out, and it fades out for 100 ms with ease-in. The popover has its own motion."
+    },
+    {
+      "id": "notification-list/arrival-motion",
+      "level": "MUST",
+      "text": "When a notification arrives, its room opens over T(h) with ease-in-out. Then the notification moves up by 16 px and fades in, for 200 ms with ease-out. When a notification goes away, it fades out for 100 ms with ease-in. Then its room closes over T(h) with ease-in-out. This also applies to a notification or a group that the edge of the visible part cuts. T(h) is the transition time of the full height of the room. When the user scrolled the list and the top edge of the visible part cuts the room, only the part that shows closes, and T(h) is the time of this part. The name of a group comes with its first notification, and it goes away with its last one."
+    },
+    {
+      "id": "notification-list/arrival-together",
+      "level": "MUST",
+      "text": "Notifications that arrive or go away at the same time are one motion: their rooms open and close together. T(h) is the transition time of the full height of the rooms that open, or of the rooms that close if this height is larger. The notifications come in one after the other, in the reading order, 25 ms apart. The last one starts 100 ms or less after the first one."
+    },
+    {
+      "id": "notification-list/arrival-place",
+      "level": "MUST",
+      "text": "A change out of the visible part shows no motion. In a list that scrolls, the notifications that the user reads keep their place when there is a change above the visible part: a different notification arrives there, goes away from there, or goes to a different place in the list. For this, the list scrolls by the height of the change, as far as it can. A change never scrolls the page or a box around the list, because the user can read different content there, for example next to the list. Thus, when the page scrolls and not the list, only the platform keeps the place of the content. On a platform that does not do this, the notifications move, as for each change of a page."
+    },
+    {
+      "id": "notification-list/arrival-immediate",
+      "level": "MUST",
+      "text": "The motion delays nothing. A notification that goes away gets no press and no focus, and assistive technology does not find it. A notification that arrives gets no press while its room opens, because the user does not see it. There is no motion for the first list, for a different filter, for an empty list, for older notifications at the end, and for a notification that is read or that goes to a different group. There is also no motion in a hidden window, and when all the notifications change at the same time."
+    },
+    {
+      "id": "notification-list/motion-reduced",
+      "level": "MUST",
+      "text": "With reduced motion, the list has no move and no scale. The fade stays. The room of a notification opens and closes in one step. The notification fades in for 150 ms, and it fades out for 100 ms."
+    },
+    {
+      "id": "notification-list/moment",
+      "level": "MUST",
+      "text": "The list emits the moment open when it opens from the bell, and close when it closes. It emits press when the user opens a notification or presses See all."
+    },
+    {
+      "id": "notification-list/moment-notify",
+      "level": "MUST",
+      "text": "An arrival emits the moment notify one time, also when more than one notification arrives. The first list of the page, a second event with the same id, and a notification that the user read on a different device emit no moment."
+    },
+    {
+      "id": "notification-list/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The notification list starts a haptic or a sound directly."
+    },
+    {
+      "id": "notification-list/tv",
+      "level": "MUST",
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, a new notification shows only while the app is open, and it does not take the focus."
+    },
+    {
+      "id": "notification-list/car",
+      "level": "MUST",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, use the notification of the platform. The car can read it aloud."
+    },
+    {
+      "id": "notification-list/watch",
+      "level": "MUST",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, use the short view and the long view of the notification of the platform. The haptic comes first, and the sound is optional."
+    },
+    {
+      "id": "notification-list/xr",
+      "level": "MUST",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, use the notifications of the system."
+    }
+  ]
+}

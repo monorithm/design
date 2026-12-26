@@ -57,6 +57,7 @@
     "destination.height": "size.nav-item",
     "destination.radius": "radius.md",
     "destination.size": "font-size.body",
+    "text.max": "ratio.bar-text-max",
     "destination.color": "color.role.fg-2",
     "destination.icon": "size.icon",
     "hover.fill": "color.role.hover",
@@ -178,6 +179,11 @@
       "id": "sidebar/label-long",
       "level": "MUST",
       "text": "A long label wraps, and the row becomes higher. The space above and below the label does not change. The sidebar never cuts the label of a destination or of a group."
+    },
+    {
+      "id": "sidebar/text-size",
+      "level": "MUST",
+      "text": "The text of the sidebar grows with the text size of the user to 130%, and then it stops: the labels, the names of the groups, the counts, and the text below the groups. The content of the screen continues to grow. At each text size, the full label of each destination shows, and assistive technology reads it. The sidebar does not change a line height that the app sets."
     },
     {
       "id": "sidebar/count",

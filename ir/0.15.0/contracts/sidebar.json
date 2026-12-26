@@ -1,0 +1,247 @@
+{
+  "id": "sidebar",
+  "name": "Sidebar",
+  "status": "draft",
+  "class": "M",
+  "purpose": "A sidebar is the primary navigation of the web shell, in a window of 1024 px or more. It shows the destinations in groups.",
+  "anatomy": [
+    {
+      "part": "bar",
+      "role": "The navigation landmark, at the start side of the window"
+    },
+    {
+      "part": "group",
+      "role": "Destinations that belong together"
+    },
+    {
+      "part": "group-label",
+      "role": "The name of the group, in one word",
+      "optional": true
+    },
+    {
+      "part": "destination",
+      "role": "A link to a screen: an icon and a label"
+    },
+    {
+      "part": "count",
+      "role": "The number of new items, at the end side",
+      "optional": true
+    },
+    {
+      "part": "dot",
+      "role": "The sign of new items when no count applies",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "selected",
+    "disabled"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "width": "size.sidebar",
+    "fill": "color.role.bg",
+    "line.color": "color.role.line-subtle",
+    "group-label.size": "font-size.caption",
+    "group-label.color": "color.role.fg-muted",
+    "destination.height": "size.nav-item",
+    "destination.radius": "radius.md",
+    "destination.size": "font-size.body",
+    "text.max": "ratio.bar-text-max",
+    "destination.color": "color.role.fg-2",
+    "destination.icon": "size.icon",
+    "hover.fill": "color.role.hover",
+    "hover.color": "color.role.fg",
+    "pressed.fill": "color.role.pressed",
+    "current.fill": "color.role.selected",
+    "current.color": "color.role.fg",
+    "current.weight": "font-weight.strong",
+    "dot.color": "color.role.accent",
+    "disabled.opacity": "opacity.disabled",
+    "motion": "duration.fast",
+    "focus.width": "focus.ring-width",
+    "focus.color": "color.role.ring",
+    "breakpoint": "breakpoint.desktop",
+    "focus.offset": "focus.ring-offset"
+  },
+  "geometry": {
+    "line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "width-text": {
+      "value": 12,
+      "of": "font-size.body"
+    },
+    "padding-block": {
+      "value": 12,
+      "unit": "px"
+    },
+    "padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "group.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "group-label.height": {
+      "value": 30,
+      "unit": "px"
+    },
+    "destination.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "destination.padding": {
+      "value": 10,
+      "unit": "px"
+    },
+    "icon.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "dot.size": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "select",
+      "when": "At the start of a change of the current destination"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "sidebar/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the sidebar as a navigation landmark with its name. Each group is a list with the label of the group as its name. Each destination is a link."
+    },
+    {
+      "id": "sidebar/current",
+      "level": "MUST",
+      "text": "The current destination tells assistive technology that it is the current page. It has the selected fill, the text color, and the strong weight. Color is not the only sign."
+    },
+    {
+      "id": "sidebar/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the current destination, the dot, and the focus ring."
+    },
+    {
+      "id": "sidebar/reselect",
+      "level": "MUST",
+      "text": "A press on the current destination shows its first level, for example the list of the orders from the page of one order."
+    },
+    {
+      "id": "sidebar/bar",
+      "level": "MUST",
+      "text": "The sidebar is 240 px wide, on the background fill. With a larger text of the user, it has a width of 12 times the text size when that is more. Only a line of 1 px in the subtle line color separates it from the content."
+    },
+    {
+      "id": "sidebar/groups",
+      "level": "SHOULD",
+      "text": "Put the destinations in groups. Give each group a label of one word."
+    },
+    {
+      "id": "sidebar/group-label",
+      "level": "MUST",
+      "text": "The label of a group has the caption size and the muted text color, in a row of 30 px above its destinations. It is not a control."
+    },
+    {
+      "id": "sidebar/destination",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "A destination has the full width of the sidebar. It is 36 px high for pointer and 48 px for touch, and the full row is the target."
+    },
+    {
+      "id": "sidebar/icon",
+      "level": "MUST",
+      "text": "The icon has the icon size of the density and the color of the label, 8 px before it. Assistive technology does not read it."
+    },
+    {
+      "id": "sidebar/label-long",
+      "level": "MUST",
+      "text": "A long label wraps, and the row becomes higher. The space above and below the label does not change. The sidebar never cuts the label of a destination or of a group."
+    },
+    {
+      "id": "sidebar/text-size",
+      "level": "MUST",
+      "text": "The text of the sidebar grows with the text size of the user to 130%, and then it stops: the labels, the names of the groups, the counts, and the text below the groups. The content of the screen continues to grow. At each text size, the full label of each destination shows, and assistive technology reads it. The sidebar does not change a line height that the app sets."
+    },
+    {
+      "id": "sidebar/count",
+      "level": "MUST",
+      "text": "A count shows at the end side of the row. A count larger than the maximum shows the maximum and a plus sign, for example 99+. The name of the destination has the label and the full count, for example Orders, 12 new. When no count applies, a dot of 8 px in the accent color shows, and the name tells that new items wait."
+    },
+    {
+      "id": "sidebar/hover",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "At hover, a destination has the hover fill and the text color, in 150 ms. The current destination keeps the selected fill."
+    },
+    {
+      "id": "sidebar/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus to each destination, in the visual sequence. Enter opens the focused destination. The focus ring of the language shows on the row, and the sidebar does not cut it."
+    },
+    {
+      "id": "sidebar/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "If a destination changes while it has the focus, for example because it becomes disabled, the focus stays on it. If the destination goes away, the focus goes to the current destination."
+    },
+    {
+      "id": "sidebar/scroll",
+      "level": "MUST",
+      "text": "When the destinations are higher than the window, the sidebar scrolls, and the page does not scroll with it. When the sidebar has nothing to scroll, a scroll on it moves the page."
+    },
+    {
+      "id": "sidebar/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the sidebar is at the right of the content. The icon is at the right of the label, and the count is at the left."
+    },
+    {
+      "id": "sidebar/disabled",
+      "level": "MUST",
+      "text": "A disabled destination has the disabled opacity, and a press on it opens no screen. It stays in the focus order with the full focus ring, and its description tells why it is not available."
+    },
+    {
+      "id": "sidebar/moment",
+      "level": "MUST",
+      "text": "A change of the current destination emits the moment select. A press on the current destination or on a disabled destination emits no moment."
+    },
+    {
+      "id": "sidebar/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The sidebar starts a haptic or a sound directly."
+    },
+    {
+      "id": "sidebar/layouts",
+      "level": "SHOULD",
+      "text": "Show the sidebar in a window of 1024 px or more. Below it, the rail replaces the sidebar, and below 768 px, the tab bar."
+    }
+  ]
+}

@@ -9,6 +9,7 @@ export interface ScriptEntry {
   tags?: string[]
   font: string
   letterSpacing: boolean
+  italic: boolean
   lineHeight: { scale: number; pointer: number; touch: number }
 }
 export interface ScriptSource {

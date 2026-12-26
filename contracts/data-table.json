@@ -11,6 +11,10 @@
       "use": "The Tablet and Desktop layouts, at a width of 768 px or more: rows, columns, and pages"
     },
     {
+      "name": "tablet",
+      "use": "The Tablet layout, at a width of 768 px to 1023 px, when the app selects the most important columns: the table with fewer columns"
+    },
+    {
       "name": "list",
       "use": "The Mobile layout, at a width of less than 768 px: one item for each row, and more rows load at the end"
     }
@@ -58,6 +62,16 @@
       "role": "The first column: the link to the record"
     },
     {
+      "part": "below",
+      "role": "The values of some columns below the identifier, in the tablet layout",
+      "optional": true
+    },
+    {
+      "part": "match",
+      "role": "The mark on the part of a text that the search finds",
+      "optional": true
+    },
+    {
       "part": "actions",
       "role": "The menu with the actions of a row, at the end side",
       "optional": true
@@ -68,7 +82,7 @@
     },
     {
       "part": "sort-menu",
-      "role": "The sort of the list layout: one action for each column and direction",
+      "role": "The sort of the list layout: one action for each column and direction. The tablet layout has it when a column that can sort has no header",
       "optional": true
     },
     {
@@ -125,6 +139,10 @@
     "code.family": "font-family.code",
     "code.size": "font-size.caption",
     "code.color": "color.role.fg",
+    "below.size": "font-size.caption",
+    "below.color": "color.role.fg-2",
+    "match.fill": "color.role.accent-soft",
+    "match.line.color": "color.role.accent",
     "amount.color": "color.role.fg-strong",
     "sort.height": "size.control-sm",
     "sort.radius": "radius.sm",
@@ -154,6 +172,22 @@
     },
     "header.height": {
       "value": 40,
+      "unit": "px"
+    },
+    "below.padding-top": {
+      "value": 3,
+      "unit": "px"
+    },
+    "below.padding-bottom": {
+      "value": 2,
+      "unit": "px"
+    },
+    "below.gap": {
+      "value": 1,
+      "unit": "px"
+    },
+    "match.line": {
+      "value": 2,
       "unit": "px"
     },
     "cell.padding-inline": {
@@ -282,7 +316,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "The accessibility tree shows a table with its name and a caption that tells the sort, also when the sorted column is hidden. Each column has a header, and the identifier is the header of its row. The list layout shows a list, with the name of each value. A header that does not show still gives its name to assistive technology."
+      "text": "The accessibility tree shows a table with its name and a caption that tells the sort, also when the sorted column is hidden. Each column has a header, and the identifier is the header of its row. The list layout shows a list, with the name of each value. A header that does not show still gives its name to assistive technology. The name of each control of a row has the name that the app gives to the row, or else the text of the identifier, as the user sees it."
     },
     {
       "id": "data-table/keyboard",
@@ -319,7 +353,12 @@
     {
       "id": "data-table/search",
       "level": "MUST",
-      "text": "The search ignores the case and the accents. The query cafe also finds the same word with an accent."
+      "text": "The search ignores the case, the accents, and the strokes of the letters. The query cafe also finds the same word with an accent, and the query lodz finds the name of the city with its Polish letters."
+    },
+    {
+      "id": "data-table/match-sign",
+      "level": "MUST",
+      "text": "The table and the list show the original text, and a mark on the part that the search finds. The mark is the soft accent fill with a line of 2 px in the accent color below the text. The text has no other weight, thus the columns keep their width. The mark also shows on a selected row and, in the colors of the system, with forced colors. A cell with its own content of the app stays as it is."
     },
     {
       "id": "data-table/first-page",
@@ -356,14 +395,34 @@
       "text": "The header stays at the top when the rows scroll. A table that is wider than its box scrolls horizontally in the box, and the identifier stays at the start side. A long identifier and its header wrap. When the table scrolls, the column of the identifier has 40 percent of the box or less. Thus it never covers the other columns. When the table has free space, the identifier uses it, together with the texts of the app that wrap."
     },
     {
+      "id": "data-table/tablet",
+      "level": "MUST",
+      "text": "At a width of 768 px to 1023 px, the app can select a place for each column: its own column, a line below the identifier, or no place. With no selection, each column has its own column. The identifier always has its column. The line below it has a small text. Each value there has the color of its type, and its name for assistive technology. It is not a link, because the identifier is the link of the row. The line stays at the start side with the identifier. While it is one line, it does not make a row higher, if the text size and the script permit it. A longer text there wraps, and a status there keeps the size of its badge. The row is then higher. As the short name of the row, assistive technology gets the name of the row, with no text of the line below the identifier. When the table changes between this layout and the full table, for example when the user turns the tablet, the link of a row keeps the focus. The Columns menu does not have a column with no place. On paper, this layout is the full table, also when the app gives the tablet layout. A sheet with less than 768 px for the page has the list, if the app gives no layout."
+    },
+    {
+      "id": "data-table/tablet-sort",
+      "level": "MUST",
+      "text": "When a column that can sort has no header in the tablet layout, a Sort menu in the toolbar sorts by it, as in the list layout."
+    },
+    {
       "id": "data-table/values",
       "level": "MUST",
       "text": "Text aligns to the start side. Numbers and amounts align to the end side, with tabular figures. An amount has the decimals of its currency. The locale changes only the format, not the currency. A code, for example the number of an order, has the font of the code."
     },
     {
+      "id": "data-table/minus",
+      "level": "MUST",
+      "text": "A negative number and a negative amount have the true minus sign, not a hyphen. The place of the sign and its marks for the direction are those of the locale. The sign is on the line of its number. Zero has no minus sign, also when it comes from a rounded number. When the app asks for a sign before each number, a small fall that is rounded to zero gets no plus sign. A copy of the rows has a hyphen as the sign of each negative number, also when the selection starts outside the table. Thus a spreadsheet reads it as a number."
+    },
+    {
+      "id": "data-table/current-year",
+      "level": "MUST",
+      "text": "A date of the current year shows no year, for example 28 Oct. A date of a different year shows its year. The calendar of the locale and the time zone of the table give the current year. A column with its own format keeps that format. On paper, each date has its year, because a sheet of paper stays after the end of the year. Assistive technology gets the text of the screen."
+    },
+    {
       "id": "data-table/row",
       "level": "MUST",
-      "text": "A row is 44 px high, or more when its identifier wraps. The identifier is a link to the record, and the checkbox and the actions menu are separate targets. A selected row has the accent tint, and its checkbox is on."
+      "text": "A row is 44 px high, or more when its identifier or the line below it wraps, or when a status is below it. The identifier is a link to the record, and the checkbox and the actions menu are separate targets. A selected row has the accent tint, and its checkbox is on."
     },
     {
       "id": "data-table/pages",

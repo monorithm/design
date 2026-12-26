@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/monorithm/design/schemas/scripts.schema.json",
   "title": "The script source of the language",
-  "description": "The letter spacing, the line height, and the font of a text in each script. The script of a text comes from its language tag: first the subtag of the script (sr-Latn), then the language with the region (sr-ME), then the language (sr). A language that is in no list has the values of Latin. The compiler also examines the codes, the languages, and the line heights.",
+  "description": "The letter spacing, the italic form, the line height, and the font of a text in each script. The script of a text comes from its language tag: first the subtag of the script (sr-Latn), then the language with the region (sr-ME), then the language (sr). A language that is in no list has the values of Latin. The compiler also examines the codes, the languages, and the line heights.",
   "type": "object",
   "additionalProperties": false,
   "required": ["round", "scripts", "other"],
@@ -16,7 +16,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "name", "code", "languages", "font", "letterSpacing", "lineHeight"],
+        "required": ["id", "name", "code", "languages", "font", "letterSpacing", "italic", "lineHeight"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
           "name": { "type": "string", "minLength": 1 },
@@ -25,6 +25,7 @@
           "tags": { "$ref": "#/$defs/tags" },
           "font": { "type": "string", "minLength": 1, "description": "The font of the script. It comes after the first font of the token font-family.text, thus digits and Latin names stay in that font" },
           "letterSpacing": { "type": "boolean", "description": "True if the script has the letter spacing of the tokens. If not, its letter spacing is 0" },
+          "italic": { "type": "boolean", "description": "True if the script has an italic form. If not, no text in the script is italic, and an emphasis has the weight of the token font-weight.strong" },
           "lineHeight": {
             "type": "object",
             "additionalProperties": false,
@@ -39,7 +40,7 @@
       }
     },
     "other": {
-      "description": "The scripts for which this source has no font and no line height at this time, for example Tamil, Georgian, and Armenian. They keep the line heights and the fonts of Latin, but their letter spacing is 0",
+      "description": "The scripts for which this source has no font and no line height at this time, for example Tamil, Georgian, and Armenian. They keep the line heights, the fonts, and the italic form of Latin, but their letter spacing is 0",
       "type": "object",
       "additionalProperties": false,
       "required": ["codes", "languages"],

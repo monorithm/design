@@ -653,7 +653,7 @@
     {
       "id": "bottom-sheet/forced-colors",
       "level": "MUST",
-      "text": "With forced colors, a system color shows the edge of the sheet."
+      "text": "With forced colors, system colors show the edge of the sheet and its handle."
     },
     {
       "id": "bottom-sheet/surfaces",

@@ -103,6 +103,11 @@
     },
     "page.text-size": {
       "value": 9,
+      "unit": "px",
+      "text": true
+    },
+    "page.text-max-size": {
+      "value": 13,
       "unit": "px"
     },
     "page.text-bottom": {
@@ -218,6 +223,11 @@
       "id": "document-row/size",
       "level": "MUST",
       "text": "The state does not change the height of the row. The details stay on one line, and a narrow row cuts their end. Only a long message that needs one more line makes the row higher. A message is never cut. With a text size of more than 130 %, each text wraps and no text is cut, and the actions go below the text when they have no room next to it."
+    },
+    {
+      "id": "document-row/page",
+      "level": "MUST",
+      "text": "The page shows the type of the file, for example PDF, with four letters or less. Its size is 9 px. It follows the text size of the user to 13 px, because the page does not grow. No letter is cut."
     },
     {
       "id": "document-row/density",

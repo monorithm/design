@@ -75,7 +75,8 @@ The web package has more components, for the web apps of the products. Each one 
 | Deadline notice | M | None | A deadline notice shows the time limit of an action: the end date and the time that remains |
 | Empty state | S | None | An empty state tells why there is no content, and gives the next step |
 | Data table | L | `select`, `toggle`, `open`, `close` | A data table shows records that the user compares, finds, sorts, and selects, for example orders, files, or appointments |
-| Chart | L | `select`, `error` | A chart shows the shape of data: a change over time, or a comparison of amounts |
+| Meter | S | None | A meter shows one measured value against a goal or a limit, for example the steps of the day or the used storage |
+| Chart | L | `select`, `error` | A chart shows the shape of data: a change over time, a comparison of amounts, or the parts of totals |
 
 ### Fields and forms
 

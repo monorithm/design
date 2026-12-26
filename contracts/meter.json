@@ -1,0 +1,208 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "id": "meter",
+  "name": "Meter",
+  "status": "draft",
+  "class": "S",
+  "purpose": "A meter shows one measured value against a goal or a limit, for example the steps of the day or the used storage.",
+  "variants": [
+    {
+      "name": "full",
+      "use": "The label, the value with its goal, and the bar"
+    },
+    {
+      "name": "bar",
+      "use": "The bar only, for a card that shows the label, the value, and the goal in its own texts"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "label",
+      "role": "The name of the value, for example Steps today"
+    },
+    {
+      "part": "value",
+      "role": "The value and the goal, for example 8,420 of 10,000"
+    },
+    {
+      "part": "track",
+      "role": "The full length of the bar. It shows the range from the minimum to the goal",
+      "optional": true
+    },
+    {
+      "part": "fill",
+      "role": "The part of the track that shows the value. It starts at the start side",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion",
+    "contrast"
+  ],
+  "tokens": {
+    "track.color": "color.role.selected",
+    "track.radius": "radius.full",
+    "fill.color": "color.role.accent",
+    "fill.radius": "radius.full",
+    "fill.motion": "spring.control",
+    "label.color": "color.role.fg",
+    "label.size": "font-size.small",
+    "value.color": "color.role.fg-muted",
+    "value.size": "font-size.small"
+  },
+  "geometry": {
+    "track.height": {
+      "value": 6,
+      "unit": "px"
+    },
+    "label.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "value.gap": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "meter/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology reads the meter as a measured value, with its name, its value, its minimum, and its goal. It does not read it as a task of the system."
+    },
+    {
+      "id": "meter/name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The label is the name of the meter. It tells what the value measures, for example Steps today."
+    },
+    {
+      "id": "meter/value-text",
+      "level": "MUST",
+      "text": "The text tells the value and the goal, for example 8,420 of 10,000 steps. The user sees this text, and assistive technology reads the same text. In the variant with only the bar, the user does not see it: the card shows the value and the goal."
+    },
+    {
+      "id": "meter/minus",
+      "level": "MUST",
+      "text": "A negative number has the true minus sign, not a hyphen, on the screen and for assistive technology. Zero has no minus sign, also when it comes from a rounded number. A text that the app writes stays as it is."
+    },
+    {
+      "id": "meter/bar",
+      "level": "MUST",
+      "text": "The bar has the look of a progress bar. The track is 6 px high, with the full radius and the selected color. The fill has the full radius and the accent color."
+    },
+    {
+      "id": "meter/width",
+      "level": "MUST",
+      "text": "The meter has the full width of its container. Next to a text on the same line, it takes the space that remains. The app can give it a different width."
+    },
+    {
+      "id": "meter/value-sign",
+      "level": "MUST",
+      "text": "The length of the fill shows the part of the goal that the value has. The text shows it too, thus color is not the only sign. In the variant with only the bar, the text of the card shows it."
+    },
+    {
+      "id": "meter/above-goal",
+      "level": "MUST",
+      "text": "A value above the goal fills the track, and the fill does not go out of it. The text tells the full value, for example 12,000 of 10,000. A value below the minimum leaves the track empty."
+    },
+    {
+      "id": "meter/no-goal",
+      "level": "MUST",
+      "text": "With no goal, or with a goal that is not more than the minimum, for example a goal of 0, there is no bar and no meter. The label and the value show as text."
+    },
+    {
+      "id": "meter/no-value",
+      "level": "MUST",
+      "text": "A value that is not a number, for example from a device that gives no data, does not show as a number. There is no bar and no meter. The label shows, with the text of the app if the app gives one."
+    },
+    {
+      "id": "meter/only-bar",
+      "level": "MUST",
+      "text": "The variant with only the bar shows no text. Assistive technology still gets the name, the value, and the goal. With no goal or with no value, this variant shows nothing, because the texts around it, for example of a card, tell the value."
+    },
+    {
+      "id": "meter/label",
+      "level": "MUST",
+      "text": "The label is at the start side and the value is at the end side, 8 px above the track, with tabular figures. When one line has no space for the two, the value goes to the next line. No text is cut, also at a text size of 200 %."
+    },
+    {
+      "id": "meter/density",
+      "level": "MUST",
+      "text": "The track is 6 px high in the two densities. The label and the value have the small text size of the density: 13 px for pointer, 14 px for touch."
+    },
+    {
+      "id": "meter/locale",
+      "level": "MUST",
+      "text": "The locale of the user gives the digits, the separators, and the unit of the value and of the goal."
+    },
+    {
+      "id": "meter/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the fill starts at the right side. The label is at the right, and the value is at the left."
+    },
+    {
+      "id": "meter/motion",
+      "level": "MUST",
+      "text": "The fill goes to each new value with spring-control. It changes its horizontal scale, not its width. With reduced motion, it goes to the value at once."
+    },
+    {
+      "id": "meter/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the track and the fill."
+    },
+    {
+      "id": "meter/print",
+      "level": "MUST",
+      "text": "On paper, the track and the fill show, also when the print has no background colors."
+    },
+    {
+      "id": "meter/static",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer",
+        "touch"
+      ],
+      "text": "The meter has no action. Tab does not stop on it, and a press on it does nothing."
+    },
+    {
+      "id": "meter/quiet",
+      "level": "NEVER",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The meter announces a new value by itself."
+    },
+    {
+      "id": "meter/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The meter emits a moment, or it starts a haptic or a sound."
+    },
+    {
+      "id": "meter/use",
+      "level": "SHOULD",
+      "text": "For a task of the system, for example an upload, show a progress bar. For a value that the user sets, show a slider."
+    },
+    {
+      "id": "meter/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, one meter shows one value for each glance."
+    }
+  ]
+}

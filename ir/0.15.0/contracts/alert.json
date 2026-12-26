@@ -1,0 +1,535 @@
+{
+  "id": "alert",
+  "name": "Alert and banner",
+  "status": "draft",
+  "class": "S",
+  "purpose": "An alert gives a message about the page, the account, a section, or a field. Its tone tells the type of the message: info, success, warning, or danger. A banner can also have the neutral tone.",
+  "variants": [
+    {
+      "name": "inline",
+      "use": "In a section or in a form. The message is about one section or one field, for example a changed fee or an expired quote. It stays until the section changes."
+    },
+    {
+      "name": "banner",
+      "use": "Below the header of a page or the app bar of a screen. The message is about the page or the account, for example offline, a limited account, or a payment that did not complete."
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "container",
+      "role": "The area of the alert. The soft fill of the tone shows the area"
+    },
+    {
+      "part": "icon",
+      "role": "The sign of the tone. Assistive technology does not read it"
+    },
+    {
+      "part": "title",
+      "role": "The result of the message, for example \"Payment failed\""
+    },
+    {
+      "part": "text",
+      "role": "The details of the message and the step for the user"
+    },
+    {
+      "part": "second-line",
+      "role": "A second line of text in a banner",
+      "optional": true
+    },
+    {
+      "part": "action",
+      "role": "One small button that solves the problem",
+      "optional": true
+    },
+    {
+      "part": "close",
+      "role": "A small icon button that closes a banner",
+      "optional": true
+    },
+    {
+      "part": "stack",
+      "role": "The place of the banners of a page: two at most, in the sequence of their tones",
+      "optional": true
+    },
+    {
+      "part": "closed-message",
+      "role": "One line that tells that the user closed the banners, with the action to show them again",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "inline.radius": "radius.lg",
+    "title.size": "font-size.body",
+    "title.weight": "font-weight.strong",
+    "title.color": "color.role.fg-strong",
+    "inline.text.size": "font-size.small",
+    "inline.text.color": "color.role.fg-2",
+    "banner.text.size": "font-size.body",
+    "banner.text.color": "color.role.fg",
+    "second-line.size": "font-size.small",
+    "second-line.color": "color.role.fg-2",
+    "icon.size": "size.icon",
+    "info.fill": "color.role.accent-soft",
+    "info.icon": "color.role.accent-text",
+    "success.fill": "color.role.success-soft",
+    "success.icon": "color.role.success-text",
+    "warning.fill": "color.role.warning-soft",
+    "warning.icon": "color.role.warning-text",
+    "danger.fill": "color.role.danger-soft",
+    "danger.icon": "color.role.danger-text",
+    "neutral.fill": "color.role.selected",
+    "neutral.icon": "color.role.fg-2",
+    "action.height": "size.control-sm",
+    "action.target": "size.target-min",
+    "action.press.scale": "scale.press",
+    "close.size": "size.control-sm",
+    "close.radius": "radius.md",
+    "close.target": "size.target-min",
+    "close.icon.size": "size.icon",
+    "close.icon.color": "color.role.fg-2",
+    "close.icon.hover": "color.role.fg-strong",
+    "close.fill.hover": "color.role.hover-on-fill",
+    "close.press.scale": "scale.press-icon",
+    "press.duration": "duration.press",
+    "press.easing": "easing.standard",
+    "color.duration": "duration.fast",
+    "disabled.opacity": "opacity.disabled",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring",
+    "expand.duration": "duration.base",
+    "expand.easing": "easing.in-out",
+    "fade.duration": "duration.fast",
+    "fade.easing": "easing.standard",
+    "reduced.in": "duration.fast",
+    "reduced.out": "duration.press"
+  },
+  "geometry": {
+    "inline.padding-block": {
+      "value": 12,
+      "unit": "px"
+    },
+    "inline.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "banner.padding-block": {
+      "value": 12,
+      "unit": "px"
+    },
+    "banner.padding-start": {
+      "value": 16,
+      "unit": "px"
+    },
+    "banner.padding-end": {
+      "value": 12,
+      "unit": "px"
+    },
+    "banner.radius": {
+      "value": 10,
+      "unit": "px"
+    },
+    "icon.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "title.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "actions.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "stack.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "text.min-width": {
+      "value": 7,
+      "of": "font-size.body"
+    }
+  },
+  "moments": [
+    {
+      "moment": "success",
+      "when": "When a success alert or a success banner shows. At the first frame of its entrance"
+    },
+    {
+      "moment": "warning",
+      "when": "When a warning alert or a warning banner shows. At the first frame of its entrance"
+    },
+    {
+      "moment": "error",
+      "when": "When a danger alert or a danger banner shows. At the first frame of its entrance"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "alert/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows a danger alert and a danger banner with the alert role. It shows the other alerts and banners with the status role."
+    },
+    {
+      "id": "alert/announce",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "When an alert shows, the screen reader speaks its title and its text one time. A danger alert stops the current speech. The other tones wait until the current speech ends. A change of the layout, for example at a turn of the phone, does not speak the message again."
+    },
+    {
+      "id": "alert/danger-use",
+      "level": "SHOULD",
+      "text": "Use the danger tone only when the user must do an action."
+    },
+    {
+      "id": "alert/title",
+      "level": "MUST",
+      "text": "The title starts with the result, for example \"Payment failed\" or \"Message not sent\". The title is never only the word Error."
+    },
+    {
+      "id": "alert/tone-sign",
+      "level": "MUST",
+      "text": "Color is not the only sign of the tone. Each tone has its icon, and the title tells the result."
+    },
+    {
+      "id": "alert/icon",
+      "level": "MUST",
+      "text": "The info tone has the icon info, the success tone has success, the warning tone has warning, and the danger tone has error. A neutral banner has the icon of its message, for example offline."
+    },
+    {
+      "id": "alert/icon-style",
+      "level": "MUST",
+      "text": "The icon has the icon size of the density and the text color of the tone. It aligns with the first line of the title. Assistive technology does not read the icon."
+    },
+    {
+      "id": "alert/fill",
+      "level": "MUST",
+      "text": "The fill is the soft color of the tone. A neutral banner has the fill of a selected item. An alert has no ring and no shadow."
+    },
+    {
+      "id": "alert/contrast",
+      "level": "MUST",
+      "text": "In the two themes, the icon, the title, and the text have a contrast of 4.5 : 1 or more on the fill of the tone."
+    },
+    {
+      "id": "alert/density",
+      "level": "MUST",
+      "text": "The title has the body size and the strong weight. The text of an inline alert has the small size. The text of a banner has the body size."
+    },
+    {
+      "id": "alert/density-values",
+      "level": "MUST",
+      "text": "Pointer: body 14 px, small 13 px, icon 16 px. Touch: body 16 px, small 14 px, icon 20 px."
+    },
+    {
+      "id": "alert/text-color",
+      "level": "MUST",
+      "text": "The title has the strong text color. The text of an inline alert and the second line of a banner have the secondary text color. The text of a banner has the text color."
+    },
+    {
+      "id": "alert/shape",
+      "level": "MUST",
+      "text": "An inline alert has the radius of a card: 12 px for pointer, 14 px for touch. A banner has a radius of 10 px."
+    },
+    {
+      "id": "alert/padding",
+      "level": "MUST",
+      "text": "An inline alert has a padding of 12 px at the top and the bottom, and 16 px at the sides. A banner has a padding of 12 px, and 16 px at the start side."
+    },
+    {
+      "id": "alert/align",
+      "level": "MUST",
+      "text": "The close button is at the top of the alert, on the line of the title. An action next to the text is also there. They stay there when the text has more lines."
+    },
+    {
+      "id": "alert/long-word",
+      "level": "MUST",
+      "text": "A word or an address that is wider than the text goes to the next line. It does not go below the action or the close button, and the alert does not cut it."
+    },
+    {
+      "id": "alert/action-space",
+      "level": "MUST",
+      "text": "The text and the close button always have their space. When the action has too little space next to the text, it goes below the text, and a long label of the action goes to a second line. The alert does not cut the action or the close button, also when the user makes the text larger."
+    },
+    {
+      "id": "alert/gaps",
+      "level": "MUST",
+      "text": "The gap between the icon and the text is 12 px. The gap between the title and the text is 2 px. The gap between the text and the action is 12 px, next to the text and below it. The gap between the action and the close button is 4 px."
+    },
+    {
+      "id": "alert/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the start side is the right side. The icon is at the right, and the close button is at the left. An action next to the text is at the left. An action below the text starts at the right edge of the text."
+    },
+    {
+      "id": "alert/no-focus-move",
+      "level": "NEVER",
+      "inputs": [
+        "keyboard",
+        "screen-reader",
+        "switch-access",
+        "remote"
+      ],
+      "text": "An alert or a banner moves the focus when it shows."
+    },
+    {
+      "id": "alert/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "remote"
+      ],
+      "text": "The action and the close button are in the focus order of the page, at the position of the alert. Tab moves the focus to them. Enter and Space press them."
+    },
+    {
+      "id": "alert/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access",
+        "remote"
+      ],
+      "text": "Keyboard focus shows the focus ring of the language on the action and on the close button. The ring is 2 px in the ring color, 2 px from the button."
+    },
+    {
+      "id": "alert/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "On each axis, the target of the action and of the close button is 24 px or more for pointer. For touch, it is 44 px or more."
+    },
+    {
+      "id": "alert/action",
+      "level": "MUST",
+      "text": "An alert has one action or no action. The action is a small button: an outline button in an inline alert, and a secondary button with a fill in a banner. Its label tells the step for the user, for example Try again or Update stock."
+    },
+    {
+      "id": "alert/action-solves",
+      "level": "SHOULD",
+      "text": "Give a warning alert and a danger alert the one action that solves the problem."
+    },
+    {
+      "id": "alert/close",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard"
+      ],
+      "text": "A banner that the user can close has a close button at the end side. The close button is a small ghost icon button. A press on it closes the banner."
+    },
+    {
+      "id": "alert/close-name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader",
+        "voice"
+      ],
+      "text": "The close button has an accessible name that tells the action, for example Close. The icon is not the name."
+    },
+    {
+      "id": "alert/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When an alert with the focus goes away, the focus does not go to the top of the page. After a key, the focus goes to the next control of the page, or to the previous control. The control shows in the window. After a press with a pointer, or with no such control, the focus goes to the part of the page around the alert. Thus the next Space scrolls the page, and it does not press a different button. A key that the user holds down presses no other control. When only the action goes away, the focus goes to the alert. The app can move the focus to a better place."
+    },
+    {
+      "id": "alert/blocking",
+      "level": "NEVER",
+      "text": "A banner about a blocking problem has a close button."
+    },
+    {
+      "id": "alert/time",
+      "level": "MUST",
+      "text": "An alert does not close after a time. A banner stays until the problem stops or the user closes it. An inline alert has no close button, and it stays until its section changes. When the app gives a new message to a banner that the user closed, the banner shows again."
+    },
+    {
+      "id": "alert/hover",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "Only a device with hover shows the hover state of the close button. At hover, the close button gets the hover fill, and its icon changes from the secondary text color to the strong text color."
+    },
+    {
+      "id": "alert/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of the alert."
+    },
+    {
+      "id": "alert/press",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "At pointer down, the close button scales to 0.96 and the action scales to 0.97, in 100 ms."
+    },
+    {
+      "id": "alert/disabled",
+      "level": "MUST",
+      "text": "An alert has no disabled state. A disabled action has the disabled opacity, and the text of the alert tells why the action is not possible."
+    },
+    {
+      "id": "alert/in-flow",
+      "level": "MUST",
+      "text": "An alert is in the flow of the page. When an alert shows, the content below it moves down."
+    },
+    {
+      "id": "alert/no-cover",
+      "level": "NEVER",
+      "text": "A banner or an inline alert covers the content."
+    },
+    {
+      "id": "alert/banner-position",
+      "level": "SHOULD",
+      "text": "Put a banner below the header of the page or below the app bar. Give it the width of the content."
+    },
+    {
+      "id": "alert/banner-max",
+      "level": "SHOULD",
+      "text": "Show a maximum of two banners. Show them in this sequence: danger, warning, info, neutral, and success."
+    },
+    {
+      "id": "alert/show-again",
+      "level": "SHOULD",
+      "text": "When the user closes all the banners that have a close button, show a message about this. Give it the action Show all banners again. The banners about blocking problems stay."
+    },
+    {
+      "id": "alert/use",
+      "level": "SHOULD",
+      "text": "Use a banner for the page or the account, and an inline alert for one section or one field. For the result of an action, use a toast. For a change that the user did not start, use a notification."
+    },
+    {
+      "id": "alert/motion",
+      "level": "MUST",
+      "text": "A banner and an inline warning alert expand in 200 ms with ease-in-out, and the content below them moves down. A banner that closes goes back in the same time. An inline danger alert fades in 150 ms and does not shake."
+    },
+    {
+      "id": "alert/reduced-motion",
+      "level": "MUST",
+      "text": "With reduced motion, the alert does not expand and does not slide. It fades in 150 ms and fades out in 100 ms. The content moves to its new position immediately."
+    },
+    {
+      "id": "alert/moment",
+      "level": "MUST",
+      "text": "At the first frame of its entrance, an alert emits the moment of its tone: success for success, warning for warning, and error for danger. An info alert and a neutral banner emit no moment."
+    },
+    {
+      "id": "alert/button-moment",
+      "level": "MUST",
+      "text": "The action and the close button emit the moment press, as each button does."
+    },
+    {
+      "id": "alert/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The alert starts a haptic or a sound directly."
+    },
+    {
+      "id": "alert/phone",
+      "level": "MUST",
+      "classes": [
+        "phone"
+      ],
+      "text": "On a phone, a banner is below the app bar. On a phone, and in a window less than 768 px wide, the action of a banner is below the text. From 768 px, and in an inline alert, the action is next to the text, and alert/action-space applies. The app can set one place of the action for all widths. When the width changes, the focus does not move."
+    },
+    {
+      "id": "alert/car",
+      "level": "MUST",
+      "classes": [
+        "car"
+      ],
+      "text": "In a car, a banner becomes an alert of the platform, with the actions that the car accepts. The car can read the message aloud."
+    },
+    {
+      "id": "alert/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, a banner is one short line at the top of the list, with one action."
+    },
+    {
+      "id": "alert/xr",
+      "level": "MUST",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, a banner is at the top of the window, inside the window. It does not move with the head."
+    },
+    {
+      "id": "alert/stack-max",
+      "level": "MUST",
+      "text": "A stack shows a maximum of two banners. The other banners wait. When a banner goes away, the next banner shows."
+    },
+    {
+      "id": "alert/stack-order",
+      "level": "MUST",
+      "text": "The banners of a stack have this sequence: danger, warning, info, neutral, and success. Banners with the same tone keep the sequence of the app."
+    },
+    {
+      "id": "alert/stack-arrival",
+      "level": "MUST",
+      "text": "When a more important banner comes, it takes its place in the sequence. The last banner then waits, and it shows again later."
+    },
+    {
+      "id": "alert/stack-role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the stack as a region with a name, for example Messages. A stack with no banner is not in the accessibility tree."
+    },
+    {
+      "id": "alert/stack-close",
+      "level": "MUST",
+      "text": "When the user closes a banner, the stack removes it and tells the app. The banner does not come back while the app gives the same message."
+    },
+    {
+      "id": "alert/stack-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "After a key, when the banner with the focus goes away, the focus goes to the first button of the next banner, or of the previous banner. After a press with a pointer, and with no button, the focus goes to the stack. When the user shows the banners again, the focus goes to the stack. When the stack goes away, also some time after the last banner, alert/focus-stays applies."
+    },
+    {
+      "id": "alert/stack-again",
+      "level": "MUST",
+      "text": "When the user closed all the banners that have a close button, a stack with a closed message shows it, with the action to show the banners again. The banners about blocking problems stay."
+    },
+    {
+      "id": "alert/stack-gap",
+      "level": "MUST",
+      "text": "The gap between two banners is 10 px. A stack with no banner has no height."
+    },
+    {
+      "id": "alert/stack-moment",
+      "level": "MUST",
+      "text": "A banner that waits emits no moment. It emits the moment of its tone when it shows."
+    }
+  ]
+}

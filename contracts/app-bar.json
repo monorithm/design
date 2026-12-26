@@ -77,6 +77,7 @@
     "separator.color": "color.role.line",
     "title.color": "color.role.fg-strong",
     "title.weight": "font-weight.strong",
+    "text.max": "ratio.bar-text-max",
     "primary.title.size": "font-size.title-2",
     "detail.title.size": "font-size.title-3",
     "switcher.avatar": "size.avatar-sm",
@@ -200,6 +201,11 @@
       "text": "A long title or a long account name stays on one line and ends with an ellipsis. It never covers an action. In the header, a long name next to the mark does the same, and the breadcrumb keeps one quarter of the bar or more. Assistive technology reads the full text."
     },
     {
+      "id": "app-bar/text-size",
+      "level": "MUST",
+      "text": "The text of the bar grows with the text size of the user to 130%, and then it stops: the title, the name of the account, and each text in the bar, for example the breadcrumb or the key name of a search field. The content of the screen continues to grow. The height of the bar does not change, and no letter is cut at its top or at its bottom. The bar does not change a line height that the app sets."
+    },
+    {
       "id": "app-bar/target",
       "level": "MUST",
       "inputs": [
@@ -221,6 +227,11 @@
       "id": "app-bar/direction",
       "level": "MUST",
       "text": "In a right-to-left layout, the start is at the right and the end is at the left. The title keeps the direction of its script, thus an ellipsis is at the end of the title."
+    },
+    {
+      "id": "app-bar/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the line between the control of the sidebar and the breadcrumb."
     },
     {
       "id": "app-bar/moment",

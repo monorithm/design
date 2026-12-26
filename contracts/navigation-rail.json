@@ -154,6 +154,11 @@
       "text": "Each destination shows its icon and its label at all times. The label is below the icon. A long label wraps and is never cut."
     },
     {
+      "id": "navigation-rail/text-size",
+      "level": "MUST",
+      "text": "The label and the count grow with the text size of the user to 130%, and then they stop. The content of the screen continues to grow. At each text size, the full label shows, and assistive technology reads it."
+    },
+    {
       "id": "navigation-rail/current",
       "level": "MUST",
       "text": "The current destination tells assistive technology that it is the current page. Its icon is on the selected fill, in a round shape of 44 by 28 px. Its label has the strong weight and the strong text color. Color is not the only sign. A destination with more weight keeps the primary fill."

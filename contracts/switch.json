@@ -199,7 +199,7 @@
     {
       "id": "switch/error",
       "level": "MUST",
-      "text": "The error replaces the description, with an error icon before the text, in the danger text color. The ring of the track takes the danger color. Assistive technology reads the error with the switch and tells that the switch is not valid. A disabled switch shows no error."
+      "text": "The error replaces the description, with an error icon before the text, in the danger text color. The ring of the track takes the danger color. Assistive technology reads the error with the switch and tells that the switch is not valid. A disabled switch shows no error. If the user leaves the switch with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the switch operates."
     },
     {
       "id": "switch/form",

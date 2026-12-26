@@ -128,6 +128,13 @@
     "open.easing": "easing.out",
     "close.duration": "duration.press",
     "close.easing": "easing.in",
+    "room.easing": "easing.in-out",
+    "arrival.duration": "duration.base",
+    "arrival.easing": "easing.out",
+    "arrival.stagger": "timing.stagger",
+    "arrival.stagger-max": "timing.stagger-max",
+    "leave.duration": "duration.press",
+    "leave.easing": "easing.in",
     "focus.width": "focus.ring-width",
     "focus.color": "color.role.ring"
   },
@@ -231,6 +238,10 @@
     "footer.padding": {
       "value": 8,
       "unit": "px"
+    },
+    "arrival.distance": {
+      "value": 16,
+      "unit": "px"
     }
   },
   "moments": [
@@ -328,6 +339,11 @@
       "text": "The time has a text for the reader, for example 10:24 or Yesterday, and a machine value."
     },
     {
+      "id": "notification-list/recent-time",
+      "level": "MUST",
+      "text": "A recent time tells how long ago the change occurred: Now, 5 minutes ago, 3 hours ago on the same day, Yesterday, or 6 days ago. From 7 days, the date shows. The date has the year only when it is not the current year. A time that has only a day never shows minutes or hours: on that day, it shows Today. The words, the digits, the calendar, and the time zone are those of the user."
+    },
+    {
       "id": "notification-list/item-name",
       "level": "MUST",
       "inputs": [
@@ -362,7 +378,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "When an unread notification arrives while the page is open, a polite live region tells its title. The first list of the page tells nothing. While the list fills the screen as a modal dialog, only the live region in this dialog tells it."
+      "text": "When an unread notification arrives while the page is open, a polite live region tells its title. The first list of the page tells nothing. While the list fills the screen as a modal dialog, only the live region in this dialog tells it. While a different modal surface is open, the live region in that surface tells it."
     },
     {
       "id": "notification-list/arrival-many",
@@ -483,9 +499,29 @@
       "text": "The full screen fades in for 150 ms with ease-out, and it fades out for 100 ms with ease-in. The popover has its own motion."
     },
     {
+      "id": "notification-list/arrival-motion",
+      "level": "MUST",
+      "text": "When a notification arrives, its room opens over T(h) with ease-in-out. Then the notification moves up by 16 px and fades in, for 200 ms with ease-out. When a notification goes away, it fades out for 100 ms with ease-in. Then its room closes over T(h) with ease-in-out. This also applies to a notification or a group that the edge of the visible part cuts. T(h) is the transition time of the full height of the room. When the user scrolled the list and the top edge of the visible part cuts the room, only the part that shows closes, and T(h) is the time of this part. The name of a group comes with its first notification, and it goes away with its last one."
+    },
+    {
+      "id": "notification-list/arrival-together",
+      "level": "MUST",
+      "text": "Notifications that arrive or go away at the same time are one motion: their rooms open and close together. T(h) is the transition time of the full height of the rooms that open, or of the rooms that close if this height is larger. The notifications come in one after the other, in the reading order, 25 ms apart. The last one starts 100 ms or less after the first one."
+    },
+    {
+      "id": "notification-list/arrival-place",
+      "level": "MUST",
+      "text": "A change out of the visible part shows no motion. In a list that scrolls, the notifications that the user reads keep their place when there is a change above the visible part: a different notification arrives there, goes away from there, or goes to a different place in the list. For this, the list scrolls by the height of the change, as far as it can. A change never scrolls the page or a box around the list, because the user can read different content there, for example next to the list. Thus, when the page scrolls and not the list, only the platform keeps the place of the content. On a platform that does not do this, the notifications move, as for each change of a page."
+    },
+    {
+      "id": "notification-list/arrival-immediate",
+      "level": "MUST",
+      "text": "The motion delays nothing. A notification that goes away gets no press and no focus, and assistive technology does not find it. A notification that arrives gets no press while its room opens, because the user does not see it. There is no motion for the first list, for a different filter, for an empty list, for older notifications at the end, and for a notification that is read or that goes to a different group. There is also no motion in a hidden window, and when all the notifications change at the same time."
+    },
+    {
       "id": "notification-list/motion-reduced",
       "level": "MUST",
-      "text": "With reduced motion, the list has no move and no scale. The fade stays."
+      "text": "With reduced motion, the list has no move and no scale. The fade stays. The room of a notification opens and closes in one step. The notification fades in for 150 ms, and it fades out for 100 ms."
     },
     {
       "id": "notification-list/moment",

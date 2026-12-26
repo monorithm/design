@@ -151,7 +151,7 @@
     {
       "id": "form/correct",
       "level": "MUST",
-      "text": "When the user corrects a value, its error goes away immediately: at the field and in the summary. When no error stays, the summary goes away."
+      "text": "When the user corrects a value, its error goes away immediately: at the field and in the summary. But if a press moves the focus and corrects a value, for example on a slider, the error of this value goes away at the end of the press. When no error stays, the summary goes away."
     },
     {
       "id": "form/summary",
@@ -224,7 +224,7 @@
         "pointer",
         "touch"
       ],
-      "text": "One press on an action operates, also when a field with an error has the focus. An error that the form finds at the blur of a field waits for the end of the press. Thus it does not move a control away from the pointer."
+      "text": "One press on an action operates, also when a field with an error has the focus. An error that comes or goes away at the blur of a field waits for the end of the press. An error in the summary also waits before it goes away. Thus the blur of a field moves no control away from the pointer."
     },
     {
       "id": "form/loading",

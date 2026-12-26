@@ -329,6 +329,11 @@
       "text": "A disabled code entry has the disabled opacity on all boxes. The boxes do not accept a digit, a paste, or an autofill. The description of the group tells why the user cannot type a code."
     },
     {
+      "id": "code-entry/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, an outline in a system color shows the box with the focus. In the error state, the border of each box is 2 px, thus the state does not need a color. A disabled code entry has the gray of the system."
+    },
+    {
       "id": "code-entry/disabled-focus",
       "level": "MUST",
       "inputs": [

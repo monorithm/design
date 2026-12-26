@@ -1,0 +1,226 @@
+{
+  "id": "stepper",
+  "name": "Stepper",
+  "status": "draft",
+  "class": "S",
+  "purpose": "A stepper sets a small number, for example a quantity. One button decreases the number and one button increases it, between a minimum and a maximum.",
+  "anatomy": [
+    {
+      "part": "label",
+      "role": "The name of the number, at the start side, for example Quantity"
+    },
+    {
+      "part": "control",
+      "role": "The container of the two buttons and the number, at the end side"
+    },
+    {
+      "part": "decrease",
+      "role": "The button that decreases the number by one step. It is before the number"
+    },
+    {
+      "part": "value",
+      "role": "The number, between the two buttons"
+    },
+    {
+      "part": "increase",
+      "role": "The button that increases the number by one step. It is after the number"
+    },
+    {
+      "part": "help",
+      "role": "One line below the label and the control: help text, or the cause of the disabled state. The error replaces it",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "disabled",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "label.size": "font-size.small",
+    "label.weight": "font-weight.strong",
+    "label.color": "color.role.fg-2",
+    "control.height": "size.control-md",
+    "control.radius": "radius.md",
+    "control.border": "color.role.line",
+    "button.size": "size.control-md",
+    "button.target": "size.target-min",
+    "button.color": "color.role.fg",
+    "button.fill.hover": "color.role.hover",
+    "button.fill.pressed": "color.role.pressed",
+    "button.icon": "size.icon",
+    "button.press-scale": "scale.press-icon",
+    "value.size": "font-size.body",
+    "value.weight": "font-weight.strong",
+    "value.color": "color.role.fg-strong",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.size": "font-size.small",
+    "error.color": "color.role.danger-text",
+    "invalid.border": "color.role.danger",
+    "disabled.opacity": "opacity.disabled",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring",
+    "color.duration": "duration.fast",
+    "color.easing": "easing.standard"
+  },
+  "geometry": {
+    "label.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "control.border": {
+      "value": 1,
+      "unit": "px"
+    },
+    "value.min-width": {
+      "value": 36,
+      "unit": "px"
+    },
+    "help.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.icon-gap": {
+      "value": 6,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "select",
+      "when": "At a press that changes the number"
+    },
+    {
+      "moment": "error",
+      "when": "In the frame in which the error shows"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "stepper/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows a group with its name. The group has the decrease button, the number, and the increase button, in this sequence. The help text or the error is the description of the group."
+    },
+    {
+      "id": "stepper/name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader",
+        "voice"
+      ],
+      "text": "The stepper has a label that the user can see, for example Quantity. The name of each button tells its action and the label, for example Decrease quantity. The icon is not the name."
+    },
+    {
+      "id": "stepper/use",
+      "level": "SHOULD",
+      "text": "Use a stepper for a number that changes by a few steps, for example 1 to 9. For a large number, use a text field. For a value on a scale, use a slider."
+    },
+    {
+      "id": "stepper/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Tab moves the focus to each button. Enter and Space press the button. The focus stays on the button after the press, also when the number is at a limit."
+    },
+    {
+      "id": "stepper/limits",
+      "level": "MUST",
+      "text": "The number does not go below the minimum or above the maximum. At a limit, the button for that direction has the disabled opacity, and a press on it does nothing. When a limit changes, a number that the stepper keeps obeys the new limit, and the app gets the new number. A number that the app controls, and a first number out of the limits, stay until the next press."
+    },
+    {
+      "id": "stepper/live",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "When the number changes, assistive technology reads the new number. The focus does not move."
+    },
+    {
+      "id": "stepper/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "Each button is a square target: 32 px for pointer and 44 px for touch. The control has the same height. Quick presses do not zoom the page and do not select text."
+    },
+    {
+      "id": "stepper/look",
+      "level": "MUST",
+      "text": "A line of 1 px goes around the two buttons and the number, with the medium radius of the density. The hover fill and the pressed fill of a button stay inside this line."
+    },
+    {
+      "id": "stepper/value",
+      "level": "MUST",
+      "text": "The number has the strong weight, the strong text color, and tabular figures. It is 14 px for pointer and 16 px for touch. It is at the center of a space of 36 px or more. Thus the buttons do not move at each step."
+    },
+    {
+      "id": "stepper/minus",
+      "level": "MUST",
+      "text": "A negative number has the true minus sign, not a hyphen. Zero has no minus sign, also when it comes from a rounded number. The form sends the plain number. A text that the app writes stays as it is."
+    },
+    {
+      "id": "stepper/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access"
+      ],
+      "text": "Keyboard focus shows the focus ring of the language on the button: 2 px in the ring color, 2 px from the button. A pointer press shows no ring."
+    },
+    {
+      "id": "stepper/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the label and the decrease button are at the right, and the increase button is at the left. The digits keep their sequence."
+    },
+    {
+      "id": "stepper/motion",
+      "level": "MUST",
+      "text": "The number changes immediately, with no motion. A button has the press scale. With reduced motion, a button has no scale."
+    },
+    {
+      "id": "stepper/error",
+      "level": "MUST",
+      "text": "The error replaces the help text, with an error icon before the text. The line around the control takes the danger color, and the group has the invalid state. Thus a form with this error does not send its data. If the user leaves the stepper with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the stepper operates."
+    },
+    {
+      "id": "stepper/moment",
+      "level": "MUST",
+      "text": "A press that changes the number emits the moment select, at the change. A press at a limit, a new limit, and a reset of the form emit no moment. The stepper emits the moment error when the error shows."
+    },
+    {
+      "id": "stepper/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The stepper starts a haptic or a sound directly."
+    },
+    {
+      "id": "stepper/disabled",
+      "level": "MUST",
+      "text": "A disabled stepper has the disabled opacity, and the user cannot change the number. The cause replaces the help text. No error shows."
+    },
+    {
+      "id": "stepper/form",
+      "level": "MUST",
+      "text": "The form sends the number with the name of the stepper, in Latin digits. A reset of the form brings the first number back. If the first number is out of the limits at that time, the number goes to the limit."
+    }
+  ]
+}

@@ -48,7 +48,8 @@
   "axes": [
     "theme",
     "density",
-    "direction"
+    "direction",
+    "motion"
   ],
   "tokens": {
     "fill": "color.role.bg",
@@ -68,7 +69,13 @@
     "page-head.line.color": "color.role.line-subtle",
     "focus.width": "focus.ring-width",
     "focus.color": "color.role.ring",
-    "focus.offset": "focus.ring-offset"
+    "focus.offset": "focus.ring-offset",
+    "page.out": "duration.page-out",
+    "page.out.easing": "easing.in",
+    "page.in": "duration.page-in",
+    "page.in.easing": "easing.out",
+    "page.in.from": "space.2",
+    "page.in.reduced": "duration.fast"
   },
   "geometry": {
     "content.padding-start": {
@@ -249,6 +256,36 @@
       "id": "app-shell/direction",
       "level": "MUST",
       "text": "In a right-to-left layout, the sidebar and the rail are at the right. The title and the text of a page keep the direction of their script."
+    },
+    {
+      "id": "app-shell/page-motion",
+      "level": "MUST",
+      "text": "When the app marks a change as a change of the screen, the old content goes out in 90 ms. Then the new content comes in for 210 ms, from 8 px below its place. Each content stays at its own place, also when the new screen has a different scroll position. The bars do not move. A photo that is on the two screens can go to its new place at the same time. A different destination of the tab bar has the cross-fade of the tab bar. The motion does not wait for data. If the app gives no mark, or if the platform does not have the motion, the screen changes immediately."
+    },
+    {
+      "id": "app-shell/page-motion-input",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard"
+      ],
+      "text": "During the motion, a press on a bar operates. Each press and each key ends the motion, and the full new content shows immediately. This is also true when the new screen has no shell."
+    },
+    {
+      "id": "app-shell/page-motion-cover",
+      "level": "MUST",
+      "text": "The motion shows only between the bars, and it covers no part of them. A part of a bar does not move, also when the app gives it a name for a motion. While an overlay is open or closes, the new content shows immediately, below the overlay. An overlay that opens during the motion ends it. A toast stays above the content. A fixed part of the app stays above the content when the app gives it a name for the motion. A tooltip does not stop the motion."
+    },
+    {
+      "id": "app-shell/page-motion-reduced",
+      "level": "MUST",
+      "text": "With reduced motion, the content does not move. The old content goes out in 90 ms, and then the new content fades in for 150 ms."
+    },
+    {
+      "id": "app-shell/page-motion-own",
+      "level": "MUST",
+      "text": "Each transition that the app does not mark as a change of the screen stays as it is, and the shell has no effect on it. While no marked change runs, the motion makes no other change of the screen slower. When the platform refuses the motion, for example in a window that does not show, the new content shows immediately, with no error. An error of the change itself comes to the app one time."
     },
     {
       "id": "app-shell/moment",

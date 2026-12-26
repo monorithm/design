@@ -257,7 +257,7 @@
     {
       "id": "alert/align",
       "level": "MUST",
-      "text": "The action and the close button are at the top of the alert, on the line of the title. They stay there when the text has more lines."
+      "text": "The close button is at the top of the alert, on the line of the title. An action next to the text is also there. They stay there when the text has more lines."
     },
     {
       "id": "alert/long-word",
@@ -272,12 +272,12 @@
     {
       "id": "alert/gaps",
       "level": "MUST",
-      "text": "The gap between the icon and the text is 12 px. The gap between the title and the text is 2 px. The gap between the action and the close button is 4 px."
+      "text": "The gap between the icon and the text is 12 px. The gap between the title and the text is 2 px. The gap between the text and the action is 12 px, next to the text and below it. The gap between the action and the close button is 4 px."
     },
     {
       "id": "alert/direction",
       "level": "MUST",
-      "text": "In a right-to-left layout, the start side is the right side. The icon is at the right, and the action and the close button are at the left."
+      "text": "In a right-to-left layout, the start side is the right side. The icon is at the right, and the close button is at the left. An action next to the text is at the left. An action below the text starts at the right edge of the text."
     },
     {
       "id": "alert/no-focus-move",
@@ -375,6 +375,11 @@
       "text": "Only a device with hover shows the hover state of the close button. At hover, the close button gets the hover fill, and its icon changes from the secondary text color to the strong text color."
     },
     {
+      "id": "alert/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, a system color shows the edge of the alert."
+    },
+    {
       "id": "alert/press",
       "level": "MUST",
       "inputs": [
@@ -449,7 +454,7 @@
       "classes": [
         "phone"
       ],
-      "text": "On a phone, a banner is below the app bar, and its action goes below the text."
+      "text": "On a phone, a banner is below the app bar. On a phone, and in a window less than 768 px wide, the action of a banner is below the text. From 768 px, and in an inline alert, the action is next to the text, and alert/action-space applies. The app can set one place of the action for all widths. When the width changes, the focus does not move."
     },
     {
       "id": "alert/car",

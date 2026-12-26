@@ -175,10 +175,20 @@
     },
     "captions.size": {
       "value": 16,
-      "unit": "px"
+      "unit": "px",
+      "text": true
     },
     "captions.line-height": {
       "value": 22,
+      "unit": "px",
+      "text": true
+    },
+    "captions.compact-max-size": {
+      "value": 20,
+      "unit": "px"
+    },
+    "captions.compact-max-line-height": {
+      "value": 28,
       "unit": "px"
     },
     "captions.padding-block": {
@@ -256,7 +266,12 @@
     {
       "id": "video-player/captions",
       "level": "MUST",
-      "text": "The captions show in 16 px text on a dark panel, and the panel is 80% of the width of the picture or less. The panel is above the controls, and at the bottom edge when the controls are hidden. Its first line always shows. No caption shows before the first play. The control shows only when the app gives captions. The player loads the captions only when they are on. In a small player, the play button at the center goes away while a caption shows, thus the user can read it."
+      "text": "The captions show in 16 px text on a dark panel, and the panel is 80% of the width of the picture or less. The panel is above the controls, and at the bottom edge when the controls are hidden. Its first line always shows. No caption shows before the first play. The control shows only when the app gives captions. The player loads the captions only when they are on. In a small player, the play button at the center goes away while a caption shows, thus the user can read it. The limit is a width of 480 px, and it grows with the text size of the user."
+    },
+    {
+      "id": "video-player/captions-size",
+      "level": "MUST",
+      "text": "The captions follow the text size of the user, and they stop at a maximum. In a player of 480 px or less, it is 20 px, with a line height of 28 px. In a wider player, it grows with the width. Thus, in a player of 375 px or more, a caption of two usual lines has space above the controls at a text size of 200 %."
     },
     {
       "id": "video-player/full-screen",
