@@ -36,7 +36,7 @@ Set the points in the field "Story points", in the sidebar of the issue. If you 
 
 ## Priority
 
-The priority is a field of the board. It is not on the page of the issue.
+The priority is the field "Priority" of the board. Set it on the board. A member of the organization also sees a field "Priority" on the page of an issue. Do not use that field, because it does not change the board.
 
 - High: the result is not correct for many users, or other work waits for this story.
 - Medium: the usual priority.
@@ -67,7 +67,7 @@ The diagram shows the usual path of a story, from Backlog to Done. The statuses 
 | Todo | The next work | A person. GitHub also does it when you assign the issue to a person |
 | In progress | Somebody works on it | GitHub, when a draft pull request has `Closes #<number>` for the issue. The bot, when a sub-issue starts |
 | In review | The work is ready, and its checks run | GitHub, when you mark the pull request as ready for review. The bot, when each sub-issue is closed |
-| Done | The change is on `main` | GitHub, at the merge. A person, for an epic |
+| Done | The change is on `main` | GitHub, at the merge. A person, for an epic, and for a story with no open pull request |
 | Not planned | Closed with no change | A person, with the cause in a comment |
 | Duplicate | A different issue has the same work | A person, with a link to that issue |
 
@@ -103,7 +103,7 @@ The board bot (`.github/actions/board/`) runs after a change of a status, a type
 
 - It adds the label `needs triage` to an open issue with no type or with a closed parent. A story with no points and a sub-task with no story also get this label. When you correct the issue, the bot removes the label.
 - It adds the label `blocked` to an issue while a different open issue blocks it. When nothing blocks the issue, the bot writes a comment and removes the label.
-- It moves a story to In progress when one of its sub-tasks starts. When each sub-task is closed, it moves the story to In review. A person then compares the result with the list "Done when", and closes the story. If the work needs a correction, add a sub-task, and the bot moves the story back. The bot does not do this while an open pull request closes the story, because then GitHub moves it.
+- It moves a story to In progress when one of its sub-tasks starts. When each sub-task of a story in progress is closed, and one or more of them are done, it moves the story to In review. A person then compares the result with the list "Done when", and closes the story. If the work needs a correction, add a sub-task, and the bot moves the story back. The bot does not do this while an open pull request closes the story, because then GitHub moves it.
 - It moves an epic to In progress when one of its stories starts or is done. When each story is closed, it moves the epic to In review.
 - It writes the progress of each epic in one comment, in story points.
 
@@ -115,7 +115,7 @@ A check of each pull request, "The pull request has an issue", fails when the pu
 2. Make a branch from `main`. Start the first line of each commit with its type, for example `feat:`, `fix:`, or `docs:`.
 3. When the work starts, open the pull request as a draft.
 4. In its text, write `Closes #<number>` for the story. If the story has more than one pull request, make a sub-task for each one. Then each pull request closes its sub-task, and only the last one also closes the story.
-5. When each line of "Done when" is true, mark the pull request as ready for review.
+5. When each line of "Done when" is true, mark the pull request as ready for review. If the pull request closes only a sub-task, do this when the work of that sub-task is complete.
 6. When each check is green and the branch is up to date with `main`, select "Rebase and merge".
 
 In `monorithm/react`, a merge with a commit of the type `feat` or `fix` also publishes the next version. GitHub shows this version in the part "Development" of the issue.
@@ -124,10 +124,10 @@ If you do not have write access, make the issue with a form. A maintainer adds i
 
 ## Commands
 
-You can also do this work in a terminal, with `gh` 2.94.0 or a newer version. This example makes a story in the epic 12, gives it 3 points, and selects it.
+You can also do this work in a terminal, with `gh` 2.94.0 or a newer version. This example makes a story in the epic 80, gives it 3 points, and selects it.
 
 ```sh
-number=$(gh issue create -R monorithm/react --type Bug --parent 12 --title "..." --body-file story.md | grep -oE '[0-9]+$')
+number=$(gh issue create -R monorithm/react --type Bug --parent 80 --title "..." --body-file story.md | grep -oE '[0-9]+$')
 gh api "repos/monorithm/react/issues/$number/issue-field-values" -X POST -F 'issue_field_values[][field_id]=52021093' -F 'issue_field_values[][value]=3'
 gh api "repos/monorithm/react/issues/$number" -X PATCH -f status=Todo
 ```

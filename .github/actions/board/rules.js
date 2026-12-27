@@ -53,20 +53,24 @@ export function needsTriage(issue) {
 /** True for a story that its sub-tasks move to review or back, if no pull request does it. */
 export function needsPullRequests(issue) {
   if (!issue.open || issue.type === 'Epic' || issue.subIssues === 0) return false
-  return (issue.openSubIssues === 0) !== (issue.status === STATUS.inReview)
+  return issue.status === (issue.openSubIssues === 0 ? STATUS.inProgress : STATUS.inReview)
 }
 
 /** The status that the sub-issues give to their parent, or null for no change. */
 export function statusFromSubIssues(parent, children) {
   // GitHub moves a story with its open pull request. If the story has none, only its sub-tasks tell where it is.
   if (parent.pullRequests > 0) return null
-  const isEpic = parent.type === 'Epic'
   const started = children.some(child => child.open && isStarted(child.status))
   const finished = children.some(child => child.completed)
-  if (parent.openSubIssues === 0) return finished || (isEpic && isStarted(parent.status)) ? STATUS.inReview : null
-  if (parent.status === STATUS.inReview) return STATUS.inProgress
-  // A person can put a story back while none of its open sub-tasks is in work.
-  return (started || (isEpic && finished)) && !isStarted(parent.status) ? STATUS.inProgress : null
+  if (parent.type === 'Epic') {
+    if (parent.openSubIssues === 0) return finished || isStarted(parent.status) ? STATUS.inReview : null
+    if (parent.status === STATUS.inReview) return STATUS.inProgress
+    return (started || finished) && !isStarted(parent.status) ? STATUS.inProgress : null
+  }
+  // A person can open a story again, or put it back. Thus only a sub-task in work takes a story out of Backlog or Todo.
+  if (!isStarted(parent.status)) return started ? STATUS.inProgress : null
+  if (parent.openSubIssues > 0) return STATUS.inProgress
+  return finished ? STATUS.inReview : null
 }
 
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`

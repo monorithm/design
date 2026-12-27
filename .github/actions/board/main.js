@@ -3,7 +3,7 @@
 //   pull-request   stops with an error if the pull request closes no issue and does not have the label "no issue"
 import { readFileSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
-import { NO_ISSUE_LABEL, PROGRESS_MARK, STATUS_NAMES, findChanges, needsPullRequests } from './rules.js'
+import { NO_ISSUE_LABEL, PROGRESS_MARK, STATUS, STATUS_NAMES, findChanges, needsPullRequests } from './rules.js'
 
 const token = process.env.INPUT_TOKEN
 const dryRun = process.env['INPUT_DRY-RUN'] === 'true'
@@ -58,7 +58,8 @@ async function request(method, path, body) {
 
 async function graphql(query, variables) {
   const result = await request('POST', '/graphql', { query, variables })
-  if (result.errors?.some(error => error.type === 'RATE_LIMITED')) throw new LimitError()
+  // GitHub uses the two words for its limit.
+  if (result.errors?.some(error => ['RATE_LIMIT', 'RATE_LIMITED'].includes(error.type))) throw new LimitError()
   if (result.errors) throw new Error(JSON.stringify(result.errors))
   return result.data
 }
@@ -124,16 +125,19 @@ async function readIssues(state) {
 async function readPullRequests(issues) {
   const stories = issues.filter(needsPullRequests)
   if (stories.length === 0) return
+  // GitHub also gives the merged pull requests here.
+  const pullRequests = 'closedByPullRequestsReferences(first: 50) { nodes { state } }'
   const { repository: found } = await graphql(
     `query($owner: String!, $name: String!) {
       repository(owner: $owner, name: $name) {
-        ${stories.map(({ number }) => `story${number}: issue(number: ${number}) { closedByPullRequestsReferences(first: 1) { totalCount } }`).join('\n')}
+        ${stories.map(({ number }) => `story${number}: issue(number: ${number}) { ${pullRequests} }`).join('\n')}
       }
     }`,
     { owner, name },
   )
   for (const story of stories) {
-    story.pullRequests = found[`story${story.number}`].closedByPullRequestsReferences.totalCount
+    const { nodes } = found[`story${story.number}`].closedByPullRequestsReferences
+    story.pullRequests = nodes.filter(one => one.state === 'OPEN').length
   }
 }
 
@@ -177,7 +181,33 @@ async function setStatus(issue, status) {
   )
 }
 
+/**
+ * The merge of one pull request can close many sub-tasks, and each one starts a run. This question costs 1 point, and the full
+ * work up to 7. A closed sub-task gives work only if it blocked a different issue, or if it was the last open one of its story.
+ */
+async function hasWork() {
+  if (process.env.GITHUB_EVENT_NAME !== 'issues') return true
+  const { issue } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))
+  if (issue.state === 'open' || issue.type?.name !== 'Sub-task') return true
+  if (issue.issue_dependencies_summary?.total_blocking > 0) return true
+  const data = await graphql(
+    `query($owner: String!, $name: String!, $number: Int!) {
+      repository(owner: $owner, name: $name) {
+        issue(number: $number) { parent { status { id } subIssuesSummary { total completed } } }
+      }
+    }`,
+    { owner, name, number: issue.number },
+  )
+  const { parent } = data.repository.issue
+  if (parent?.status?.id !== STATUS.inProgress) return false
+  return parent.subIssuesSummary.completed === parent.subIssuesSummary.total
+}
+
 async function followRules() {
+  if (!(await hasWork())) {
+    console.log('The close of this sub-task moves no other issue.')
+    return
+  }
   const issues = [...(await readIssues('OPEN')), ...(await readIssues('CLOSED'))]
   await readPullRequests(issues)
   const before = new Map(issues.map(issue => [issue.number, issue]))
@@ -202,7 +232,7 @@ async function followRules() {
     const path = `/repos/${repository}/issues/${number}/labels`
     await make(`Issue ${number}: ${add ? 'add' : 'remove'} the label "${label}"`, async () => {
       if (add) return request('POST', path, { labels: [label] })
-      // The comment comes first. If it fails, the label stays, and the next run writes the comment.
+      // The comment comes first. After an error, a person can get it two times, but the comment is never lost.
       if (comment !== null) await writeComment(number, comment)
       return request('DELETE', `${path}/${encodeURIComponent(label)}`)
     })
