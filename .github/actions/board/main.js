@@ -55,20 +55,6 @@ async function graphql(query, variables) {
   return result.data
 }
 
-/** Many changes at one time start many runs. Each run reads all issues, thus only the newest one has work. */
-async function newerRunWaits() {
-  const file = /\/workflows\/([^@]+)@/.exec(process.env.GITHUB_WORKFLOW_REF ?? '')?.[1]
-  if (!file) return false
-  const path = `/repos/${repository}/actions/workflows/${file}/runs?status=pending&per_page=100`
-  try {
-    const { workflow_runs: runs } = await request('GET', path)
-    return runs.some(run => run.run_number > Number(process.env.GITHUB_RUN_NUMBER))
-  } catch (error) {
-    console.log(`The bot cannot read its other runs, and continues. ${error.message}`)
-    return false
-  }
-}
-
 const VALUES = `
   issueFieldValues(first: 20) {
     nodes { ... on IssueFieldNumberValue { value field { ... on IssueFieldNumber { name } } } }
@@ -167,10 +153,6 @@ async function setStatus(issue, status) {
 }
 
 async function followRules() {
-  if (await newerRunWaits()) {
-    console.log('A newer run waits, and it does the work of this one.')
-    return
-  }
   const issues = [...(await readIssues('OPEN')), ...(await readIssues('CLOSED'))]
   const before = new Map(issues.map(issue => [issue.number, issue]))
   const { statuses, labels, progress } = findChanges(issues)

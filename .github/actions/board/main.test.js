@@ -12,7 +12,7 @@ import { BLOCKED_LABEL, PROGRESS_MARK, STATUS, TRIAGE_LABEL } from './rules.js'
 const MAIN = fileURLToPath(new URL('main.js', import.meta.url))
 
 /** @param {object[]} list The issues of the repository "o/r". `before` can answer a request before the copy does. */
-async function github(t, list, { before = () => {}, runs = [], pullRequest = null } = {}) {
+async function github(t, list, { before = () => {}, pullRequest = null } = {}) {
   const issues = new Map(
     list.map(one => [
       one.number,
@@ -64,7 +64,6 @@ async function github(t, list, { before = () => {}, runs = [], pullRequest = nul
     },
     rest(method, url, body) {
       const [, number, part, id] = /^\/repos\/o\/r\/issues\/(\d+)?\/?(comments|labels)\/?(.*)$/.exec(url.pathname) ?? []
-      if (url.pathname.endsWith('/runs')) return { workflow_runs: runs }
       const one = issues.get(Number(number))
       if (method === 'GET') {
         const page = Number(url.searchParams.get('page'))
@@ -113,8 +112,6 @@ async function github(t, list, { before = () => {}, runs = [], pullRequest = nul
           GITHUB_API_URL: `http://127.0.0.1:${server.address().port}`,
           GITHUB_EVENT_PATH: event,
           GITHUB_REPOSITORY: 'o/r',
-          GITHUB_RUN_NUMBER: '5',
-          GITHUB_WORKFLOW_REF: 'o/r/.github/workflows/board.yml@refs/heads/main',
         },
       })
       let output = ''
@@ -194,12 +191,6 @@ test('a broken connection gets a second try, but not for a comment', async t => 
   assert.match(output, /Issue 1: write the progress: POST \/repos\/o\/r\/issues\/1\/comments: fetch failed/)
   assert.equal(issues.get(1).comments.length, 0)
   assert.deepEqual((await run()).log, ['comment 1'])
-})
-
-test('a run does nothing when a newer run waits', async t => {
-  const list = [{ number: 1, points: null }]
-  assert.deepEqual((await (await github(t, list, { runs: [{ run_number: 6 }] })).run()).log, [])
-  assert.deepEqual((await (await github(t, list, { runs: [{ run_number: 4 }] })).run()).log, ['label 1'])
 })
 
 test('a pull request needs an issue or the label', async t => {
