@@ -61,6 +61,9 @@
     "content.margin.tablet": "space.6",
     "content.margin.desktop": "space.10",
     "content.padding-start.phone": "space.4",
+    "page-push.below.travel": "ratio.page-below",
+    "page-push.below.shade": "opacity.page-below",
+    "page-push.release": "spring.sheet",
     "skip.fill": "color.role.primary",
     "skip.color": "color.role.primary-fg",
     "skip.height": "size.control-md",
@@ -259,7 +262,7 @@
     {
       "id": "app-shell/page-motion",
       "level": "MUST",
-      "text": "When the app marks a change as a change of the screen, the old content goes out in 90 ms. Then the new content comes in for 210 ms, from 8 px below its place. Each content stays at its own place, also when the new screen has a different scroll position. The bars do not move. A photo that is on the two screens can go to its new place at the same time. A different destination of the tab bar has the cross-fade of the tab bar. The motion does not wait for data. If the app gives no mark, or if the platform does not have the motion, the screen changes immediately. An app that is not a web page can push the new page on a phone and on a tablet. The page then comes in from the end side in 360 ms, goes back in 280 ms, and follows the back gesture."
+      "text": "When the app marks a change as a change of the screen, the old content goes out in 90 ms. Then the new content comes in for 210 ms, from 8 px below its place. Each content stays at its own place, also when the new screen has a different scroll position. The bars do not move. A photo that is on the two screens can go to its new place at the same time. A different destination of the tab bar has the cross-fade of the tab bar. The motion does not wait for data. If the app gives no mark, or if the platform does not have the motion, the screen changes immediately. On a phone and on a tablet, an app that is not a web page pushes the new page, and this fade does not show. On a computer, it uses this fade."
     },
     {
       "id": "app-shell/page-motion-input",
@@ -269,7 +272,7 @@
         "touch",
         "keyboard"
       ],
-      "text": "During the motion, a press on a bar operates. Each press and each key ends the motion, and the full new content shows immediately. This is also true when the new screen has no shell."
+      "text": "During the motion, a press on a bar operates. Each press and each key ends the fade, and the full new content shows immediately. This is also true when the new screen has no shell."
     },
     {
       "id": "app-shell/page-motion-cover",
@@ -279,7 +282,29 @@
     {
       "id": "app-shell/page-motion-reduced",
       "level": "MUST",
-      "text": "With reduced motion, the content does not move. The old content goes out in 90 ms, and then the new content fades in for 150 ms."
+      "text": "With reduced motion, the content does not move. The old content goes out in 90 ms, and then the new content fades in for 150 ms. A push becomes a cross-fade of 150 ms, and a page that goes back fades out in 100 ms."
+    },
+    {
+      "id": "app-shell/page-push",
+      "level": "MUST",
+      "text": "In an app that is not a web page, a new page on a phone and on a tablet comes in from the end side in 360 ms, and it goes back in 280 ms. The two directions have the curve ease-out. The page below moves to the start side by 30% of its width, and a black layer of 30% comes on it. The bars of a page move with their page. A page that opens above the task, for example an editor, can come in from the bottom edge. A different destination of the main navigation never pushes."
+    },
+    {
+      "id": "app-shell/page-push-input",
+      "level": "MUST",
+      "inputs": [
+        "touch",
+        "keyboard"
+      ],
+      "text": "A press or a key does not end a push. While a page comes in, a press does not operate the page below. While a page goes back, a press next to it operates the page below."
+    },
+    {
+      "id": "app-shell/page-push-gesture",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "text": "A page follows the back gesture of the platform immediately and with no curve. After the release, it goes to its end with the spring of the sheet. When the user cancels the gesture, or when the app refuses to close the page, the page goes back to its place. A page with a question before it closes does not follow the gesture."
     },
     {
       "id": "app-shell/page-motion-own",

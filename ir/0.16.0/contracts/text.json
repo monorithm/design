@@ -139,7 +139,7 @@
     {
       "id": "text/copy",
       "level": "MUST",
-      "text": "A copied emphasis stays an emphasis in a different application: an italic word is also italic there. Only a word in a script with no italic form can be upright there."
+      "text": "A copied emphasis stays an emphasis in a different application: an italic word is also italic there. Only a word in a script with no italic form can be upright there. When the toolkit of the app can put only plain text on the clipboard, the copy has no emphasis."
     },
     {
       "id": "text/user-size",
@@ -217,7 +217,7 @@
     {
       "id": "text/no-direct-feedback",
       "level": "NEVER",
-      "text": "A link starts a haptic or a sound directly."
+      "text": "A link starts a haptic or a sound directly. A haptic that the platform or the toolkit of the app starts for a selection of the text is not a haptic of the component."
     }
   ]
 }

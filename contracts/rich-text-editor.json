@@ -358,7 +358,7 @@
     {
       "id": "rich-text-editor/paste",
       "level": "MUST",
-      "text": "The formats that the editor knows stay in a pasted text. An emphasis in a script with no italic form also stays, when its page has the styles of the language. When the copied text tells that a different page shows a word upright, the word is not italic. A heading becomes a paragraph, a link becomes its text, and each row of a table becomes a paragraph. Marks in a plain text stay as text."
+      "text": "The formats that the editor knows stay in a pasted text. An emphasis in a script with no italic form also stays, when its page has the styles of the language. When the copied text tells that a different page shows a word upright, the word is not italic. A heading becomes a paragraph, a link becomes its text, and each row of a table becomes a paragraph. Marks in a plain text stay as text. When the toolkit of the app gives only plain text from the clipboard, the pasted text has no format."
     },
     {
       "id": "rich-text-editor/no-image",
@@ -612,7 +612,7 @@
     {
       "id": "rich-text-editor/no-direct-feedback",
       "level": "NEVER",
-      "text": "The editor starts a haptic or a sound directly."
+      "text": "The editor starts a haptic or a sound directly. A haptic that the platform or the toolkit of the app starts for a selection of the text is not a haptic of the editor."
     },
     {
       "id": "rich-text-editor/long-text",

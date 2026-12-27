@@ -2997,6 +2997,11 @@
     "description": "A link button at pointer down: no scale",
     "value": 0.8
   },
+  "opacity.page-below": {
+    "type": "number",
+    "description": "The black layer on the page below at the end of a push",
+    "value": 0.3
+  },
   "opacity.pulse": {
     "type": "number",
     "description": "The low point of the pulse of a spinner with reduced motion",
@@ -3076,6 +3081,11 @@
     "type": "number",
     "description": "The size of inline code, as a part of the size of the text around it.",
     "value": 0.9
+  },
+  "ratio.page-below": {
+    "type": "number",
+    "description": "The distance of the page below at the end of a push, as a part of the width of the page",
+    "value": 0.3
   },
   "ratio.portrait": {
     "type": "number",
