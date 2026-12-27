@@ -16,7 +16,18 @@ async function github(t, list, { before = () => {}, pullRequest = null } = {}) {
   const issues = new Map(
     list.map(one => [
       one.number,
-      { type: 'Feature', status: STATUS.backlog, points: 3, parent: null, state: 'OPEN', blockers: 0, labels: [], comments: [], ...one },
+      {
+        type: 'Feature',
+        status: STATUS.backlog,
+        points: 3,
+        parent: null,
+        state: 'OPEN',
+        blockers: 0,
+        pullRequests: 0,
+        labels: [],
+        comments: [],
+        ...one,
+      },
     ]),
   )
   const log = []
@@ -58,6 +69,12 @@ async function github(t, list, { before = () => {}, pullRequest = null } = {}) {
           repository: Object.fromEntries(numbers.map(number => [`epic${number}`, { number, comments: comments(issues.get(number)) }])),
         }
       }
+      if (query.includes('closedByPullRequestsReferences')) {
+        const numbers = [...query.matchAll(/issue\(number: (\d+)\)/g)].map(match => Number(match[1]))
+        log.push(`pull requests of ${numbers}`)
+        const count = number => ({ closedByPullRequestsReferences: { totalCount: issues.get(number).pullRequests } })
+        return { repository: Object.fromEntries(numbers.map(number => [`story${number}`, count(number)])) }
+      }
       const state = /states: (\w+)/.exec(query)[1]
       const nodes = [...issues.values()].filter(one => one.state === state).map(node)
       return { repository: { issues: { pageInfo: { hasNextPage: false, endCursor: null }, nodes } } }
@@ -91,11 +108,12 @@ async function github(t, list, { before = () => {}, pullRequest = null } = {}) {
     for await (const part of request) text += part
     const body = text ? JSON.parse(text) : undefined
     const url = new URL(request.url, 'http://localhost')
-    const status = before({ method: request.method, path: url.pathname, body, issues, request })
+    const early = before({ method: request.method, path: url.pathname, body, issues, request })
     if (request.socket.destroyed) return
-    const data = status ? {} : url.pathname === '/graphql' ? { data: answers.graphql(body) } : answers.rest(request.method, url, body)
-    response.writeHead(status || 200, { 'content-type': 'application/json' })
-    response.end(JSON.stringify(data))
+    const { status = 200, headers = {}, data = {} } = typeof early === 'object' ? early : early ? { status: early } : {}
+    const answer = () => (url.pathname === '/graphql' ? { data: answers.graphql(body) } : answers.rest(request.method, url, body))
+    response.writeHead(status, { 'content-type': 'application/json', ...headers })
+    response.end(JSON.stringify(early ? data : answer()))
   })
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   t.after(() => server.close())
@@ -141,6 +159,40 @@ test('a run makes each change, and a second run makes none', { timeout: 20_000 }
   for (const number of [2, 3]) issues.get(number).state = 'CLOSED'
   assert.deepEqual((await run()).log, ['changed comment'])
   assert.match(issues.get(1).comments[0].body, /Progress: 3 of 3 points/)
+})
+
+test('the last closed sub-task moves its story to review, but not a story with an open pull request', async t => {
+  const closed = { ...subTask, state: 'CLOSED' }
+  const { issues, run } = await github(t, [
+    { number: 1, status: STATUS.inProgress },
+    { number: 2, parent: 1, ...closed },
+    { number: 3, status: STATUS.inProgress, pullRequests: 1 },
+    { number: 4, parent: 3, ...closed },
+    { number: 5, status: STATUS.inProgress },
+    { number: 6, parent: 5, ...subTask },
+  ])
+  assert.deepEqual((await run()).log, ['pull requests of 1,3', 'status 1'])
+  assert.equal(issues.get(1).status, STATUS.inReview)
+  assert.deepEqual((await run()).log, ['pull requests of 3'])
+})
+
+test('at the limit of the token, a run ends with a warning, but the check of a pull request fails', async t => {
+  const limits = {
+    graphql: { data: { errors: [{ type: 'RATE_LIMITED', message: 'API rate limit exceeded' }] } },
+    rest: { status: 403, headers: { 'x-ratelimit-remaining': '0' } },
+    pause: { status: 429, headers: { 'retry-after': '3000' } },
+  }
+  const list = [{ number: 1, blockers: 1 }]
+  for (const [name, limit] of Object.entries(limits)) {
+    const { run } = await github(t, list, { before: ({ path }) => ((path === '/graphql') === (name === 'graphql') ? limit : 0) })
+    const { code, output, log } = await run()
+    assert.deepEqual([code, log], [0, []], output)
+    assert.match(output, /^::warning::GitHub permits no more requests now/m)
+  }
+  const { run } = await github(t, [], { before: () => limits.graphql })
+  const { code, output } = await run('pull-request')
+  assert.equal(code, 1)
+  assert.match(output, /^::error::GitHub permits no more requests now/m)
 })
 
 test('an issue that a person closes during the run stays closed', async t => {
