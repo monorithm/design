@@ -103,7 +103,7 @@ The board bot (`.github/actions/board/`) runs after a change of a status, a type
 
 - It adds the label `needs triage` to an open issue with no type or with a closed parent. A story with no points and a sub-task with no story also get this label. When you correct the issue, the bot removes the label.
 - It adds the label `blocked` to an issue while a different open issue blocks it. When nothing blocks the issue, the bot writes a comment and removes the label.
-- It moves a story to In progress when one of its sub-tasks starts.
+- It moves a story to In progress when one of its sub-tasks starts. If each sub-task is closed and the story is still in Backlog or Todo, it moves the story to In review.
 - It moves an epic to In progress when one of its stories starts or is done. When each story is closed, it moves the epic to In review.
 - It writes the progress of each epic in one comment, in story points.
 

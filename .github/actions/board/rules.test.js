@@ -95,7 +95,9 @@ test('a started sub-task starts its story, and the story starts its epic', () =>
 
 test('a person can put a story back when none of its open sub-tasks is in work', () => {
   const tasks = [issue(2, { ...done, type: 'Sub-task' }), issue(3, { type: 'Sub-task' })]
-  for (const status of [STATUS.backlog, STATUS.todo]) assert.equal(statusFromSubIssues(issue(1, { status }), tasks), null)
+  for (const status of [STATUS.backlog, STATUS.todo]) {
+    assert.equal(statusFromSubIssues(issue(1, { subIssues: 2, openSubIssues: 1, status }), tasks), null)
+  }
 })
 
 test('the pull request, and not the sub-tasks, moves a story to review and back', () => {
@@ -103,6 +105,16 @@ test('the pull request, and not the sub-tasks, moves a story to review and back'
   assert.equal(statusFromSubIssues(issue(1, { status: STATUS.inProgress }), closed), null)
   const open = [issue(2, { type: 'Sub-task', status: STATUS.inProgress })]
   assert.equal(statusFromSubIssues(issue(1, { status: STATUS.inReview }), open), null)
+})
+
+test('a story with only closed sub-tasks goes to review, also when no run saw their start', () => {
+  const story = (openSubIssues, status) => issue(1, { subIssues: 2, openSubIssues, status })
+  for (const status of [STATUS.backlog, STATUS.todo]) {
+    assert.equal(statusFromSubIssues(story(0, status), [issue(2, done), issue(3, notPlanned)]), STATUS.inReview)
+    assert.equal(statusFromSubIssues(story(1, status), [issue(2, done), issue(3)]), null, 'an open one is there')
+    assert.equal(statusFromSubIssues(story(1, status), [issue(2, done)]), null, 'an open one is elsewhere')
+    assert.equal(statusFromSubIssues(story(0, status), [issue(2, notPlanned), issue(3, notPlanned)]), null)
+  }
 })
 
 test('a story that is done starts its epic, but a story that is not planned does not', () => {
