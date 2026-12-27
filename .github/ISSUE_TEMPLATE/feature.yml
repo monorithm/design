@@ -1,0 +1,27 @@
+name: Feature
+description: Something new for a user, or for the developer of an app
+type: Feature
+projects: ['monorithm/3']
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: Who gets what, and why? One to three sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Write one result in each line. A person can answer each line with yes or no.
+      placeholder: - [ ] The first result
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Facts that help the person who does the work
+    validations:
+      required: false

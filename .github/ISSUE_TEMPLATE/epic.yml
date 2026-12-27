@@ -1,0 +1,27 @@
+name: Epic
+description: A large result with two or more stories
+type: Epic
+projects: ['monorithm/3']
+body:
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Who gets what, and why? Two to four sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Write one result in each line. A person can answer each line with yes or no.
+      placeholder: - [ ] The first result
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Not in this epic
+      description: What does this epic not include?
+    validations:
+      required: false
