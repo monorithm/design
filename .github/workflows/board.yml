@@ -15,19 +15,21 @@ on:
 
 permissions: {}
 
-# The runs go one after the other. A run does nothing when a newer one waits, because the newer one reads all issues.
-# "queue: max" keeps the runs that wait. Without it, GitHub cancels them, and a canceled run can send an email.
-concurrency:
-  group: board
-  queue: max
-
 jobs:
   issues:
     name: Follow the lifecycle
+    # The close of a sub-task changes nothing here, if the sub-task blocked no other issue.
+    if: >-
+      github.event_name != 'issues' || github.event.issue.state == 'open' || github.event.issue.type.name != 'Sub-task' ||
+      github.event.issue.issue_dependencies_summary.total_blocking > 0
+    # The runs go one after the other. The first one does the work of all events that wait, because it reads all issues.
+    # "queue: max" keeps the runs that wait. Without it, GitHub cancels them, and a canceled run can send an email.
+    concurrency:
+      group: board
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      actions: read
       contents: read
       issues: write
     steps:

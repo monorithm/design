@@ -99,7 +99,7 @@ GitHub does this work itself:
 - It adds a sub-issue to the board when its parent is there. An issue form adds a new issue, if you have the permission to change the board.
 - It gives a new issue the status Backlog.
 
-The board bot (`.github/actions/board/`) runs after each change of a status, a type, or a field of an issue. It also runs each three hours. It does this work:
+The board bot (`.github/actions/board/`) runs after a change of a status, a type, or a field of an issue. It also runs each three hours. It does this work:
 
 - It adds the label `needs triage` to an open issue with no type or with a closed parent. A story with no points and a sub-task with no story also get this label. When you correct the issue, the bot removes the label.
 - It adds the label `blocked` to an issue while a different open issue blocks it. When nothing blocks the issue, the bot writes a comment and removes the label.
