@@ -66,7 +66,7 @@ The diagram shows the usual path of a story, from Backlog to Done. The statuses 
 | Backlog | Known work that nobody selected | GitHub, for a new issue, and for an issue that opens again |
 | Todo | The next work | A person. GitHub also does it when you assign the issue to a person |
 | In progress | Somebody works on it | GitHub, when a draft pull request has `Closes #<number>` for the issue. The bot, when a sub-issue starts |
-| In review | The pull request is ready, and its checks run | GitHub, when you mark the pull request as ready for review. The bot, for an epic when each of its stories is closed |
+| In review | The work is ready, and its checks run | GitHub, when you mark the pull request as ready for review. The bot, when each sub-issue is closed |
 | Done | The change is on `main` | GitHub, at the merge. A person, for an epic |
 | Not planned | Closed with no change | A person, with the cause in a comment |
 | Duplicate | A different issue has the same work | A person, with a link to that issue |
@@ -103,7 +103,7 @@ The board bot (`.github/actions/board/`) runs after a change of a status, a type
 
 - It adds the label `needs triage` to an open issue with no type or with a closed parent. A story with no points and a sub-task with no story also get this label. When you correct the issue, the bot removes the label.
 - It adds the label `blocked` to an issue while a different open issue blocks it. When nothing blocks the issue, the bot writes a comment and removes the label.
-- It moves a story to In progress when one of its sub-tasks starts. If each sub-task is closed and the story is still in Backlog or Todo, it moves the story to In review.
+- It moves a story to In progress when one of its sub-tasks starts. When each sub-task is closed, it moves the story to In review. A person then compares the result with the list "Done when", and closes the story. If the work needs a correction, add a sub-task, and the bot moves the story back. The bot does not do this while an open pull request closes the story, because then GitHub moves it.
 - It moves an epic to In progress when one of its stories starts or is done. When each story is closed, it moves the epic to In review.
 - It writes the progress of each epic in one comment, in story points.
 

@@ -3,7 +3,7 @@
 //   pull-request   stops with an error if the pull request closes no issue and does not have the label "no issue"
 import { readFileSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
-import { NO_ISSUE_LABEL, PROGRESS_MARK, STATUS_NAMES, findChanges } from './rules.js'
+import { NO_ISSUE_LABEL, PROGRESS_MARK, STATUS_NAMES, findChanges, needsPullRequests } from './rules.js'
 
 const token = process.env.INPUT_TOKEN
 const dryRun = process.env['INPUT_DRY-RUN'] === 'true'
@@ -13,6 +13,9 @@ const api = process.env.GITHUB_API_URL ?? 'https://api.github.com'
 // A test makes a second shorter.
 const second = Number(process.env.BOARD_BOT_SECOND ?? 1000)
 const wait = seconds => sleep(seconds * second)
+
+/** GitHub gives a token a number of requests in one hour. A run at this limit is not a failure, because the next run does the work. */
+class LimitError extends Error {}
 
 async function request(method, path, body) {
   // GitHub can keep a comment and then answer with an error. A second try would write the comment two times.
@@ -40,9 +43,13 @@ async function request(method, path, body) {
       continue
     }
     if (response.ok) return response.status === 204 ? null : response.json()
+    const pause = Number(response.headers.get('retry-after') ?? 2 ** attempt)
     const tooFast = response.status === 429 || (response.status === 403 && response.headers.has('retry-after'))
+    if (response.status === 403 || response.status === 429) {
+      if (response.headers.get('x-ratelimit-remaining') === '0' || pause > 60) throw new LimitError()
+    }
     if (!last && (tooFast || (response.status >= 500 && !onlyOnce))) {
-      await wait(Number(response.headers.get('retry-after') ?? 2 ** attempt))
+      await wait(pause)
       continue
     }
     throw new Error(`${method} ${path}: ${response.status} ${await response.text()}`)
@@ -51,6 +58,7 @@ async function request(method, path, body) {
 
 async function graphql(query, variables) {
   const result = await request('POST', '/graphql', { query, variables })
+  if (result.errors?.some(error => error.type === 'RATE_LIMITED')) throw new LimitError()
   if (result.errors) throw new Error(JSON.stringify(result.errors))
   return result.data
 }
@@ -112,6 +120,23 @@ async function readIssues(state) {
   }
 }
 
+/** Adds the number of open pull requests to the few stories that need it. For all issues, it would cost too much. */
+async function readPullRequests(issues) {
+  const stories = issues.filter(needsPullRequests)
+  if (stories.length === 0) return
+  const { repository: found } = await graphql(
+    `query($owner: String!, $name: String!) {
+      repository(owner: $owner, name: $name) {
+        ${stories.map(({ number }) => `story${number}: issue(number: ${number}) { closedByPullRequestsReferences(first: 1) { totalCount } }`).join('\n')}
+      }
+    }`,
+    { owner, name },
+  )
+  for (const story of stories) {
+    story.pullRequests = found[`story${story.number}`].closedByPullRequestsReferences.totalCount
+  }
+}
+
 /** The progress comment of each epic that has one. One query reads all epics, thus a run with no change is cheap. */
 async function readProgressComments(numbers) {
   const found = new Map()
@@ -154,6 +179,7 @@ async function setStatus(issue, status) {
 
 async function followRules() {
   const issues = [...(await readIssues('OPEN')), ...(await readIssues('CLOSED'))]
+  await readPullRequests(issues)
   const before = new Map(issues.map(issue => [issue.number, issue]))
   const { statuses, labels, progress } = findChanges(issues)
   const errors = []
@@ -163,6 +189,7 @@ async function followRules() {
       if (dryRun) console.log(`Not made: ${text}`)
       else if ((await change()) !== false) console.log(text)
     } catch (error) {
+      if (error instanceof LimitError) throw error
       errors.push(`${text}: ${error.message}`)
     }
   }
@@ -192,6 +219,7 @@ async function followRules() {
       )
     }
   } catch (error) {
+    if (error instanceof LimitError) throw error
     errors.push(`The progress comments: ${error.message}`)
   }
   console.log(`${issues.length} issues read.`)
@@ -235,6 +263,9 @@ try {
   if (!task) throw new Error(`Unknown task: ${process.env.INPUT_TASK}`)
   await task()
 } catch (error) {
-  console.log(`::error::${error.message.replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
-  process.exitCode = 1
+  const atLimit = error instanceof LimitError
+  const text = atLimit ? 'GitHub permits no more requests now. Try again in one hour.' : error.message
+  const canWait = atLimit && process.env.INPUT_TASK === 'issues'
+  console.log(`::${canWait ? 'warning' : 'error'}::${text.replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
+  if (!canWait) process.exitCode = 1
 }

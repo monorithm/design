@@ -40,6 +40,7 @@ export const PROGRESS_MARK = '<!-- board bot: progress -->'
  * @property {number} blockers The number of open issues that block this one
  * @property {number} subIssues The number of all sub-issues, also of those in a different repository
  * @property {number} openSubIssues The number of the open ones
+ * @property {number} [pullRequests] The number of open pull requests that close the issue, if needsPullRequests asks for it
  */
 
 /** An issue needs triage if it has no type or a closed parent, if it is a story with no points, or a sub-task with no story. */
@@ -49,20 +50,23 @@ export function needsTriage(issue) {
   return STORY_TYPES.includes(issue.type) && issue.points === null
 }
 
+/** True for a story that its sub-tasks move to review or back, if no pull request does it. */
+export function needsPullRequests(issue) {
+  if (!issue.open || issue.type === 'Epic' || issue.subIssues === 0) return false
+  return (issue.openSubIssues === 0) !== (issue.status === STATUS.inReview)
+}
+
 /** The status that the sub-issues give to their parent, or null for no change. */
 export function statusFromSubIssues(parent, children) {
+  // GitHub moves a story with its open pull request. If the story has none, only its sub-tasks tell where it is.
+  if (parent.pullRequests > 0) return null
+  const isEpic = parent.type === 'Epic'
   const started = children.some(child => child.open && isStarted(child.status))
   const finished = children.some(child => child.completed)
-  if (parent.type !== 'Epic') {
-    // A pull request moves a story that started. A person can put a story back while it has an open sub-task.
-    if (isStarted(parent.status)) return null
-    if (started) return STATUS.inProgress
-    return finished && parent.openSubIssues === 0 ? STATUS.inReview : null
-  }
-  // An epic has no pull request. Thus only its stories tell where it is.
-  if (parent.openSubIssues === 0) return finished || isStarted(parent.status) ? STATUS.inReview : null
+  if (parent.openSubIssues === 0) return finished || (isEpic && isStarted(parent.status)) ? STATUS.inReview : null
   if (parent.status === STATUS.inReview) return STATUS.inProgress
-  return (started || finished) && !isStarted(parent.status) ? STATUS.inProgress : null
+  // A person can put a story back while none of its open sub-tasks is in work.
+  return (started || (isEpic && finished)) && !isStarted(parent.status) ? STATUS.inProgress : null
 }
 
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`

@@ -1,5 +1,5 @@
 # The board bot. It keeps the issues of this repository in agreement with the lifecycle (CONTRIBUTING.md):
-#   a sub-issue that starts also starts its parent, and an epic with only closed stories goes to In review
+#   a sub-issue that starts also starts its parent, and a parent with only closed sub-issues goes to In review
 #   the labels "needs triage" and "blocked", and a comment when nothing blocks an issue any more
 #   the progress comment of each epic, in story points
 # Each run reads all issues and corrects what does not agree. Thus the next run also does the work of a run that failed.
@@ -32,6 +32,7 @@ jobs:
     permissions:
       contents: read
       issues: write
+      pull-requests: read
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
