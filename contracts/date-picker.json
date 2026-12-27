@@ -361,7 +361,7 @@
         "phone",
         "tablet"
       ],
-      "text": "On a phone and on a tablet, the field opens the date picker of the system. The field keeps its look, its label, its limits, and its value. The device can change while the field is in the page: the date, the text of a full date, and the focus stay. A different text goes away, because the new input cannot show it. With a keyboard, only a full date gives a value, and a part of a date stops the form."
+      "text": "On a phone and on a tablet, the field opens the date picker of the system. The field keeps its look, its label, its limits, and its value. The device can change while the field is in the page: the date, the text of a full date, and the focus stay. A different text goes away, because the new input cannot show it. With a keyboard, only a full date gives a value, and a part of a date stops the form. If the toolkit of the app has no date picker of the system, the calendar of the language opens in a bottom sheet."
     },
     {
       "id": "date-picker/direction",

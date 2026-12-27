@@ -1,0 +1,366 @@
+{
+  "id": "file-upload",
+  "name": "File upload",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A file upload adds photos, videos, and files to a form or a post. The user sees the progress of each file, and can try again, remove a file, and change the sequence.",
+  "anatomy": [
+    {
+      "part": "name",
+      "role": "The name of the field, above the files, for example Photos"
+    },
+    {
+      "part": "area",
+      "role": "The place to drop files, with the limits and the action that opens the file picker. It shows while there is no file",
+      "optional": true
+    },
+    {
+      "part": "tile",
+      "role": "One file: its picture, its state, and its actions"
+    },
+    {
+      "part": "cover",
+      "role": "The label of the first file",
+      "optional": true
+    },
+    {
+      "part": "remove",
+      "role": "Removes the file, or cancels its upload"
+    },
+    {
+      "part": "bar",
+      "role": "The amount of the upload, with the percentage",
+      "optional": true
+    },
+    {
+      "part": "add",
+      "role": "The last tile. It opens the file picker"
+    },
+    {
+      "part": "problem",
+      "role": "The message of a refused file: the name, the problem, and the limit",
+      "optional": true
+    },
+    {
+      "part": "status",
+      "role": "The number of files that are not complete",
+      "optional": true
+    },
+    {
+      "part": "help",
+      "role": "One line below the files. The error of the form replaces it",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "selected",
+    "loading",
+    "error",
+    "disabled"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "tile.fill": "color.role.raised",
+    "tile.ring": "color.role.line-subtle",
+    "tile.radius": "radius.lg",
+    "tile.picked": "color.role.fg-strong",
+    "tile.lifted": "shadow.overlay",
+    "tile.lifted.scale": "scale.lift",
+    "tile.lifted.duration": "duration.fast",
+    "tile.motion": "spring.quick",
+    "tile.release": "spring.sheet",
+    "tile.text": "color.role.fg-muted",
+    "tile.text.size": "font-size.caption",
+    "label.fill": "color.media.scrim",
+    "label.text": "color.media.fg",
+    "label.size": "font-size.micro",
+    "bar.track": "color.media.track",
+    "bar.fill": "color.media.fg",
+    "percent.size": "font-size.small",
+    "refused.fill": "color.role.danger-soft",
+    "refused.ring": "color.role.danger",
+    "refused.text": "color.role.danger-text",
+    "add.ring": "color.role.line-strong",
+    "add.text": "color.role.fg-2",
+    "area.fill": "color.role.surface",
+    "area.ring": "color.role.line-strong",
+    "area.radius": "radius.lg",
+    "area.title": "color.role.fg-strong",
+    "area.hint": "color.role.fg-muted",
+    "over.fill": "color.role.accent-soft",
+    "over.ring": "color.role.accent",
+    "problem.text": "color.role.danger-text",
+    "problem.size": "font-size.small",
+    "status.text": "color.role.fg-2",
+    "name.size": "font-size.small",
+    "name.weight": "font-weight.strong",
+    "name.color": "color.role.fg-2",
+    "help.size": "font-size.small",
+    "help.color": "color.role.fg-muted",
+    "error.size": "font-size.small",
+    "error.color": "color.role.danger-text",
+    "error.ring": "color.role.danger"
+  },
+  "geometry": {
+    "tile.size": {
+      "value": 120,
+      "unit": "px"
+    },
+    "tile.ring": {
+      "value": 1,
+      "unit": "px"
+    },
+    "tile.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "tile.picked-ring": {
+      "value": 2,
+      "unit": "px"
+    },
+    "tile.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "tile.content-gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "tile.failed-gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "tile.sign-size": {
+      "value": 20,
+      "unit": "px"
+    },
+    "label.height": {
+      "value": 22,
+      "unit": "px"
+    },
+    "label.padding": {
+      "value": 8,
+      "unit": "px"
+    },
+    "label.inset": {
+      "value": 6,
+      "unit": "px"
+    },
+    "remove.size": {
+      "value": 24,
+      "unit": "px"
+    },
+    "remove.icon": {
+      "value": 12,
+      "unit": "px"
+    },
+    "bar.height": {
+      "value": 4,
+      "unit": "px"
+    },
+    "bar.inset": {
+      "value": 10,
+      "unit": "px"
+    },
+    "bar.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "add.icon": {
+      "value": 24,
+      "unit": "px"
+    },
+    "add.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "area.padding": {
+      "value": 28,
+      "unit": "px"
+    },
+    "area.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "area.icon": {
+      "value": 32,
+      "unit": "px"
+    },
+    "problem.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "problem.icon": {
+      "value": 16,
+      "unit": "px"
+    },
+    "section.gap": {
+      "value": 20,
+      "unit": "px"
+    },
+    "drag.slop": {
+      "value": 8,
+      "unit": "px"
+    },
+    "name.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "error.icon": {
+      "value": 14,
+      "unit": "px"
+    },
+    "error.icon-gap": {
+      "value": 6,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At the action that adds files"
+    },
+    {
+      "moment": "drag-start",
+      "when": "When a file starts to follow the pointer, or when the user picks it up with the keyboard or a tap"
+    },
+    {
+      "moment": "select",
+      "when": "When a file that the user moves goes to a new position"
+    },
+    {
+      "moment": "snap",
+      "when": "When the user puts the file in its position"
+    },
+    {
+      "moment": "error",
+      "when": "When the component refuses one file or more, when an upload fails, and one time when the error of the form shows"
+    },
+    {
+      "moment": "success",
+      "when": "When the last file in progress is ready and no upload failed"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "file-upload/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The component is a group. Its name is above the files at all times. The files are the items of a list. The name of a file has its position, for example front.jpg, 1 of 4."
+    },
+    {
+      "id": "file-upload/add",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard"
+      ],
+      "text": "The user adds files with the file picker of the system, with a drop on the component, or with a paste of an image. On a page with more than one upload, a paste goes to the upload that has the focus, or to the first one that can use the file. An upload behind an open dialog does not take it."
+    },
+    {
+      "id": "file-upload/refuse",
+      "level": "MUST",
+      "text": "The component refuses a file before its upload starts. The default limits are 15 MB for an image, and 60 seconds and 100 MB for a video. It also refuses a type that the form cannot use. The message has the file name, the problem, and the limit, for example: back.jpg is 18 MB. The limit for an image is 15 MB. Color is not the only sign of the problem."
+    },
+    {
+      "id": "file-upload/progress",
+      "level": "MUST",
+      "text": "Each file shows its own bar and percentage during the upload. With a larger text, the place of a file is larger too, thus no text is cut. The percentage is less than 100 until the system confirms the end of the upload. Then the file shows a spinner and the text Processing until it is ready. The status tells how many files are not complete, thus the user knows when to continue. When the component goes away and comes back with its files, each upload that stopped starts again."
+    },
+    {
+      "id": "file-upload/failed",
+      "level": "MUST",
+      "text": "A failed upload stays in its position and shows the name of its file, because it has no picture. The user can try again or remove it. After a press on Try again, the focus stays on the file."
+    },
+    {
+      "id": "file-upload/remove",
+      "level": "MUST",
+      "text": "The user can remove each file, and a remove during the upload cancels it. The focus moves to the next file, not to the top of the page."
+    },
+    {
+      "id": "file-upload/cover",
+      "level": "MUST",
+      "text": "The first photo or video is the cover, and it has the label Cover. A document before it has no label. A form that takes one file only has no label."
+    },
+    {
+      "id": "file-upload/drag",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "The user drags a file to a new position. The file follows the pointer 1 : 1 after 8 px, or after a hold on a touch screen. The other files make space for it."
+    },
+    {
+      "id": "file-upload/tap",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard",
+        "screen-reader",
+        "switch-access"
+      ],
+      "text": "A drag is not necessary. The user selects a file, then selects the position where it goes. With the keyboard, Space picks up the file that has the focus, the arrow keys move it, Space puts it in its position, and Escape puts it back."
+    },
+    {
+      "id": "file-upload/form",
+      "level": "MUST",
+      "text": "The form sends the value of each file that is ready, in the sequence of the files. A reset of the form brings the first files back and stops the uploads. The error of the form replaces the help text. It has an icon, and the place for new files takes the danger color. If the user leaves the field with a press, an error that comes or goes away waits for the end of the press. Thus one press on a control below the field operates."
+    },
+    {
+      "id": "file-upload/announce",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology tells each refused file, each result of an upload, and each new position. It does not tell each change of the percentage."
+    },
+    {
+      "id": "file-upload/target",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "Each action has a target of 24 px or more for pointer and 44 px or more for touch."
+    },
+    {
+      "id": "file-upload/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the sequence starts at the right, and the left arrow key goes to the next position."
+    },
+    {
+      "id": "file-upload/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the edge of the place for new files, of each file, and of the bar. They also show the file that the user moves, and the place while the user holds files above it. The labels on a picture keep their colors, because the theme of the system does not change a picture."
+    },
+    {
+      "id": "file-upload/motion",
+      "level": "MUST",
+      "text": "A file that the user drags grows to 1.03 and gets a shadow in 150 ms. The other files move with spring-quick, and a released file goes to its position with spring-sheet. With reduced motion, the file does not grow, and each file goes to its position immediately. The file still follows the pointer."
+    },
+    {
+      "id": "file-upload/moment",
+      "level": "MUST",
+      "text": "The component emits drag-start, select, and snap for a new sequence, and success when the last file is ready. It emits error for a refused file, for a failed upload, and one time when the error of the form shows."
+    },
+    {
+      "id": "file-upload/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The component starts a haptic or a sound directly."
+    }
+  ]
+}

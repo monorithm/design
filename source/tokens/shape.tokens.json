@@ -32,6 +32,10 @@
   },
   "opacity": {
     "$type": "number",
+    "page-below": {
+      "$value": 0.3,
+      "$description": "The black layer on the page below at the end of a push"
+    },
     "disabled": {
       "$value": 0.4,
       "$description": "A disabled control: 40 % opacity"
@@ -352,6 +356,10 @@
     "sheet-half": {
       "$value": 0.5,
       "$description": "sheet-half: the height of a bottom sheet at Half, as a part of the screen height. The sheet opens here."
+    },
+    "page-below": {
+      "$value": 0.3,
+      "$description": "The distance of the page below at the end of a push, as a part of the width of the page"
     },
     "square": {
       "$value": 1,

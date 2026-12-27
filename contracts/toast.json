@@ -212,7 +212,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "A danger toast is assertive. Its message speaks immediately and stops the current speech. It does not stop a different assertive message."
+      "text": "A danger toast is assertive. Its message speaks immediately and stops the current speech. It does not stop a different assertive message. If the platform does not let an app stop the current speech, the message waits until the current speech ends."
     },
     {
       "id": "toast/announce-action",

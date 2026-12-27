@@ -173,7 +173,7 @@
     {
       "id": "composer/failure",
       "level": "MUST",
-      "text": "When the text does not go out, it stays in the field, and a message tells it with the next step. Assistive technology reads the message immediately, also when the text fails a second time. The message goes away when the user sends again, and when the user or the app removes the text."
+      "text": "When the text does not go out, it stays in the field, and a message tells it with the next step. Assistive technology reads the message immediately, also when the text fails a second time. The message goes away when the user sends again, and when the user or the app removes the text. If the platform does not let an app stop the current speech, the message waits until the current speech ends."
     },
     {
       "id": "composer/error",
@@ -263,7 +263,7 @@
     {
       "id": "composer/no-direct-feedback",
       "level": "NEVER",
-      "text": "The composer starts a haptic or a sound directly."
+      "text": "The composer starts a haptic or a sound directly. A haptic that the platform or the toolkit of the app starts for a selection of the text is not a haptic of the composer."
     }
   ]
 }

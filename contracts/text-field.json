@@ -589,6 +589,24 @@
       "text": "The text field starts a haptic or a sound directly."
     },
     {
+      "id": "text-field/edit-menu",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch",
+        "keyboard"
+      ],
+      "text": "The edit menu of the system operates in the field, with the actions that the text permits: cut, copy, paste, and select all. If the toolkit of the app has no edit menu of the system, the component draws a menu with the same actions. Its words are in the language of the user."
+    },
+    {
+      "id": "text-field/handle-haptic",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "text": "The platform or the toolkit of the app can start its own haptic when the user moves a text handle. This haptic is not a moment of the field, and the field adds no second haptic."
+    },
+    {
       "id": "text-field/voice",
       "level": "MUST",
       "inputs": [

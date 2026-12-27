@@ -1,0 +1,539 @@
+{
+  "id": "data-table",
+  "name": "Data table",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A data table shows records that the user compares, finds, sorts, and selects, for example orders, files, or appointments. On a narrow window, the same records show as a list.",
+  "variants": [
+    {
+      "name": "table",
+      "use": "The Tablet and Desktop layouts, at a width of 768 px or more: rows, columns, and pages"
+    },
+    {
+      "name": "tablet",
+      "use": "The Tablet layout, at a width of 768 px to 1023 px, when the app selects the most important columns: the table with fewer columns"
+    },
+    {
+      "name": "list",
+      "use": "The Mobile layout, at a width of less than 768 px: one item for each row, and more rows load at the end"
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "toolbar",
+      "role": "The search, the status filter, the controls of the app, and the Columns menu"
+    },
+    {
+      "part": "search",
+      "role": "Finds the rows that contain the text of the user",
+      "optional": true
+    },
+    {
+      "part": "filter",
+      "role": "One chip for each status, with its count, and one chip for all the rows",
+      "optional": true
+    },
+    {
+      "part": "columns",
+      "role": "The menu that shows or hides the optional columns",
+      "optional": true
+    },
+    {
+      "part": "bulk-bar",
+      "role": "Replaces the toolbar while rows are selected: the count, the actions, and Clear selection",
+      "optional": true
+    },
+    {
+      "part": "header",
+      "role": "The names of the columns. The header of a column that can sort is a button"
+    },
+    {
+      "part": "row",
+      "role": "One record"
+    },
+    {
+      "part": "checkbox",
+      "role": "Selects a row, or all the rows of the page",
+      "optional": true
+    },
+    {
+      "part": "identifier",
+      "role": "The first column: the link to the record"
+    },
+    {
+      "part": "below",
+      "role": "The values of some columns below the identifier, in the tablet layout",
+      "optional": true
+    },
+    {
+      "part": "match",
+      "role": "The mark on the part of a text that the search finds",
+      "optional": true
+    },
+    {
+      "part": "actions",
+      "role": "The menu with the actions of a row, at the end side",
+      "optional": true
+    },
+    {
+      "part": "item",
+      "role": "One record in the list layout, with the same content as a row"
+    },
+    {
+      "part": "sort-menu",
+      "role": "The sort of the list layout: one action for each column and direction. The tablet layout has it when a column that can sort has no header",
+      "optional": true
+    },
+    {
+      "part": "pager",
+      "role": "The range of the rows, the number of rows on a page, and the change of the page"
+    },
+    {
+      "part": "load-more",
+      "role": "The button at the end of the list layout that adds rows",
+      "optional": true
+    },
+    {
+      "part": "state",
+      "role": "Replaces the rows when there are none, when no row matches, or when the load fails",
+      "optional": true
+    },
+    {
+      "part": "announcer",
+      "role": "Tells the count of the results and of the selected rows to assistive technology"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "selected",
+    "mixed",
+    "loading",
+    "error"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "container.fill": "color.role.surface",
+    "container.line": "color.role.line",
+    "container.radius": "radius.lg",
+    "header.color": "color.role.fg-muted",
+    "header.sorted.color": "color.role.fg-strong",
+    "header.size": "font-size.caption",
+    "header.weight": "font-weight.strong",
+    "header.line": "color.role.line",
+    "row.line": "color.role.line-subtle",
+    "row.hover.fill": "color.role.hover",
+    "row.selected.fill": "color.role.accent-soft",
+    "row.motion": "duration.fast",
+    "cell.size": "font-size.body",
+    "cell.color": "color.role.fg",
+    "cell.quiet.color": "color.role.fg-2",
+    "identifier.color": "color.role.fg-strong",
+    "code.family": "font-family.code",
+    "code.size": "font-size.caption",
+    "code.color": "color.role.fg",
+    "below.size": "font-size.caption",
+    "below.color": "color.role.fg-2",
+    "match.fill": "color.role.accent-soft",
+    "match.line.color": "color.role.accent",
+    "amount.color": "color.role.fg-strong",
+    "sort.height": "size.control-sm",
+    "sort.radius": "radius.sm",
+    "bulk-bar.fill": "color.role.accent-soft",
+    "bulk-bar.color": "color.role.fg-strong",
+    "pager.color": "color.role.fg-2",
+    "pager.size": "font-size.small",
+    "item.detail.size": "font-size.small",
+    "state.title.color": "color.role.fg-strong",
+    "state.text.color": "color.role.fg-muted",
+    "state.error.color": "color.role.danger-text",
+    "state.icon.color": "color.role.fg-muted",
+    "state.icon.size": "size.icon-lg",
+    "target": "size.target-min",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.role.ring"
+  },
+  "geometry": {
+    "line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "row.height": {
+      "value": 44,
+      "unit": "px"
+    },
+    "header.height": {
+      "value": 40,
+      "unit": "px"
+    },
+    "below.padding-top": {
+      "value": 3,
+      "unit": "px"
+    },
+    "below.padding-bottom": {
+      "value": 2,
+      "unit": "px"
+    },
+    "below.gap": {
+      "value": 1,
+      "unit": "px"
+    },
+    "match.line": {
+      "value": 2,
+      "unit": "px"
+    },
+    "cell.padding-inline": {
+      "value": 12,
+      "unit": "px"
+    },
+    "select.width": {
+      "value": 44,
+      "unit": "px"
+    },
+    "actions.width": {
+      "value": 52,
+      "unit": "px"
+    },
+    "actions.padding-inline": {
+      "value": 4,
+      "unit": "px"
+    },
+    "sort.icon": {
+      "value": 12,
+      "unit": "px"
+    },
+    "sort.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "sort.padding-inline": {
+      "value": 6,
+      "unit": "px"
+    },
+    "toolbar.min-height": {
+      "value": 56,
+      "unit": "px"
+    },
+    "toolbar.padding-block": {
+      "value": 10,
+      "unit": "px"
+    },
+    "toolbar.padding-inline": {
+      "value": 12,
+      "unit": "px"
+    },
+    "toolbar.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "search.width": {
+      "value": 240,
+      "unit": "px"
+    },
+    "column.gap": {
+      "value": 10,
+      "unit": "px"
+    },
+    "viewport.max-height": {
+      "value": 520,
+      "unit": "px"
+    },
+    "pager.min-height": {
+      "value": 52,
+      "unit": "px"
+    },
+    "pager.padding-block": {
+      "value": 8,
+      "unit": "px"
+    },
+    "pager.gap": {
+      "value": 12,
+      "unit": "px"
+    },
+    "pager.control-gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "item.padding-block": {
+      "value": 10,
+      "unit": "px"
+    },
+    "item.padding-inline": {
+      "value": 12,
+      "unit": "px"
+    },
+    "item.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "state.padding-block": {
+      "value": 28,
+      "unit": "px"
+    },
+    "state.padding-inline": {
+      "value": 16,
+      "unit": "px"
+    },
+    "state.gap": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "select",
+      "when": "At a change of the sort from a header. In the list layout, the item of the Sort menu emits it"
+    },
+    {
+      "moment": "toggle",
+      "variants": [
+        "on",
+        "off"
+      ],
+      "when": "When a long press selects a row, and when a column shows or hides. The checkbox of a row emits its own toggle"
+    },
+    {
+      "moment": "open",
+      "when": "When the Columns menu opens"
+    },
+    {
+      "moment": "close",
+      "when": "When the Columns menu closes"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "data-table/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows a table with its name and a caption that tells the sort, also when the sorted column is hidden. Each column has a header, and the identifier is the header of its row. The list layout shows a list, with the name of each value. A header that does not show still gives its name to assistive technology. The name of each control of a row has the name that the app gives to the row, or else the text of the identifier, as the user sees it."
+    },
+    {
+      "id": "data-table/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Each control is a normal stop of Tab, in the sequence of the toolbar, the headers, and the rows. Enter opens the record from its link and sorts from a header. Space changes a checkbox."
+    },
+    {
+      "id": "data-table/focus-stays",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "screen-reader"
+      ],
+      "text": "When a control goes away after its own action, the focus goes to the rows. Examples are Clear selection, the menu of a row that removes the row, and a control or a popup of the toolbar that selects rows. After Load more, the focus goes to the first new row, but not when the user is at a different control."
+    },
+    {
+      "id": "data-table/sort",
+      "level": "MUST",
+      "text": "Only a column that users compare can sort. The first press on its header sorts down, and the second press sorts up. The arrow shows only on the sorted column, and assistive technology gets the direction."
+    },
+    {
+      "id": "data-table/sort-value",
+      "level": "MUST",
+      "text": "The sort compares the values, not the texts: numbers, dates, and amounts by size, and text with the sequence of the locale. A row with no value comes last in the two directions."
+    },
+    {
+      "id": "data-table/filter",
+      "level": "MUST",
+      "text": "The search and the status filter operate together. One status applies at a time. Each status shows the count of its rows in the result of the search."
+    },
+    {
+      "id": "data-table/search",
+      "level": "MUST",
+      "text": "The search ignores the case, the accents, and the strokes of the letters. The query cafe also finds the same word with an accent, and the query lodz finds the name of the city with its Polish letters."
+    },
+    {
+      "id": "data-table/match-sign",
+      "level": "MUST",
+      "text": "The table and the list show the original text, and a mark on the part that the search finds. The mark is the soft accent fill with a line of 2 px in the accent color below the text. The text has no other weight, thus the columns keep their width. The mark also shows on a selected row and, in the colors of the system, with forced colors. A cell with its own content of the app stays as it is."
+    },
+    {
+      "id": "data-table/first-page",
+      "level": "MUST",
+      "text": "A change of the search, the status, the sort, or the number of rows on a page gives the first page."
+    },
+    {
+      "id": "data-table/selection",
+      "level": "MUST",
+      "text": "The checkbox in the header selects the rows of the page. It is mixed when only some of them are selected. The selection stays when the page, the sort, the search, or the status changes."
+    },
+    {
+      "id": "data-table/range",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "keyboard"
+      ],
+      "text": "Shift with a click, or Shift with Space, changes all the rows from the last changed row to this row."
+    },
+    {
+      "id": "data-table/bulk",
+      "level": "MUST",
+      "text": "While one row or more is selected, the bulk bar replaces the toolbar. It shows the count, the actions, and Clear selection. The rows do not move when the bar changes. The bar has one row in each layout: the actions that do not fit go into one menu. Only with a very large text in a narrow table, Clear selection goes to a second row. When the control with the focus goes into the menu, the menu gets the focus."
+    },
+    {
+      "id": "data-table/columns",
+      "level": "MUST",
+      "text": "The user can hide only an optional column. The columns that identify a row and its state always show. The choice stays for the next visit."
+    },
+    {
+      "id": "data-table/header",
+      "level": "MUST",
+      "text": "The header stays at the top when the rows scroll. A table that is wider than its box scrolls horizontally in the box, and the identifier stays at the start side. A long identifier and its header wrap. When the table scrolls, the column of the identifier has 40 percent of the box or less. Thus it never covers the other columns. When the table has free space, the identifier uses it, together with the texts of the app that wrap."
+    },
+    {
+      "id": "data-table/tablet",
+      "level": "MUST",
+      "text": "At a width of 768 px to 1023 px, the app can select a place for each column: its own column, a line below the identifier, or no place. With no selection, each column has its own column. The identifier always has its column. The line below it has a small text. Each value there has the color of its type, and its name for assistive technology. It is not a link, because the identifier is the link of the row. The line stays at the start side with the identifier. While it is one line, it does not make a row higher, if the text size and the script permit it. A longer text there wraps, and a status there keeps the size of its badge. The row is then higher. As the short name of the row, assistive technology gets the name of the row, with no text of the line below the identifier. When the table changes between this layout and the full table, for example when the user turns the tablet, the link of a row keeps the focus. The Columns menu does not have a column with no place. On paper, this layout is the full table, also when the app gives the tablet layout. A sheet with less than 768 px for the page has the list, if the app gives no layout."
+    },
+    {
+      "id": "data-table/tablet-sort",
+      "level": "MUST",
+      "text": "When a column that can sort has no header in the tablet layout, a Sort menu in the toolbar sorts by it, as in the list layout."
+    },
+    {
+      "id": "data-table/values",
+      "level": "MUST",
+      "text": "Text aligns to the start side. Numbers and amounts align to the end side, with tabular figures. An amount has the decimals of its currency. The locale changes only the format, not the currency. A code, for example the number of an order, has the font of the code."
+    },
+    {
+      "id": "data-table/minus",
+      "level": "MUST",
+      "text": "A negative number and a negative amount have the true minus sign, not a hyphen. The place of the sign and its marks for the direction are those of the locale. The sign is on the line of its number. Zero has no minus sign, also when it comes from a rounded number. When the app asks for a sign before each number, a small fall that is rounded to zero gets no plus sign. A copy of the rows has a hyphen as the sign of each negative number, also when the selection starts outside the table. Thus a spreadsheet reads it as a number."
+    },
+    {
+      "id": "data-table/current-year",
+      "level": "MUST",
+      "text": "A date of the current year shows no year, for example 28 Oct. A date of a different year shows its year. The calendar of the locale and the time zone of the table give the current year. A column with its own format keeps that format. On paper, each date has its year, because a sheet of paper stays after the end of the year. Assistive technology gets the text of the screen."
+    },
+    {
+      "id": "data-table/row",
+      "level": "MUST",
+      "text": "A row is 44 px high, or more when its identifier or the line below it wraps, or when a status is below it. The identifier is a link to the record, and the checkbox and the actions menu are separate targets. A selected row has the accent tint, and its checkbox is on."
+    },
+    {
+      "id": "data-table/pages",
+      "level": "MUST",
+      "text": "At a width of 768 px or more, the table has pages, and the user selects the number of rows: 25, 50, or 100. At a width of less than 768 px, a button adds more rows at the end of the list. When all the rows show at the smallest number of rows, the table has no footer, unless the app asks for it. A page after the last page gives the last page. On paper, all the rows of the page show, and no row breaks between two sheets."
+    },
+    {
+      "id": "data-table/list",
+      "level": "MUST",
+      "text": "At a width of less than 768 px, each row is an item of a list with the same content: the identifier, the status, the details, and the amount. The list does not scroll horizontally. The status chips scroll in their row."
+    },
+    {
+      "id": "data-table/long-press",
+      "level": "MUST",
+      "inputs": [
+        "touch"
+      ],
+      "text": "In the list layout, a long press on an item starts the selection and selects the item. The Select button also starts the selection. Thus a long press is not the only way."
+    },
+    {
+      "id": "data-table/states",
+      "level": "MUST",
+      "text": "The header and the toolbar stay in each state, and only the rows change. While the data loads, skeleton rows show with the height of the real rows, and there are as many as before. Thus the footer does not move. An empty table, a search with no result, and an error have a title, a text, and an action."
+    },
+    {
+      "id": "data-table/stale",
+      "level": "NEVER",
+      "text": "After a load that fails, the table shows the last rows or the last counts as if they are current. The filters stay."
+    },
+    {
+      "id": "data-table/announce",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "A polite announcer tells the range and the count of the results after a change, and the count of the selected rows. It also tells that the data loads, and the result."
+    },
+    {
+      "id": "data-table/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the first column is at the right and stays there when the table scrolls. Amounts align to the left, and the arrows of the pager point to the other side."
+    },
+    {
+      "id": "data-table/density",
+      "level": "MUST",
+      "text": "A row is 44 px high in the two densities. The text, the controls, and the targets follow the density: a target is 24 px or more for pointer, and 44 px or more for touch."
+    },
+    {
+      "id": "data-table/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "switch-access"
+      ],
+      "text": "Each control shows the focus ring of the language: 2 px in the ring color, 2 px from the control. The box of the rows gets the focus when it scrolls, thus the arrow keys scroll it. Its ring is inside its edge. A control that gets the focus, also one of the app in a cell, is not under the header, the identifier, or the bulk bar."
+    },
+    {
+      "id": "data-table/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the lines below the header and the rows, and the marks in the menu of the columns. The height of a row does not change."
+    },
+    {
+      "id": "data-table/motion",
+      "level": "MUST",
+      "text": "The fill of a row changes in 150 ms, and the sort arrow turns in 150 ms. With reduced motion, the arrow does not turn, and the change of color stays."
+    },
+    {
+      "id": "data-table/moment",
+      "level": "MUST",
+      "text": "A change of the sort emits the moment select. A long press that selects a row, and a column that shows or hides, emit toggle with the variant on or off. The Columns menu emits open and close."
+    },
+    {
+      "id": "data-table/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The data table starts a haptic or a sound directly."
+    },
+    {
+      "id": "data-table/same-view",
+      "level": "SHOULD",
+      "text": "On the web, the address of the page keeps the search, the status, the sort, and the page. Thus a link opens the same view."
+    },
+    {
+      "id": "data-table/tv",
+      "level": "SHOULD",
+      "classes": [
+        "tv"
+      ],
+      "text": "On a TV, the table is a list of three columns or less. Each row is one focus target, and it has no checkbox."
+    },
+    {
+      "id": "data-table/car",
+      "level": "SHOULD",
+      "classes": [
+        "car"
+      ],
+      "text": "On a car display, the table is a list template: a title and one line of text for each row, with no sort, no filter, and no selection when the car moves."
+    },
+    {
+      "id": "data-table/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "On a watch, the table is a list in one column: the title and one value of each row."
+    },
+    {
+      "id": "data-table/xr",
+      "level": "SHOULD",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, the width of the window sets the layout. Each target is 60 pt or more on visionOS."
+    }
+  ]
+}

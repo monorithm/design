@@ -192,7 +192,7 @@
       "inputs": [
         "screen-reader"
       ],
-      "text": "When an alert shows, the screen reader speaks its title and its text one time. A danger alert stops the current speech. The other tones wait until the current speech ends. A change of the layout, for example at a turn of the phone, does not speak the message again."
+      "text": "When an alert shows, the screen reader speaks its title and its text one time. A danger alert stops the current speech. The other tones wait until the current speech ends. A change of the layout, for example at a turn of the phone, does not speak the message again. If the platform does not let an app stop the current speech, a danger alert also waits until the current speech ends."
     },
     {
       "id": "alert/danger-use",

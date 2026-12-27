@@ -362,7 +362,7 @@
       "classes": [
         "phone"
       ],
-      "text": "On a phone, the select uses the select of the system. A tap on the trigger opens the picker of the system, not the list of the language. The trigger keeps its look."
+      "text": "On a phone, the select uses the select of the system. A tap on the trigger opens the picker of the system, not the list of the language. The trigger keeps its look. If the toolkit of the app has no picker of the system, the list of the language opens in a bottom sheet."
     },
     {
       "id": "select/picker-change",
