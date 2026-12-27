@@ -104,12 +104,19 @@ test('a person can put a story back when none of its open sub-tasks is in work',
 const story = (openSubIssues, status, pullRequests) =>
   issue(1, { subIssues: 2, openSubIssues, status, ...(pullRequests === undefined ? {} : { pullRequests }) })
 
-test('a story with only closed sub-tasks goes to review, also when no run saw their start', () => {
-  for (const status of [STATUS.backlog, STATUS.todo, STATUS.inProgress]) {
-    assert.equal(statusFromSubIssues(story(0, status, 0), [issue(2, done), issue(3, notPlanned)]), STATUS.inReview)
-    assert.equal(statusFromSubIssues(story(1, status), [issue(2, done), issue(3)]), null, 'an open one is there')
-    assert.equal(statusFromSubIssues(story(1, status), [issue(2, done)]), null, 'an open one is elsewhere')
-    assert.equal(statusFromSubIssues(story(0, status, 0), [issue(2, notPlanned), issue(3, notPlanned)]), null)
+test('a story in progress goes to review when each of its sub-tasks is closed', () => {
+  const { inProgress, inReview } = STATUS
+  const next = (openSubIssues, tasks) => findChanges([story(openSubIssues, inProgress, 0), ...tasks]).statuses
+  const task = (number, more) => issue(number, { type: 'Sub-task', points: null, parent: 1, ...more })
+  assert.deepEqual(next(0, [task(2, done), task(3, notPlanned)]), [{ number: 1, status: inReview }])
+  assert.deepEqual(next(1, [task(2, done), task(3)]), [], 'an open one is there')
+  assert.deepEqual(next(1, [task(2, done)]), [], 'an open one is elsewhere')
+  assert.deepEqual(next(0, [task(2, notPlanned), task(3, notPlanned)]), [], 'none is done')
+})
+
+test('a story that a person opens again or puts back stays there, also with only closed sub-tasks', () => {
+  for (const status of [STATUS.backlog, STATUS.todo]) {
+    assert.equal(statusFromSubIssues(story(0, status, 0), [issue(2, done), issue(3, done)]), null)
   }
 })
 
@@ -128,6 +135,7 @@ test('the bot reads the pull requests only of a story that can go to review or b
   assert.equal(needsPullRequests(story(1, STATUS.inReview)), true)
   assert.equal(needsPullRequests(story(0, STATUS.inReview)), false)
   assert.equal(needsPullRequests(story(1, STATUS.inProgress)), false)
+  assert.equal(needsPullRequests(story(0, STATUS.todo)), false)
   assert.equal(needsPullRequests(issue(1, { status: STATUS.inProgress })), false, 'it has no sub-task')
   assert.equal(needsPullRequests({ ...story(0, STATUS.inProgress), open: false }), false)
   assert.equal(needsPullRequests(epic(1, 2, 0, { status: STATUS.inProgress })), false)

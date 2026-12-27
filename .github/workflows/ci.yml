@@ -2,6 +2,7 @@
 #   typecheck   the compiler
 #   test        the tests of the compiler and of the board bot
 #   check       the drift check: the committed ir/<version>/ must match the source
+#   forms       GitHub does not show an issue form with an error, and it tells the error to nobody
 # Each action has a full commit SHA and a comment with its version.
 name: CI
 
@@ -45,3 +46,9 @@ jobs:
 
       - name: Drift check of the IR
         run: yarn check
+
+      - name: Read the issue forms
+        run: |
+          for form in .github/ISSUE_TEMPLATE/*.yml; do
+            yq --exit-status 'has("body") or has("blank_issues_enabled")' "$form"
+          done

@@ -15,7 +15,7 @@ body:
     attributes:
       label: Done when
       description: Write one result in each line. A person can answer each line with yes or no.
-      placeholder: - [ ] The first result
+      placeholder: '- [ ] The first result'
     validations:
       required: true
   - type: textarea

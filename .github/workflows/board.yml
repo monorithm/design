@@ -18,10 +18,6 @@ permissions: {}
 jobs:
   issues:
     name: Follow the lifecycle
-    # The close of a sub-task can wait for the next run, if the sub-task blocked no other issue.
-    if: >-
-      github.event_name != 'issues' || github.event.issue.state == 'open' || github.event.issue.type.name != 'Sub-task' ||
-      github.event.issue.issue_dependencies_summary.total_blocking > 0
     # The runs go one after the other. The first one does the work of all events that wait, because it reads all issues.
     # "queue: max" keeps the runs that wait. Without it, GitHub cancels them, and a canceled run can send an email.
     concurrency:
