@@ -52,9 +52,14 @@ export function needsTriage(issue) {
 /** The status that the sub-issues give to their parent, or null for no change. */
 export function statusFromSubIssues(parent, children) {
   const started = children.some(child => child.open && isStarted(child.status))
-  if (parent.type !== 'Epic') return started && !isStarted(parent.status) ? STATUS.inProgress : null
-  // An epic has no pull request. Thus only its stories tell where it is.
   const finished = children.some(child => child.completed)
+  if (parent.type !== 'Epic') {
+    // A pull request moves a story that started. A person can put a story back while it has an open sub-task.
+    if (isStarted(parent.status)) return null
+    if (started) return STATUS.inProgress
+    return finished && parent.openSubIssues === 0 ? STATUS.inReview : null
+  }
+  // An epic has no pull request. Thus only its stories tell where it is.
   if (parent.openSubIssues === 0) return finished || isStarted(parent.status) ? STATUS.inReview : null
   if (parent.status === STATUS.inReview) return STATUS.inProgress
   return (started || finished) && !isStarted(parent.status) ? STATUS.inProgress : null

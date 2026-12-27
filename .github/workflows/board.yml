@@ -18,7 +18,7 @@ permissions: {}
 jobs:
   issues:
     name: Follow the lifecycle
-    # The close of a sub-task changes nothing here, if the sub-task blocked no other issue.
+    # The close of a sub-task can wait for the next run, if the sub-task blocked no other issue.
     if: >-
       github.event_name != 'issues' || github.event.issue.state == 'open' || github.event.issue.type.name != 'Sub-task' ||
       github.event.issue.issue_dependencies_summary.total_blocking > 0
