@@ -1,40 +1,86 @@
 {
-  "$description": "The haptic patterns. The web plays only success, error, and ring. A web pattern is a list of times in ms, on and off in turn. The rate limit drops a haptic and never delays it.",
+  "$description": "The haptic patterns. The web plays only success, error, and ring. A web pattern is a list of times in ms, on and off in turn. iOS and Android play the forms of the platform. A fallback replaces a form that the version or the toolkit of the app does not have. Android has no constant with the meaning of warning, thus it plays nothing. The rate limit drops a haptic and never delays it.",
   "minGapMs": 50,
   "patterns": {
-    "tick": { "meaning": "A value changed in a set of discrete values.", "priority": 1, "gapMs": 100, "web": null },
-    "toggle-on": { "meaning": "A binary control changed to on.", "priority": 2, "gapMs": 50, "web": null },
-    "toggle-off": { "meaning": "A binary control changed to off.", "priority": 2, "gapMs": 50, "web": null },
-    "lift": { "meaning": "An item started to follow the finger.", "priority": 2, "gapMs": 50, "web": null },
-    "arm": { "meaning": "A gesture crossed the point where a release does an action.", "priority": 2, "gapMs": 50, "web": null },
-    "disarm": { "meaning": "A gesture went back across that point. A release at this position does no action.", "priority": 2, "gapMs": 50, "web": null },
+    "tick": {
+      "meaning": "A value changed in a set of discrete values.",
+      "priority": 1,
+      "gapMs": 100,
+      "web": null,
+      "ios": { "generator": "selection", "minVersion": 10 },
+      "android": { "constant": "SEGMENT_TICK", "minApi": 34, "fallback": "CONTEXT_CLICK" }
+    },
+    "toggle-on": {
+      "meaning": "A binary control changed to on.",
+      "priority": 2,
+      "gapMs": 50,
+      "web": null,
+      "ios": { "generator": "impact", "style": "light", "minVersion": 10 },
+      "android": { "constant": "TOGGLE_ON", "minApi": 34, "fallback": "CONTEXT_CLICK" }
+    },
+    "toggle-off": {
+      "meaning": "A binary control changed to off.",
+      "priority": 2,
+      "gapMs": 50,
+      "web": null,
+      "ios": { "generator": "impact", "style": "light", "minVersion": 10 },
+      "android": { "constant": "TOGGLE_OFF", "minApi": 34, "fallback": "CLOCK_TICK" }
+    },
+    "lift": {
+      "meaning": "An item started to follow the finger.",
+      "priority": 2,
+      "gapMs": 50,
+      "web": null,
+      "ios": { "generator": "impact", "style": "medium", "minVersion": 10 },
+      "android": { "constant": "DRAG_START", "minApi": 34, "fallback": "LONG_PRESS" }
+    },
+    "arm": {
+      "meaning": "A gesture crossed the point where a release does an action.",
+      "priority": 2,
+      "gapMs": 50,
+      "web": null,
+      "ios": { "generator": "impact", "style": "rigid", "minVersion": 13, "fallback": "medium" },
+      "android": { "constant": "GESTURE_THRESHOLD_ACTIVATE", "minApi": 34, "fallback": "CONTEXT_CLICK" }
+    },
+    "disarm": {
+      "meaning": "A gesture went back across that point. A release at this position does no action.",
+      "priority": 2,
+      "gapMs": 50,
+      "web": null,
+      "ios": { "generator": "impact", "style": "soft", "minVersion": 13, "fallback": "light" },
+      "android": { "constant": "GESTURE_THRESHOLD_DEACTIVATE", "minApi": 34, "fallback": "CLOCK_TICK" }
+    },
     "success": {
       "meaning": "A task completed as the user wanted.",
       "priority": 3,
       "gapMs": 1000,
-      "web": {
-        "cycle": [20, 100, 30],
-        "cycles": 1
-      }
+      "web": { "cycle": [20, 100, 30], "cycles": 1 },
+      "ios": { "generator": "notification", "type": "success", "minVersion": 10 },
+      "android": { "constant": "CONFIRM", "minApi": 30, "fallback": "VIRTUAL_KEY" }
     },
-    "warning": { "meaning": "The user must see a condition, and nothing failed.", "priority": 3, "gapMs": 1000, "web": null },
+    "warning": {
+      "meaning": "The user must see a condition, and nothing failed.",
+      "priority": 3,
+      "gapMs": 1000,
+      "web": null,
+      "ios": { "generator": "notification", "type": "warning", "minVersion": 10 },
+      "android": null
+    },
     "error": {
       "meaning": "An action failed, or the system refused an input.",
       "priority": 3,
       "gapMs": 1000,
-      "web": {
-        "cycle": [28, 62, 28, 62, 28],
-        "cycles": 1
-      }
+      "web": { "cycle": [28, 62, 28, 62, 28], "cycles": 1 },
+      "ios": { "generator": "notification", "type": "error", "minVersion": 10 },
+      "android": { "constant": "REJECT", "minApi": 30, "fallback": "LONG_PRESS" }
     },
     "ring": {
       "meaning": "A call or an alarm must get the attention of the user immediately. The pattern pulses on the accents of the ring cycle.",
       "priority": 4,
       "gapMs": 6000,
-      "web": {
-        "cycle": [250, 150, 250, 2350, 250, 150, 250, 2350],
-        "cycles": 5
-      }
+      "web": { "cycle": [250, 150, 250, 2350, 250, 150, 250, 2350], "cycles": 5 },
+      "ios": { "generator": "impact", "style": "heavy", "minVersion": 10 },
+      "android": { "channel": { "cycle": [250, 150, 250, 2350, 250, 150, 250, 2350], "insistent": true } }
     }
   }
 }

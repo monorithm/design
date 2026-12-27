@@ -464,7 +464,7 @@
       "inputs": [
         "touch"
       ],
-      "text": "The editor shows its selection menu for a selection by touch. The edit menu of the system shows there."
+      "text": "The editor shows its selection menu for a selection by touch. The edit menu shows there: the menu of the system, or the menu that the component draws if the toolkit of the app has none."
     },
     {
       "id": "rich-text-editor/size",

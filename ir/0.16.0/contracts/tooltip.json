@@ -1,0 +1,229 @@
+{
+  "id": "tooltip",
+  "name": "Tooltip",
+  "status": "draft",
+  "class": "S",
+  "purpose": "A tooltip names a control, or tells one more fact about it, near the control. It is for hover and for the keyboard.",
+  "anatomy": [
+    {
+      "part": "trigger",
+      "role": "The control or the text that the tooltip describes"
+    },
+    {
+      "part": "tip",
+      "role": "The small surface with the text"
+    },
+    {
+      "part": "label",
+      "role": "The text: a name or one short fact"
+    },
+    {
+      "part": "keys",
+      "role": "The key of the control, for example Ctrl B",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "tip.fill": "color.role.fg-strong",
+    "tip.color": "color.role.bg",
+    "tip.radius": "radius.sm",
+    "tip.size": "font-size.caption",
+    "keys.opacity": "opacity.hint",
+    "open.duration": "duration.fast",
+    "open.easing": "easing.out",
+    "open.scale": "scale.menu-in",
+    "close.duration": "duration.press",
+    "close.easing": "easing.in",
+    "layer": "layer.popover"
+  },
+  "geometry": {
+    "tip.padding-block": {
+      "value": 5,
+      "unit": "px"
+    },
+    "tip.padding-inline": {
+      "value": 8,
+      "unit": "px"
+    },
+    "tip.offset": {
+      "value": 6,
+      "unit": "px"
+    },
+    "tip.max-width": {
+      "value": 280,
+      "unit": "px"
+    },
+    "keys.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "open.offset": {
+      "value": 4,
+      "unit": "px"
+    }
+  },
+  "moments": [],
+  "clauses": [
+    {
+      "id": "tooltip/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the tip as a tooltip. Its text is the description of the trigger while the tip shows, and also while the trigger has the focus. Thus assistive technology reads it when the focus comes. If the text is already the name of the trigger or the reason of its disabled state, assistive technology reads it only one time."
+    },
+    {
+      "id": "tooltip/name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The trigger has its own name. The tooltip is not the only name of a control: assistive technology reads the name when no tip shows."
+    },
+    {
+      "id": "tooltip/icon-only",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "keyboard"
+      ],
+      "text": "Each control that shows only an icon, with no label next to it on the screen, has a tooltip with its name. Examples are an icon button, the trigger of a menu, and an arrow of a gallery. If the control is disabled and has a reason, the tooltip tells the reason. The component gives this tooltip. A tooltip of the app around the control takes its place."
+    },
+    {
+      "id": "tooltip/use",
+      "level": "SHOULD",
+      "text": "Use a tooltip to tell one short fact about a control, or its key. Put necessary text on the screen. For a small task, use a popover."
+    },
+    {
+      "id": "tooltip/no-control",
+      "level": "NEVER",
+      "text": "A tooltip holds a control, for example a link or a button. It holds text only."
+    },
+    {
+      "id": "tooltip/delay",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "The tip shows after 500 ms of hover on the trigger. It goes away when the pointer goes out of the trigger and of the tip. Only one tip shows at a time."
+    },
+    {
+      "id": "tooltip/focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "When a key moves the focus to the trigger, the tip shows immediately. The tip goes away when the focus goes out of the trigger. A pointer press does not show it. A focus that the app moves does not show it, for example when a dialog opens or closes."
+    },
+    {
+      "id": "tooltip/hover-only",
+      "level": "MUST",
+      "text": "The tip shows only on a device with hover. On a device with no hover, no tip shows: write the label on the screen."
+    },
+    {
+      "id": "tooltip/stay",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "The pointer can move onto the tip, and the tip stays. The user can read it for as long as necessary."
+    },
+    {
+      "id": "tooltip/escape",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "Escape hides the tip. The focus and the pointer do not move, and the tip shows again only when the pointer or the focus comes again. One Escape hides only the tip: a dialog, a bottom sheet, or a popover that contains the trigger stays open, also when the focus is in one of its fields."
+    },
+    {
+      "id": "tooltip/press",
+      "level": "MUST",
+      "inputs": [
+        "pointer"
+      ],
+      "text": "A press on the trigger starts its action and hides the tip. While the popup of the trigger is open, for example its menu, no tip shows."
+    },
+    {
+      "id": "tooltip/keys",
+      "level": "MUST",
+      "text": "The tip can show the key of the control after the label, for example Toggle sidebar and Ctrl B. The key is 8 px from the label, in the mono font at 60 % opacity. Assistive technology reads the label and the key, also when the label is the reason of a disabled trigger."
+    },
+    {
+      "id": "tooltip/look",
+      "level": "MUST",
+      "text": "The tip has the inverse colors: the strong text color as its fill, and the page color as its text. Its radius is the small radius. Its padding is 5 px above and below, and 8 px at the sides. With the forced colors of the system, an outline shows its edge."
+    },
+    {
+      "id": "tooltip/density",
+      "level": "MUST",
+      "text": "The text has the caption size of the density: 12 px for pointer, 13 px for touch."
+    },
+    {
+      "id": "tooltip/position",
+      "level": "MUST",
+      "text": "The tip is above the trigger, at its center, with a gap of 6 px. If there is no space above, it goes below. It stays inside the window. When the page scrolls, the tip stays at its trigger, and it goes away when the trigger goes out of view."
+    },
+    {
+      "id": "tooltip/layer",
+      "level": "MUST",
+      "text": "The tip is above the page and above each surface that can contain its trigger: a dialog, a bottom sheet, a toast, and a video that fills the screen."
+    },
+    {
+      "id": "tooltip/wrap",
+      "level": "MUST",
+      "text": "A short text stays on one line. The tip is 280 px wide or less: a longer text goes to a second line. It does not truncate."
+    },
+    {
+      "id": "tooltip/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the key is at the left of the label."
+    },
+    {
+      "id": "tooltip/motion",
+      "level": "MUST",
+      "text": "The tip fades in for 150 ms with ease-out. It starts 4 px nearer to the trigger, at scale 0.98. It fades out for 100 ms with ease-in."
+    },
+    {
+      "id": "tooltip/motion-reduced",
+      "level": "MUST",
+      "text": "With reduced motion, the tip has no move and no scale. The fade stays."
+    },
+    {
+      "id": "tooltip/no-moment",
+      "level": "NEVER",
+      "text": "The tooltip emits a moment, or starts a haptic or a sound."
+    },
+    {
+      "id": "tooltip/surfaces",
+      "level": "MUST",
+      "classes": [
+        "phone",
+        "tablet",
+        "tv",
+        "car",
+        "watch"
+      ],
+      "text": "There is no tooltip on a phone, a tablet with no pointer, a TV, a car display, or a watch. The label is on the screen there."
+    },
+    {
+      "id": "tooltip/xr",
+      "level": "SHOULD",
+      "classes": [
+        "xr"
+      ],
+      "text": "On an XR headset, use the help text of the platform control. Do not draw a tip that follows the look of the user."
+    }
+  ]
+}

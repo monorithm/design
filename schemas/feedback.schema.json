@@ -54,7 +54,7 @@
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["meaning", "priority", "gapMs", "web"],
+            "required": ["meaning", "priority", "gapMs", "web", "ios", "android"],
             "properties": {
               "meaning": { "type": "string", "minLength": 1 },
               "priority": { "type": "integer", "minimum": 0 },
@@ -67,8 +67,73 @@
                     "additionalProperties": false,
                     "required": ["cycle", "cycles"],
                     "properties": {
-                      "cycle": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 }, "description": "The times in ms, on and off in turn" },
+                      "cycle": { "$ref": "#/$defs/cycle" },
                       "cycles": { "type": "integer", "minimum": 1 }
+                    }
+                  }
+                ]
+              },
+              "ios": {
+                "description": "The generator of iOS. The pattern ring plays it on each accent of the ring.",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["generator", "minVersion"],
+                    "properties": { "generator": { "const": "selection" }, "minVersion": { "$ref": "#/$defs/version" } }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["generator", "type", "minVersion"],
+                    "properties": {
+                      "generator": { "const": "notification" },
+                      "type": { "enum": ["success", "warning", "error"] },
+                      "minVersion": { "$ref": "#/$defs/version" }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["generator", "style", "minVersion"],
+                    "properties": {
+                      "generator": { "const": "impact" },
+                      "style": { "enum": ["light", "medium", "heavy", "rigid", "soft"] },
+                      "minVersion": { "$ref": "#/$defs/version" },
+                      "fallback": { "enum": ["light", "medium", "heavy"], "description": "The style for a lower version, and for a toolkit that does not have the style" }
+                    }
+                  }
+                ]
+              },
+              "android": {
+                "description": "The haptic constant of Android, or the notification channel for a ring. Null: Android has no constant with this meaning, and the pattern does not play.",
+                "oneOf": [
+                  { "type": "null" },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["constant", "minApi", "fallback"],
+                    "properties": {
+                      "constant": { "$ref": "#/$defs/constant" },
+                      "minApi": { "$ref": "#/$defs/version", "description": "The first API level that has the constant" },
+                      "fallback": { "$ref": "#/$defs/constant", "description": "The constant for a lower API level from 24, and for a toolkit that does not have the first constant" }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["channel"],
+                    "properties": {
+                      "channel": {
+                        "type": "object",
+                        "description": "The notification channel vibrates, and the app starts no haptic",
+                        "additionalProperties": false,
+                        "required": ["cycle", "insistent"],
+                        "properties": {
+                          "cycle": { "$ref": "#/$defs/cycle" },
+                          "insistent": { "type": "boolean", "description": "The notification repeats the cycle until it stops" }
+                        }
+                      }
                     }
                   }
                 ]
@@ -166,6 +231,9 @@
   },
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
-    "time": { "type": "number", "minimum": 0 }
+    "time": { "type": "number", "minimum": 0 },
+    "cycle": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 }, "description": "The times in ms, on and off in turn" },
+    "version": { "type": "integer", "minimum": 1 },
+    "constant": { "type": "string", "pattern": "^[A-Z]+(_[A-Z]+)*$" }
   }
 }

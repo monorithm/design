@@ -1,0 +1,316 @@
+{
+  "id": "video-player",
+  "name": "Video player",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A video player plays one video on a page. The user controls the play, the sound, the captions, and the full screen.",
+  "anatomy": [
+    {
+      "part": "video",
+      "role": "The picture, on a dark ground. Before the first play it shows the poster"
+    },
+    {
+      "part": "center",
+      "role": "A large button at the center of the picture: play, pause for a finger, or Replay at the end. The spinner shows in the same place",
+      "optional": true
+    },
+    {
+      "part": "captions",
+      "role": "The text of the speech, on a dark panel",
+      "optional": true
+    },
+    {
+      "part": "bar",
+      "role": "The controls on a dark shade, at the bottom edge"
+    },
+    {
+      "part": "timeline",
+      "role": "The slider of the time, with the played part, the loaded part, and the remaining part"
+    },
+    {
+      "part": "time",
+      "role": "The current time and the length"
+    },
+    {
+      "part": "failure",
+      "role": "The problem and Try again, when the video cannot play",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pressed",
+    "selected",
+    "loading",
+    "error"
+  ],
+  "axes": [
+    "density",
+    "direction",
+    "motion"
+  ],
+  "moments": [
+    {
+      "moment": "press",
+      "when": "At a press on play, pause, replay, try again, picture in picture, or full screen"
+    },
+    {
+      "moment": "toggle",
+      "when": "When the user sets the sound or the captions on or off"
+    }
+  ],
+  "tokens": {
+    "container.fill": "color.media.ground",
+    "container.radius": "radius.lg",
+    "container.ratio": "ratio.wide",
+    "center.fill": "color.media.scrim",
+    "center.fill.hover": "color.media.shade",
+    "center.icon.color": "color.media.fg",
+    "center.radius": "radius.full",
+    "center.press": "scale.press-icon",
+    "replay.height": "size.control-sm",
+    "replay.radius": "radius.md",
+    "replay.size": "font-size.small",
+    "bar.shade": "color.media.shade",
+    "bar.in": "duration.fast",
+    "bar.hide": "duration.controls",
+    "timeline.remaining": "color.media.track",
+    "timeline.loaded": "color.media.buffered",
+    "timeline.played": "color.media.fg",
+    "timeline.knob": "color.media.fg",
+    "timeline.target": "size.target-min",
+    "control.icon.color": "color.media.fg",
+    "control.fill.hover": "color.media.hover",
+    "control.fill.selected": "color.media.selected",
+    "control.radius": "radius.md",
+    "control.target": "size.target-min",
+    "time.color": "color.media.fg",
+    "time.size": "font-size.caption",
+    "time.family": "font-family.code",
+    "captions.fill": "color.media.caption",
+    "captions.color": "color.media.fg",
+    "captions.radius": "radius.sm",
+    "failure.fill": "color.role.danger-soft",
+    "failure.color": "color.media.fg",
+    "failure.size": "font-size.caption",
+    "focus.width": "focus.ring-width",
+    "focus.offset": "focus.ring-offset",
+    "focus.color": "color.media.fg"
+  },
+  "geometry": {
+    "center.size": {
+      "value": 64,
+      "unit": "px"
+    },
+    "center.icon": {
+      "value": 32,
+      "unit": "px"
+    },
+    "center.spinner": {
+      "value": 24,
+      "unit": "px"
+    },
+    "center.gap": {
+      "value": 8,
+      "unit": "px"
+    },
+    "replay.padding": {
+      "value": 12,
+      "unit": "px"
+    },
+    "replay.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "replay.icon": {
+      "value": 16,
+      "unit": "px"
+    },
+    "bar.fade": {
+      "value": 46,
+      "unit": "px"
+    },
+    "bar.padding-inline": {
+      "value": 10,
+      "unit": "px"
+    },
+    "bar.padding-end": {
+      "value": 8,
+      "unit": "px"
+    },
+    "bar.gap": {
+      "value": 4,
+      "unit": "px"
+    },
+    "timeline.height": {
+      "value": 16,
+      "unit": "px"
+    },
+    "timeline.track": {
+      "value": 3,
+      "unit": "px"
+    },
+    "timeline.knob": {
+      "value": 12,
+      "unit": "px"
+    },
+    "control.size": {
+      "value": 36,
+      "unit": "px"
+    },
+    "control.icon": {
+      "value": 20,
+      "unit": "px"
+    },
+    "control.gap": {
+      "value": 2,
+      "unit": "px"
+    },
+    "time.inset": {
+      "value": 6,
+      "unit": "px"
+    },
+    "captions.size": {
+      "value": 16,
+      "unit": "px",
+      "text": true
+    },
+    "captions.line-height": {
+      "value": 22,
+      "unit": "px",
+      "text": true
+    },
+    "captions.compact-max-size": {
+      "value": 20,
+      "unit": "px"
+    },
+    "captions.compact-max-line-height": {
+      "value": 28,
+      "unit": "px"
+    },
+    "captions.padding-block": {
+      "value": 4,
+      "unit": "px"
+    },
+    "captions.padding-inline": {
+      "value": 10,
+      "unit": "px"
+    },
+    "compact.below-width": {
+      "value": 480,
+      "unit": "px"
+    },
+    "failure.padding": {
+      "value": 16,
+      "unit": "px"
+    },
+    "captions.gap": {
+      "value": 8,
+      "unit": "px"
+    }
+  },
+  "clauses": [
+    {
+      "id": "video-player/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The player is a group with the name of the video. Each control has the name of its action. The controls of the sound and of the captions tell their state."
+    },
+    {
+      "id": "video-player/no-autoplay",
+      "level": "NEVER",
+      "text": "The video starts with no action of the user."
+    },
+    {
+      "id": "video-player/one-item",
+      "level": "MUST",
+      "text": "When the video plays with sound, the item with sound that played before stops and keeps its time."
+    },
+    {
+      "id": "video-player/controls",
+      "level": "MUST",
+      "text": "Before the first play, the player shows the controls and the poster, or the first picture of the video if the app gives no poster. The controls also show while the video is paused, when the pointer moves on the player, and while a control in the player has the keyboard focus."
+    },
+    {
+      "id": "video-player/hide",
+      "level": "MUST",
+      "text": "During play, the controls go away after 3 seconds with no pointer movement, and the pointer goes away with them. A control that is not visible takes no press. When the pointer leaves the player, the controls go away immediately."
+    },
+    {
+      "id": "video-player/press",
+      "level": "MUST",
+      "inputs": [
+        "pointer",
+        "touch"
+      ],
+      "text": "A click on the picture plays or pauses the video. A tap of a finger on the picture shows the controls or removes them, and the button at the center plays or pauses the video."
+    },
+    {
+      "id": "video-player/keys",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The keys operate only when the focus is in the player: Space and K play or pause, M sets the sound on or off, the left and right arrow keys go back or forward 5 seconds, C sets the captions on or off, and F opens and closes the full screen. On a button, Space presses the button. After a press on the picture, the player has the focus."
+    },
+    {
+      "id": "video-player/timeline",
+      "level": "MUST",
+      "text": "The timeline is a slider. Its value text gives the time and the length, for example 0:14 of 0:45. It shows the played part, the loaded part, and the remaining part. A drag shows the time below the pointer, and the video goes to that time at the release. Home goes to the start and End goes to the end. The timeline starts at the left in each language, and the right arrow key is always forward."
+    },
+    {
+      "id": "video-player/captions",
+      "level": "MUST",
+      "text": "The captions show in 16 px text on a dark panel, and the panel is 80% of the width of the picture or less. The panel is above the controls, and at the bottom edge when the controls are hidden. Its first line always shows. No caption shows before the first play. The control shows only when the app gives captions. The player loads the captions only when they are on. In a small player, the play button at the center goes away while a caption shows, thus the user can read it. The limit is a width of 480 px, and it grows with the text size of the user."
+    },
+    {
+      "id": "video-player/captions-size",
+      "level": "MUST",
+      "text": "The captions follow the text size of the user, and they stop at a maximum. In a player of 480 px or less, it is 20 px, with a line height of 28 px. In a wider player, it grows with the width. Thus, in a player of 375 px or more, a caption of two usual lines has space above the controls at a text size of 200 %."
+    },
+    {
+      "id": "video-player/full-screen",
+      "level": "MUST",
+      "text": "The full screen shows the player with the same controls and captions. Escape closes it. On a device that has no full screen for a page, the video opens in the player of the system. A control that the device does not have does not show."
+    },
+    {
+      "id": "video-player/waiting",
+      "level": "MUST",
+      "text": "While the player waits for data, the last picture stays and the spinner shows at the center. The user can still pause to stop the wait."
+    },
+    {
+      "id": "video-player/ended",
+      "level": "MUST",
+      "text": "At the end, the last picture stays and Replay shows, also when the user moves the video to its end. Replay starts the video again from the start."
+    },
+    {
+      "id": "video-player/failed",
+      "level": "MUST",
+      "text": "When the video cannot play, the player shows the problem and Try again. Assistive technology hears the problem one time. Try again loads the video and goes to the last time. If the focus was in the player, it stays in the player."
+    },
+    {
+      "id": "video-player/size",
+      "level": "MUST",
+      "text": "The player keeps the ratio 16:9 before the video loads, in each state, and for a video with a different ratio. A control is 36 px for pointer and 44 px for touch. In a player less than 480 px wide, the button at the center is above the controls and does not cover them. When the time and the length do not fit on one line, the length goes to a second line. In a small player with a large text, the time is on its own line above the controls."
+    },
+    {
+      "id": "video-player/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, the controls and the texts on the picture keep their colors, because the theme of the system does not change a picture. System colors show the edge of the player, and the message of a video that failed."
+    },
+    {
+      "id": "video-player/motion",
+      "level": "MUST",
+      "text": "The controls fade in and out. When the icon of a control changes, the old icon fades out, and the new icon fades in and grows from 0.8 in 150 ms. With reduced motion, the icons only fade, in 100 ms, the controls show and go away with no fade, and a press does not scale a button."
+    },
+    {
+      "id": "video-player/moment",
+      "level": "MUST",
+      "text": "Play, pause, and the other actions emit the moment press. The sound and the captions emit the moment toggle with on or off. The player never starts a haptic or a signal sound directly. Its only sound is the video."
+    }
+  ]
+}

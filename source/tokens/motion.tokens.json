@@ -98,14 +98,14 @@
         "value": 90,
         "unit": "ms"
       },
-      "$description": "A change of the screen on the web: the old content goes out, with ease-in."
+      "$description": "A change of the screen with no push: the old content goes out, with ease-in."
     },
     "page-in": {
       "$value": {
         "value": 210,
         "unit": "ms"
       },
-      "$description": "A change of the screen on the web: after the old content, the new content comes in from 8 px, with ease-out."
+      "$description": "A change of the screen with no push: after the old content, the new content comes in from 8 px, with ease-out."
     },
     "search-wait": {
       "$value": {

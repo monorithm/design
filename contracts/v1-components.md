@@ -32,7 +32,7 @@ A component is in version 1 if all three rules apply:
 | 6 | Checkbox | S | Forms | `toggle` | Independent options. The mixed state of a parent checkbox |
 | 7 | Radio group | S | Forms | `select` | One option from a list. Option cards are a variant |
 | 8 | Switch | S | Forms | `toggle` | A change that applies immediately. The first component to build |
-| 9 | Select | M | Forms | `open`, `select`, `close` | A short list of options. Phones use the picker of the system |
+| 9 | Select | M | Forms | `open`, `select`, `close` | A short list of options. Phones use the picker of the system, if the toolkit of the app has one |
 | 10 | Code entry | M | Forms | `success`, `error` | The sign-in with a one-time code |
 | 11 | Alert and banner | S | Data display, and Accordion, banners, and notifications | `success`, `warning`, `error` | The status of a page or a form |
 | 12 | Toast | M | Overlays | `notify`, `success`, `warning`, `error` | A short message after an action, with a queue |

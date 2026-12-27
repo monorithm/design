@@ -260,7 +260,7 @@
     {
       "id": "app-shell/page-motion",
       "level": "MUST",
-      "text": "When the app marks a change as a change of the screen, the old content goes out in 90 ms. Then the new content comes in for 210 ms, from 8 px below its place. Each content stays at its own place, also when the new screen has a different scroll position. The bars do not move. A photo that is on the two screens can go to its new place at the same time. A different destination of the tab bar has the cross-fade of the tab bar. The motion does not wait for data. If the app gives no mark, or if the platform does not have the motion, the screen changes immediately."
+      "text": "When the app marks a change as a change of the screen, the old content goes out in 90 ms. Then the new content comes in for 210 ms, from 8 px below its place. Each content stays at its own place, also when the new screen has a different scroll position. The bars do not move. A photo that is on the two screens can go to its new place at the same time. A different destination of the tab bar has the cross-fade of the tab bar. The motion does not wait for data. If the app gives no mark, or if the platform does not have the motion, the screen changes immediately. An app that is not a web page can push the new page on a phone and on a tablet. The page then comes in from the end side in 360 ms, goes back in 280 ms, and follows the back gesture."
     },
     {
       "id": "app-shell/page-motion-input",

@@ -1,0 +1,252 @@
+{
+  "id": "locale-picker",
+  "name": "Locale picker",
+  "status": "draft",
+  "class": "L",
+  "purpose": "A locale picker has two different choices: the language of the text, and the region of the formats. A preview shows the two choices together. Use it in the settings of an app.",
+  "anatomy": [
+    {
+      "part": "language",
+      "role": "The label and the search input for the languages"
+    },
+    {
+      "part": "list",
+      "role": "The languages, always in view below the input"
+    },
+    {
+      "part": "option",
+      "role": "One language: its own name, its name in the current language, and its code or the note of the system language"
+    },
+    {
+      "part": "region",
+      "role": "A select for the region of the formats, with a help text"
+    },
+    {
+      "part": "preview",
+      "role": "The locale tag, and a date, a time, a number, an amount, and the first day of the week in the selected formats",
+      "optional": true
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "selected",
+    "disabled"
+  ],
+  "axes": [
+    "theme",
+    "density",
+    "direction",
+    "motion"
+  ],
+  "tokens": {
+    "list.line": "color.role.line",
+    "list.fill": "color.role.surface",
+    "list.radius": "radius.lg",
+    "option.fill.active": "color.role.selected",
+    "option.line.active": "color.role.line-strong",
+    "own-name.color": "color.role.fg",
+    "own-name.size": "font-size.body",
+    "name.color": "color.role.fg-muted",
+    "name.size": "font-size.caption",
+    "note.color": "color.role.fg-muted",
+    "note.size": "font-size.small",
+    "match.weight": "font-weight.bold",
+    "check.color": "color.role.accent-text",
+    "preview.label": "color.role.fg-2",
+    "preview.value": "color.role.fg",
+    "preview.size": "font-size.small"
+  },
+  "geometry": {
+    "list.height": {
+      "value": 330,
+      "unit": "px"
+    },
+    "list.line": {
+      "value": 1,
+      "unit": "px"
+    },
+    "list.gap": {
+      "value": 6,
+      "unit": "px"
+    },
+    "column.min-width": {
+      "value": 280,
+      "unit": "px"
+    },
+    "column.gap": {
+      "value": 32,
+      "unit": "px"
+    },
+    "section.gap": {
+      "value": 16,
+      "unit": "px"
+    }
+  },
+  "moments": [
+    {
+      "moment": "select",
+      "when": "When the user selects a different language. The select of the region emits its own moments"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "locale-picker/two-choices",
+      "level": "MUST",
+      "text": "The language of the text and the region of the formats are two different choices. A new language does not change the region, and a new region does not change the language. The region has a help text that tells this."
+    },
+    {
+      "id": "locale-picker/value",
+      "level": "MUST",
+      "text": "The value is one locale tag in BCP 47: the language, the script if it is necessary, and the region, for example en-DE. A tag with no script selects the language with the same script: zh-TW selects zh-Hant. The form sends the tag. A region that the app does not have stays, and the region control shows it. A tag with no region gets the usual region of its language, or else the region of the system."
+    },
+    {
+      "id": "locale-picker/system",
+      "level": "MUST",
+      "text": "With no value, the language and the region come from the languages of the system. A tag that the platform does not know has no effect. The picker never reads the location of the user."
+    },
+    {
+      "id": "locale-picker/own-name",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Each language shows its own name, and its name in the current language below it. The own name has the language and the direction of that language for assistive technology."
+    },
+    {
+      "id": "locale-picker/sequence",
+      "level": "MUST",
+      "text": "The language of the system comes first, with a note that tells this. The other languages keep the sequence of the app and show their code."
+    },
+    {
+      "id": "locale-picker/search",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer",
+        "touch"
+      ],
+      "text": "The search finds a language by its own name, by its name in the current language, and by the start of its code. When no language matches, the list tells the user what to do. The start of a code comes first, and a full name comes before a longer name."
+    },
+    {
+      "id": "locale-picker/keyboard",
+      "level": "MUST",
+      "inputs": [
+        "keyboard"
+      ],
+      "text": "The focus stays in the input. The arrow keys move the active option, and Enter selects it. With no active option, Enter changes nothing and does not send the form. Escape removes the query and does not change the language. Tab goes to the region. In an input method, a key that selects or removes characters does not change the list or the value."
+    },
+    {
+      "id": "locale-picker/role",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "The accessibility tree shows the input as a combobox with the name Language, and the list as a listbox. The selected language has the selected state and a check."
+    },
+    {
+      "id": "locale-picker/quiet",
+      "level": "MUST",
+      "inputs": [
+        "screen-reader"
+      ],
+      "text": "Assistive technology hears the number of results only after the user types. The list tells nothing when the page opens."
+    },
+    {
+      "id": "locale-picker/preview",
+      "level": "MUST",
+      "text": "The preview shows the locale tag, a date, a time, a number, and the first day of the week in the formats of the two choices. If the app gives the currency of its prices, the preview also shows an amount. The region does not change the currency."
+    },
+    {
+      "id": "locale-picker/no-flag",
+      "level": "NEVER",
+      "text": "The picker shows a flag for a language."
+    },
+    {
+      "id": "locale-picker/list",
+      "level": "MUST",
+      "text": "The list is always in view, and it is 330 px high or less, with the number of the results. The selected language is in view at the start. The other languages scroll in the list, and the page does not scroll."
+    },
+    {
+      "id": "locale-picker/layout",
+      "level": "MUST",
+      "text": "The languages and the region are in two columns when each column has 280 px or more. Else they are in one column, and the languages come first."
+    },
+    {
+      "id": "locale-picker/density",
+      "level": "MUST",
+      "text": "The text is 14 px for pointer and 16 px for touch. A language is 44 px high or more. At a large text size, a note that does not fit next to the name goes below it."
+    },
+    {
+      "id": "locale-picker/direction",
+      "level": "MUST",
+      "text": "In a right-to-left layout, the names start at the right, and the notes and the check are at the left."
+    },
+    {
+      "id": "locale-picker/moment",
+      "level": "MUST",
+      "text": "A different language emits the moment select. The same language, a move of the active option, and a key that types emit no moment."
+    },
+    {
+      "id": "locale-picker/no-direct-feedback",
+      "level": "NEVER",
+      "text": "The locale picker starts a haptic or a sound directly."
+    },
+    {
+      "id": "locale-picker/forced-colors",
+      "level": "MUST",
+      "text": "With forced colors, system colors show the focus of the search and the active language."
+    },
+    {
+      "id": "locale-picker/disabled",
+      "level": "MUST",
+      "text": "In a disabled picker, the user cannot select a language or a region, and the form does not send the value."
+    },
+    {
+      "id": "locale-picker/disabled-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "screen-reader"
+      ],
+      "text": "When a picker becomes disabled while it has the focus, it keeps the focus. The user cannot change the value, the form does not send it, and Enter does not send the form. Thus the user can continue at the same place when the app saves and then enables the field again."
+    },
+    {
+      "id": "locale-picker/field-focus",
+      "level": "MUST",
+      "inputs": [
+        "keyboard",
+        "pointer"
+      ],
+      "text": "The languages and the region are one field. The app gets one message when the focus comes into the picker, and one message when it goes out. A move of the focus between the two parts sends no message."
+    },
+    {
+      "id": "locale-picker/reset",
+      "level": "MUST",
+      "text": "A reset of the form brings the first language and the first region back, and removes the query. A reset emits no moment."
+    },
+    {
+      "id": "locale-picker/early-text",
+      "level": "MUST",
+      "text": "The user can type before the page runs. When the page starts to run, the text of the user stays, and the list shows its results."
+    },
+    {
+      "id": "locale-picker/platform",
+      "level": "SHOULD",
+      "classes": [
+        "phone"
+      ],
+      "text": "An app on a phone opens the language page of the system. It shows this picker only on a platform that has no language for each app."
+    },
+    {
+      "id": "locale-picker/watch",
+      "level": "SHOULD",
+      "classes": [
+        "watch"
+      ],
+      "text": "A watch has the language of the phone and shows no locale picker."
+    }
+  ]
+}

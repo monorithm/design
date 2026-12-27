@@ -163,6 +163,15 @@ test('the IR has the feedback: each moment, the web patterns, and the sounds', (
   assert.equal(Object.keys(ir.sounds.sounds).length, 9)
 })
 
+test('each haptic pattern has a form for iOS, and each one but warning has a form for Android', () => {
+  const patterns = JSON.parse(compile().get('feedback.json') as string).haptics.patterns as FeedbackSource['haptics']['patterns']
+  assert.equal(Object.keys(patterns).length, 10)
+  assert.ok(Object.values(patterns).every((p) => p.ios))
+  assert.deepEqual(Object.entries(patterns).filter(([, p]) => !p.android).map(([id]) => id), ['warning'])
+  assert.deepEqual(patterns.arm?.ios, { generator: 'impact', style: 'rigid', minVersion: 13, fallback: 'medium' })
+  assert.deepEqual(patterns.lift?.android, { constant: 'DRAG_START', minApi: 34, fallback: 'LONG_PRESS' })
+})
+
 test('the feedback with an error stops the compiler', () => {
   const source = () => JSON.parse(compile().get('feedback.json') as string) as FeedbackSource
   const errors = (change: (s: FeedbackSource) => void) => {
@@ -179,6 +188,12 @@ test('the feedback with an error stops the compiler', () => {
   assert.match(errors((s) => { s.ring.accentsMs = [0, 500, 3000, 3400] }), /not on the accents/)
   assert.match(errors((s) => { (s.sounds.sounds.send as { cycleMs?: number }).cycleMs = 1000 }), /a tail or a cycle/)
   assert.match(errors((s) => { s.ring.limitMs = 60000 }), /does not end at the limit/)
+  const pattern = (s: FeedbackSource, id: string) => s.haptics.patterns[id] as FeedbackSource['haptics']['patterns'][string]
+  assert.match(errors((s) => { delete pattern(s, 'arm').ios.fallback }), /arm: only a style/)
+  assert.match(errors((s) => { pattern(s, 'lift').ios.fallback = 'light' }), /lift: only a style/)
+  assert.match(errors((s) => { pattern(s, 'tick').android = { constant: 'CLOCK_TICK', minApi: 34, fallback: 'CLOCK_TICK' } }), /the constant itself/)
+  assert.match(errors((s) => { pattern(s, 'tick').android = { constant: 'CLOCK_TICK', minApi: 21, fallback: 'LONG_PRESS' } }), /a fallback has no use/)
+  assert.match(errors((s) => { pattern(s, 'ring').android = { channel: { cycle: [250, 5750], insistent: true } } }), /\(Android\) are not on the accents/)
 })
 
 test('each font size has a letter spacing, a multiple of the font size that does not change with the density', () => {
