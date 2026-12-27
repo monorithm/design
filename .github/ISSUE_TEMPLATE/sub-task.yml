@@ -1,0 +1,12 @@
+name: Sub-task
+description: One step of one story. Make it with "Create sub-issue" in the story
+type: Sub-task
+projects: ['monorithm/3']
+body:
+  - type: textarea
+    id: step
+    attributes:
+      label: Step
+      description: What is the result of this step? One to three sentences.
+    validations:
+      required: true

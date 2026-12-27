@@ -1,0 +1,41 @@
+name: Bug
+description: A behavior that is not correct
+type: Bug
+projects: ['monorithm/3']
+body:
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What happens
+      description: What do you see?
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct
+      description: What must occur? If you know the clause of the contract, write its ID.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it
+      description: The smallest number of steps, or a short example in code
+      placeholder: 1. Open the menu
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Version
+      description: The version of the language, for example 0.15.0
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Write one result in each line. A person can answer each line with yes or no. A maintainer can also write this list.
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How the work moves
+    url: https://github.com/monorithm/design/blob/main/CONTRIBUTING.md
+    about: The levels, the story points, and the statuses of an issue
+  - name: The board
+    url: https://github.com/orgs/monorithm/projects/3
+    about: The open work of monorithm/design, monorithm/react, and monorithm/flutter

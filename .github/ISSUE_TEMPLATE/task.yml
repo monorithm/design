@@ -1,0 +1,27 @@
+name: Task
+description: 'Work that a user does not see: a test, a text, or a decision'
+type: Task
+projects: ['monorithm/3']
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What is the result, and why is it necessary?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Write one result in each line. A person can answer each line with yes or no.
+      placeholder: - [ ] The first result
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Facts that help the person who does the work
+    validations:
+      required: false
