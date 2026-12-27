@@ -1,0 +1,213 @@
+// These tests start main.js with a small copy of the GitHub API on this computer.
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { BLOCKED_LABEL, PROGRESS_MARK, STATUS, TRIAGE_LABEL } from './rules.js'
+
+const MAIN = fileURLToPath(new URL('main.js', import.meta.url))
+
+/** @param {object[]} list The issues of the repository "o/r". `before` can answer a request before the copy does. */
+async function github(t, list, { before = () => {}, runs = [], pullRequest = null } = {}) {
+  const issues = new Map(
+    list.map(one => [
+      one.number,
+      { type: 'Feature', status: STATUS.backlog, points: 3, parent: null, state: 'OPEN', blockers: 0, labels: [], comments: [], ...one },
+    ]),
+  )
+  const log = []
+  let nextId = 1000
+  const node = one => {
+    const parent = issues.get(one.parent)
+    const children = [...issues.values()].filter(child => child.parent === one.number)
+    return {
+      id: `I_${one.number}`,
+      number: one.number,
+      state: one.state,
+      stateReason: one.state === 'CLOSED' ? 'COMPLETED' : null,
+      issueType: { name: one.type },
+      status: { id: one.status },
+      labels: { nodes: one.labels.map(name => ({ name })) },
+      parent: parent ? { number: parent.number, state: parent.state, repository: { nameWithOwner: 'o/r' } } : null,
+      subIssuesSummary: { total: children.length, completed: children.filter(child => child.state === 'CLOSED').length },
+      issueDependenciesSummary: { blockedBy: one.blockers },
+      issueFieldValues: { nodes: one.points === null ? [] : [{ value: one.points, field: { name: 'Story points' } }] },
+    }
+  }
+  const answers = {
+    graphql({ query, variables }) {
+      if (query.includes('mutation')) {
+        const one = issues.get(Number(variables.issue.slice(2)))
+        Object.assign(one, { status: variables.status, state: 'OPEN' })
+        log.push(`status ${one.number}`)
+        return { setIssueStatus: { clientMutationId: null } }
+      }
+      if (query.includes('pullRequest(')) return { repository: { pullRequest } }
+      if (query.includes('node(id')) return { node: node(issues.get(Number(variables.issue.slice(2)))) }
+      if (query.includes('fullDatabaseId')) {
+        const numbers = [...query.matchAll(/issue\(number: (\d+)\)/g)].map(match => Number(match[1]))
+        const comments = ({ comments: all }) => ({
+          totalCount: all.length,
+          nodes: all.slice(0, 20).map(({ id, body, bot }) => ({ id, body, author: { __typename: bot ? 'Bot' : 'User' } })),
+        })
+        return {
+          repository: Object.fromEntries(numbers.map(number => [`epic${number}`, { number, comments: comments(issues.get(number)) }])),
+        }
+      }
+      const state = /states: (\w+)/.exec(query)[1]
+      const nodes = [...issues.values()].filter(one => one.state === state).map(node)
+      return { repository: { issues: { pageInfo: { hasNextPage: false, endCursor: null }, nodes } } }
+    },
+    rest(method, url, body) {
+      const [, number, part, id] = /^\/repos\/o\/r\/issues\/(\d+)?\/?(comments|labels)\/?(.*)$/.exec(url.pathname) ?? []
+      if (url.pathname.endsWith('/runs')) return { workflow_runs: runs }
+      const one = issues.get(Number(number))
+      if (method === 'GET') {
+        const page = Number(url.searchParams.get('page'))
+        return one.comments.slice((page - 1) * 100, page * 100).map(({ bot, ...rest }) => ({ ...rest, user: { type: bot ? 'Bot' : 'User' } }))
+      }
+      if (part === 'comments' && method === 'POST') {
+        one.comments.push({ id: (nextId += 1), body: body.body, bot: true })
+        log.push(`comment ${number}`)
+      } else if (part === 'comments') {
+        const comment = [...issues.values()].flatMap(({ comments }) => comments).find(old => old.id === Number(id))
+        comment.body = body.body
+        log.push('changed comment')
+      } else if (method === 'POST') {
+        one.labels.push(...body.labels)
+        log.push(`label ${number}`)
+      } else {
+        one.labels = one.labels.filter(label => label !== decodeURIComponent(id))
+        log.push(`no label ${number}`)
+      }
+      return {}
+    },
+  }
+  const server = createServer(async (request, response) => {
+    let text = ''
+    for await (const part of request) text += part
+    const body = text ? JSON.parse(text) : undefined
+    const url = new URL(request.url, 'http://localhost')
+    const status = before({ method: request.method, path: url.pathname, body, issues, request })
+    if (request.socket.destroyed) return
+    const data = status ? {} : url.pathname === '/graphql' ? { data: answers.graphql(body) } : answers.rest(request.method, url, body)
+    response.writeHead(status || 200, { 'content-type': 'application/json' })
+    response.end(JSON.stringify(data))
+  })
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  t.after(() => server.close())
+  const event = join(mkdtempSync(join(tmpdir(), 'board-')), 'event.json')
+  writeFileSync(event, JSON.stringify({ pull_request: { number: 7 } }))
+  const run = (task = 'issues') =>
+    new Promise(resolve => {
+      const child = spawn(process.execPath, [MAIN], {
+        env: {
+          ...process.env,
+          INPUT_TASK: task,
+          INPUT_TOKEN: 'none',
+          BOARD_BOT_SECOND: '1',
+          GITHUB_API_URL: `http://127.0.0.1:${server.address().port}`,
+          GITHUB_EVENT_PATH: event,
+          GITHUB_REPOSITORY: 'o/r',
+          GITHUB_RUN_NUMBER: '5',
+          GITHUB_WORKFLOW_REF: 'o/r/.github/workflows/board.yml@refs/heads/main',
+        },
+      })
+      let output = ''
+      child.stdout.on('data', part => (output += part))
+      child.stderr.on('data', part => (output += part))
+      child.on('close', code => resolve({ code, output, log: log.splice(0) }))
+    })
+  return { issues, run }
+}
+const epic = { type: 'Epic', points: null }
+const subTask = { type: 'Sub-task', points: null }
+
+test('a run makes each change, and a second run makes none', { timeout: 20_000 }, async t => {
+  const { issues, run } = await github(t, [
+    { number: 1, ...epic },
+    { number: 2, parent: 1 },
+    { number: 3, parent: 2, ...subTask, status: STATUS.inProgress },
+    { number: 4, parent: 1, points: null, blockers: 1 },
+  ])
+  const first = await run()
+  assert.equal(first.code, 0, first.output)
+  assert.deepEqual(first.log, ['status 2', 'status 1', 'label 4', 'label 4', 'comment 1'])
+  assert.equal(issues.get(1).status, STATUS.inProgress)
+  assert.deepEqual(issues.get(4).labels, [TRIAGE_LABEL, BLOCKED_LABEL])
+  assert.match(issues.get(1).comments[0].body, /Progress: 0 of 3 points/)
+  assert.deepEqual((await run()).log, [])
+  for (const number of [2, 3]) issues.get(number).state = 'CLOSED'
+  assert.deepEqual((await run()).log, ['changed comment'])
+  assert.match(issues.get(1).comments[0].body, /Progress: 3 of 3 points/)
+})
+
+test('an issue that a person closes during the run stays closed', async t => {
+  const { issues, run } = await github(t, [{ number: 1, ...epic }, { number: 2, parent: 1, status: STATUS.inProgress }], {
+    before({ body, issues: all }) {
+      if (body?.query?.includes('states: CLOSED')) all.get(1).state = 'CLOSED'
+    },
+  })
+  const { code, log } = await run()
+  assert.equal(code, 0)
+  assert.equal(issues.get(1).state, 'CLOSED')
+  assert.equal(log.includes('status 1'), false)
+})
+
+test('the bot finds its progress comment behind 150 other comments', async t => {
+  const others = Array.from({ length: 150 }, (_, id) => ({ id, body: 'A word of a person', bot: false }))
+  const { issues, run } = await github(t, [
+    { number: 1, ...epic, comments: [...others, { id: 900, body: `${PROGRESS_MARK}\nold`, bot: true }] },
+    { number: 2, parent: 1 },
+  ])
+  assert.deepEqual((await run()).log, ['changed comment'])
+  assert.equal(issues.get(1).comments.length, 151)
+})
+
+test('the comment about the last blocker comes before the label goes, thus an error loses nothing', async t => {
+  let broken = true
+  const { issues, run } = await github(t, [{ number: 1, labels: [BLOCKED_LABEL] }], {
+    before: ({ method, path }) => (broken && method === 'POST' && path.endsWith('/comments') ? 502 : 0),
+  })
+  const first = await run()
+  assert.equal(first.code, 1)
+  assert.match(first.output, /::error::Issue 1: remove the label "blocked"/)
+  assert.deepEqual(issues.get(1).labels, [BLOCKED_LABEL])
+  broken = false
+  assert.deepEqual((await run()).log, ['comment 1', 'no label 1'])
+})
+
+test('a broken connection gets a second try, but not for a comment', async t => {
+  const breaks = { read: 1, comment: 1 }
+  const { issues, run } = await github(t, [{ number: 1, ...epic }, { number: 2, parent: 1 }], {
+    before({ method, path, body, request }) {
+      if (body?.query?.includes('states: OPEN') && breaks.read-- > 0) request.socket.destroy()
+      if (method === 'POST' && path.endsWith('/comments') && breaks.comment-- > 0) request.socket.destroy()
+    },
+  })
+  const { code, output } = await run()
+  assert.equal(code, 1)
+  assert.match(output, /Issue 1: write the progress: POST \/repos\/o\/r\/issues\/1\/comments: fetch failed/)
+  assert.equal(issues.get(1).comments.length, 0)
+  assert.deepEqual((await run()).log, ['comment 1'])
+})
+
+test('a run does nothing when a newer run waits', async t => {
+  const list = [{ number: 1, points: null }]
+  assert.deepEqual((await (await github(t, list, { runs: [{ run_number: 6 }] })).run()).log, [])
+  assert.deepEqual((await (await github(t, list, { runs: [{ run_number: 4 }] })).run()).log, ['label 1'])
+})
+
+test('a pull request needs an issue or the label', async t => {
+  const check = async (totalCount, names) => {
+    const pullRequest = { closingIssuesReferences: { totalCount }, labels: { nodes: names.map(name => ({ name })) } }
+    return (await (await github(t, [], { pullRequest })).run('pull-request')).code
+  }
+  assert.equal(await check(1, []), 0)
+  assert.equal(await check(0, ['no issue']), 0)
+  assert.equal(await check(0, ['documentation']), 1)
+})
