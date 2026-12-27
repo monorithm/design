@@ -1,0 +1,29 @@
+# A pull request closes an issue, or it has the label "no issue". Without this, the status of the issue does not move.
+name: Pull request
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  issue:
+    name: The pull request has an issue
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Find the issue
+        uses: ./.github/actions/board
+        with:
+          task: pull-request

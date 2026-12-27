@@ -1,0 +1,258 @@
+// The board bot. It has no dependency: Node 24 of the runner is sufficient.
+//   issues         reads each issue of the repository, then makes the changes that rules.js finds
+//   pull-request   stops with an error if the pull request closes no issue and does not have the label "no issue"
+import { readFileSync } from 'node:fs'
+import { setTimeout as sleep } from 'node:timers/promises'
+import { NO_ISSUE_LABEL, PROGRESS_MARK, STATUS_NAMES, findChanges } from './rules.js'
+
+const token = process.env.INPUT_TOKEN
+const dryRun = process.env['INPUT_DRY-RUN'] === 'true'
+const repository = process.env.GITHUB_REPOSITORY
+const [owner, name] = repository.split('/')
+const api = process.env.GITHUB_API_URL ?? 'https://api.github.com'
+// A test makes a second shorter.
+const second = Number(process.env.BOARD_BOT_SECOND ?? 1000)
+const wait = seconds => sleep(seconds * second)
+
+async function request(method, path, body) {
+  // GitHub can keep a comment and then answer with an error. A second try would write the comment two times.
+  const onlyOnce = method === 'POST' && path.endsWith('/comments')
+  for (let attempt = 1; ; attempt += 1) {
+    const last = attempt === 4
+    let response
+    try {
+      response = await fetch(`${api}${path}`, {
+        method,
+        headers: {
+          accept: 'application/vnd.github+json',
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+          'user-agent': 'monorithm-board-bot',
+          'x-github-api-version': '2026-03-10',
+        },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      })
+    } catch (error) {
+      if (last || onlyOnce) {
+        throw new Error(`${method} ${path}: ${error.message}, ${error.cause?.message ?? 'with no cause'}`)
+      }
+      await wait(2 ** attempt)
+      continue
+    }
+    if (response.ok) return response.status === 204 ? null : response.json()
+    const tooFast = response.status === 429 || (response.status === 403 && response.headers.has('retry-after'))
+    if (!last && (tooFast || (response.status >= 500 && !onlyOnce))) {
+      await wait(Number(response.headers.get('retry-after') ?? 2 ** attempt))
+      continue
+    }
+    throw new Error(`${method} ${path}: ${response.status} ${await response.text()}`)
+  }
+}
+
+async function graphql(query, variables) {
+  const result = await request('POST', '/graphql', { query, variables })
+  if (result.errors) throw new Error(JSON.stringify(result.errors))
+  return result.data
+}
+
+/** Many changes at one time start many runs. Each run reads all issues, thus only the newest one has work. */
+async function newerRunWaits() {
+  const file = /\/workflows\/([^@]+)@/.exec(process.env.GITHUB_WORKFLOW_REF ?? '')?.[1]
+  if (!file) return false
+  const path = `/repos/${repository}/actions/workflows/${file}/runs?status=pending&per_page=100`
+  try {
+    const { workflow_runs: runs } = await request('GET', path)
+    return runs.some(run => run.run_number > Number(process.env.GITHUB_RUN_NUMBER))
+  } catch (error) {
+    console.log(`The bot cannot read its other runs, and continues. ${error.message}`)
+    return false
+  }
+}
+
+const VALUES = `
+  issueFieldValues(first: 20) {
+    nodes { ... on IssueFieldNumberValue { value field { ... on IssueFieldNumber { name } } } }
+  }`
+const PARENT = 'parent { number state repository { nameWithOwner } } subIssuesSummary { total completed }'
+
+// A closed issue needs less data, thus its query has a lower cost. The limit of the token is 1,000 points in one hour.
+const FIELDS = {
+  OPEN: `id number state stateReason issueType { name } status { id } labels(first: 30) { nodes { name } }
+    ${PARENT} issueDependenciesSummary { blockedBy } ${VALUES}`,
+  CLOSED: `id number state stateReason issueType { name } ${PARENT} ${VALUES}`,
+}
+
+function toIssue(node) {
+  const values = node.issueFieldValues?.nodes ?? []
+  const here = node.parent?.repository.nameWithOwner === repository
+  const { total, completed } = node.subIssuesSummary
+  return {
+    id: node.id,
+    number: node.number,
+    open: node.state === 'OPEN',
+    completed: node.state === 'CLOSED' && node.stateReason === 'COMPLETED',
+    type: node.issueType?.name ?? null,
+    status: node.status?.id ?? null,
+    points: values.find(value => value.field?.name === 'Story points')?.value ?? null,
+    labels: node.labels?.nodes.map(label => label.name) ?? [],
+    parent: here ? node.parent.number : null,
+    hasParent: Boolean(node.parent),
+    parentClosed: node.parent?.state === 'CLOSED',
+    blockers: node.issueDependenciesSummary?.blockedBy ?? 0,
+    subIssues: total,
+    // GitHub counts each closed sub-issue as completed, also one that is not planned.
+    openSubIssues: total - completed,
+  }
+}
+
+async function readIssues(state) {
+  const issues = []
+  for (let cursor = null; ; ) {
+    const data = await graphql(
+      `query($owner: String!, $name: String!, $cursor: String) {
+        repository(owner: $owner, name: $name) {
+          issues(first: 100, after: $cursor, states: ${state}) {
+            pageInfo { hasNextPage endCursor }
+            nodes { ${FIELDS[state]} }
+          }
+        }
+      }`,
+      { owner, name, cursor },
+    )
+    const page = data.repository.issues
+    issues.push(...page.nodes.map(toIssue))
+    if (!page.pageInfo.hasNextPage) return issues
+    cursor = page.pageInfo.endCursor
+  }
+}
+
+/** The progress comment of each epic that has one. One query reads all epics, thus a run with no change is cheap. */
+async function readProgressComments(numbers) {
+  const found = new Map()
+  if (numbers.length === 0) return found
+  const comments = 'comments(first: 20) { totalCount nodes { id: fullDatabaseId body author { __typename } } }'
+  const { repository: epics } = await graphql(
+    `query($owner: String!, $name: String!) {
+      repository(owner: $owner, name: $name) {
+        ${numbers.map(number => `epic${number}: issue(number: ${number}) { number ${comments} }`).join('\n')}
+      }
+    }`,
+    { owner, name },
+  )
+  for (const { number, comments: first } of Object.values(epics)) {
+    let comment = first.nodes.find(one => one.author?.__typename === 'Bot' && one.body.startsWith(PROGRESS_MARK))
+    // The comment of the bot is an early one. If it is not, the search goes through all pages.
+    for (let page = 1; !comment && first.totalCount > 20 && (page - 1) * 100 < first.totalCount; page += 1) {
+      const path = `/repos/${repository}/issues/${number}/comments?per_page=100&page=${page}`
+      comment = (await request('GET', path)).find(one => one.user?.type === 'Bot' && one.body.startsWith(PROGRESS_MARK))
+    }
+    if (comment) found.set(number, comment)
+  }
+  return found
+}
+
+async function setStatus(issue, status) {
+  // A person can close or move the issue while the bot works. Then an open status would open it again.
+  const { node: now } = await graphql(
+    'query($issue: ID!) { node(id: $issue) { ... on Issue { state status { id } } } }',
+    { issue: issue.id },
+  )
+  if (now.state !== 'OPEN' || (now.status?.id ?? null) !== issue.status) return false
+  return graphql(
+    `mutation($issue: ID!, $status: ID!) {
+      setIssueStatus(input: { issueId: $issue, statusId: $status }) { clientMutationId }
+    }`,
+    { issue: issue.id, status },
+  )
+}
+
+async function followRules() {
+  if (await newerRunWaits()) {
+    console.log('A newer run waits, and it does the work of this one.')
+    return
+  }
+  const issues = [...(await readIssues('OPEN')), ...(await readIssues('CLOSED'))]
+  const before = new Map(issues.map(issue => [issue.number, issue]))
+  const { statuses, labels, progress } = findChanges(issues)
+  const errors = []
+  // One change with an error does not stop the other changes. A change that gives false was not necessary.
+  const make = async (text, change) => {
+    try {
+      if (dryRun) console.log(`Not made: ${text}`)
+      else if ((await change()) !== false) console.log(text)
+    } catch (error) {
+      errors.push(`${text}: ${error.message}`)
+    }
+  }
+  const writeComment = (number, body) => request('POST', `/repos/${repository}/issues/${number}/comments`, { body })
+
+  for (const { number, status } of statuses) {
+    await make(`Issue ${number}: set the status "${STATUS_NAMES[status]}"`, () => setStatus(before.get(number), status))
+  }
+  for (const { number, label, add, comment } of labels) {
+    const path = `/repos/${repository}/issues/${number}/labels`
+    await make(`Issue ${number}: ${add ? 'add' : 'remove'} the label "${label}"`, async () => {
+      if (add) return request('POST', path, { labels: [label] })
+      // The comment comes first. If it fails, the label stays, and the next run writes the comment.
+      if (comment !== null) await writeComment(number, comment)
+      return request('DELETE', `${path}/${encodeURIComponent(label)}`)
+    })
+  }
+  try {
+    const old = await readProgressComments(progress.map(one => one.number))
+    for (const { number, text, create } of progress) {
+      const comment = old.get(number)
+      if (comment ? comment.body === text : !create) continue
+      await make(`Issue ${number}: write the progress`, () =>
+        comment
+          ? request('PATCH', `/repos/${repository}/issues/comments/${comment.id}`, { body: text })
+          : writeComment(number, text),
+      )
+    }
+  } catch (error) {
+    errors.push(`The progress comments: ${error.message}`)
+  }
+  console.log(`${issues.length} issues read.`)
+  if (errors.length > 0) throw new Error(errors.join('\n'))
+}
+
+async function checkPullRequest() {
+  const { number } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).pull_request
+  // GitHub finds the closed issues some seconds after a change of the text.
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    const data = await graphql(
+      `query($owner: String!, $name: String!, $number: Int!) {
+        repository(owner: $owner, name: $name) {
+          pullRequest(number: $number) {
+            closingIssuesReferences(first: 10) { totalCount }
+            labels(first: 50) { nodes { name } }
+          }
+        }
+      }`,
+      { owner, name, number },
+    )
+    const { closingIssuesReferences, labels } = data.repository.pullRequest
+    if (closingIssuesReferences.totalCount > 0) {
+      console.log(`This pull request closes ${closingIssuesReferences.totalCount} issue(s).`)
+      return
+    }
+    if (labels.nodes.some(label => label.name === NO_ISSUE_LABEL)) {
+      console.log(`This pull request has the label "${NO_ISSUE_LABEL}".`)
+      return
+    }
+    if (attempt < 4) await wait(5)
+  }
+  throw new Error(
+    `This pull request closes no issue. Write "Closes #<number>" in its text, or add the label "${NO_ISSUE_LABEL}".`,
+  )
+}
+
+const tasks = { issues: followRules, 'pull-request': checkPullRequest }
+try {
+  const task = tasks[process.env.INPUT_TASK]
+  if (!task) throw new Error(`Unknown task: ${process.env.INPUT_TASK}`)
+  await task()
+} catch (error) {
+  console.log(`::error::${error.message.replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
+  process.exitCode = 1
+}

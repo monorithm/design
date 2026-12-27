@@ -26,7 +26,7 @@ The layout grows in the order of the plan. At this time it has the contracts of 
 | --- | --- |
 | `yarn build` | The compiler writes `ir/<version>/` from `source/` and `contracts/` |
 | `yarn check` | The drift check: `ir/<version>/` must match the source |
-| `yarn test` | The tests of the compiler |
+| `yarn test` | The tests of the compiler and of the board bot |
 | `yarn typecheck` | The type check of the compiler |
 
 The version of the language is the version of the package `@monorithm/design`. A released `ir/<version>/` does not change. A test compares each of its files with the checksum in its manifest.
@@ -34,6 +34,10 @@ The version of the language is the version of the package `@monorithm/design`. A
 ## The tools
 
 Node 26.13 or a newer version is necessary (`.node-version`). The repository uses Yarn Berry: run `yarn install --immutable`.
+
+## The work
+
+The open work of `monorithm/design`, `monorithm/react`, and `monorithm/flutter` is on the board [Monorithm Experience Language](https://github.com/orgs/monorithm/projects/3). `CONTRIBUTING.md` tells how an issue moves from the first idea to the merge.
 
 ## The text
 

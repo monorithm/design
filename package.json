@@ -22,7 +22,7 @@
   "scripts": {
     "build": "node compiler/compile.ts",
     "check": "node compiler/compile.ts --check",
-    "test": "node --test compiler/",
+    "test": "node --test compiler/ .github/actions/board/",
     "typecheck": "tsc"
   },
   "devDependencies": {

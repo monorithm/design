@@ -1,6 +1,6 @@
 # CI: the checks of the language source on each pull request and each push to main.
 #   typecheck   the compiler
-#   test        the tests of the compiler
+#   test        the tests of the compiler and of the board bot
 #   check       the drift check: the committed ir/<version>/ must match the source
 # Each action has a full commit SHA and a comment with its version.
 name: CI
